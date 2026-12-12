@@ -65,6 +65,9 @@
   .navbtn{background:none; border:none; color:var(--ink-dim); padding:12px 4px; font-family:inherit; font-size:.68rem; font-weight:700; display:flex; flex-direction:column; align-items:center; gap:4px; cursor:pointer; text-align:center; line-height:1.2;}
   .navbtn svg{width:21px; height:21px;}
   .navbtn.active{color:var(--accent);}
+  .icon-btn{background:none; border:none; padding:4px 6px; font-size:1rem; color:var(--ink-dim); cursor:pointer;}
+  .icon-btn:hover{color:var(--ink);}
+  .gs-link{align-self:center; font-weight:700; font-size:.85rem; color:var(--accent); text-decoration:none; display:none;}
   .auth-wrap{min-height:100%; display:flex; align-items:center; justify-content:center; padding:24px 16px;}
   .auth-card{max-width:380px; width:100%; background:#FFFFFF; border:1px solid var(--line); border-radius:18px; padding:28px 24px; box-shadow:0 4px 20px rgba(18,44,85,.08); text-align:center;}
   .auth-card .logo{width:64px; height:64px; margin:0 auto 14px;}
@@ -162,11 +165,15 @@
     </section>
 
     <section id="driveSync">
-      <h2 data-i18n="drive_sync_title">סנכרון אוטומטי לדרייב</h2>
-      <p class="hint" data-i18n="drive_sync_hint">כשמופעל, כל רישום חדש מעדכן אוטומטית קובץ אקסל אחד ב-Google Drive שלך</p>
+      <h2 data-i18n="drive_sync_title">סנכרון ל-Google Sheets בדרייב שלך</h2>
+      <p class="hint" data-i18n="drive_sync_hint">גיליון אחד עם שתי לשוניות (לימוד וצדקה) שנוצר בדרייב של כל משתמש ומתעדכן אוטומטית אחרי כל שינוי.</p>
       <div class="checkrow">
         <input type="checkbox" id="driveSyncToggle">
-        <label for="driveSyncToggle" data-i18n="drive_sync_label">עדכן אוטומטית ל-Google Drive</label>
+        <label for="driveSyncToggle" data-i18n="drive_sync_label">עדכן אוטומטית את הגיליון בדרייב שלי</label>
+      </div>
+      <div class="btnrow">
+        <button type="button" class="secondary" id="gsConnectBtn" data-i18n="gs_connect">התחבר / חבר מחדש ל-Google</button>
+        <a id="gsOpenLink" class="gs-link" href="#" target="_blank" rel="noopener" data-i18n="gs_open">פתח את הגיליון</a>
       </div>
       <p class="hint" id="driveSyncStatus"></p>
     </section>
@@ -255,7 +262,7 @@
         <div class="field" style="max-width:90px;"><label data-i18n="label_currency">מטבע</label><select id="entryCharityCurrency"><option value="₪">₪</option><option value="$">$</option></select></div>
         <div class="field"><label data-i18n="label_recipient">למי ניתן</label><input type="text" id="entryRecipient" data-i18n-ph="ph_recipient" placeholder="לדוגמה: קופת עניי העיר"></div>
       </div>
-      <div class="btnrow"><button id="addCharityEntry" data-i18n="btn_add_entry">הוסף רישום</button></div>
+      <div class="btnrow"><button id="addCharityEntry" data-i18n="btn_add_entry">הוסף רישום</button><button type="button" class="secondary" id="cancelCharityEdit" style="display:none;" data-i18n="btn_cancel">ביטול</button></div>
     </section>
 
     <section>
@@ -377,9 +384,10 @@ const I18N = {
     year_charity_title:"סיכום שנתי — צדקה", label_charity_year:"צדקה לשנה",
     donation_list_title:"רשימת נתינות", table_amount:"סכום", table_recipient:"למי", table_datetime:"תאריך ושעה", empty_donations:"עדיין אין רישומי נתינה",
     export_btn:"ייצוא לאקסל", export_unavailable:"ייצוא קבצים אינו זמין כרגע כאן",
-    drive_sync_title:"סנכרון אוטומטי לדרייב", drive_sync_hint:"כשמופעל, כל רישום חדש מעדכן אוטומטית קובץ אקסל אחד ב-Google Drive שלך",
-    drive_sync_label:"עדכן אוטומטית ל-Google Drive", drive_syncing:"מסנכרן…", drive_synced:"✓ מסונכרן לדרייב",
+    drive_sync_title:"סנכרון ל-Google Sheets בדרייב שלך", drive_sync_hint:"גיליון אחד עם שתי לשוניות (לימוד וצדקה) שנוצר בדרייב של כל משתמש ומתעדכן אוטומטית אחרי כל שינוי.",
+    drive_sync_label:"עדכן אוטומטית את הגיליון בדרייב שלי", drive_syncing:"מסנכרן…", drive_synced:"✓ מסונכרן לדרייב",
     drive_sync_error:"שגיאה בסנכרון לדרייב", drive_unavailable:"Google Drive אינו זמין כרגע", drive_open_link:"פתח את הקובץ בדרייב",
+    gs_connect:"התחבר / חבר מחדש ל-Google", gs_open:"פתח את הגיליון", gs_not_configured:"החיבור ל-Google עדיין לא הוגדר באתר (חסר Client ID)", gs_need_reconnect:"צריך לחבר מחדש — לחץ על 'התחבר / חבר מחדש ל-Google'", btn_save_edit:"שמור שינוי", btn_cancel:"ביטול", confirm_delete:"למחוק את התרומה הזו?",
     today_prefix:"היום: ",
     nav_profile:"פרופיל", nav_study:"לימוד", nav_charity:"צדקה", nav_about:"מהו פלעדזש", nav_support:"תמיכה",
     btn_sign_out:"התנתקות",
@@ -423,9 +431,10 @@ const I18N = {
     year_charity_title:"Yearly summary — charity", label_charity_year:"Charity this year",
     donation_list_title:"Donation list", table_amount:"Amount", table_recipient:"Given to", table_datetime:"Date & time", empty_donations:"No donations logged yet",
     export_btn:"Export to Excel", export_unavailable:"File export isn't available here right now",
-    drive_sync_title:"Automatic Drive sync", drive_sync_hint:"When on, every new entry automatically updates one Excel file in your Google Drive",
-    drive_sync_label:"Auto-update to Google Drive", drive_syncing:"Syncing…", drive_synced:"✓ Synced to Drive",
+    drive_sync_title:"Sync to Google Sheets in your Drive", drive_sync_hint:"One spreadsheet with two tabs (study and charity), created in each user's own Drive and updated automatically after every change.",
+    drive_sync_label:"Auto-update the spreadsheet in my Drive", drive_syncing:"Syncing…", drive_synced:"✓ Synced to Drive",
     drive_sync_error:"Drive sync error", drive_unavailable:"Google Drive isn't available right now", drive_open_link:"Open the file in Drive",
+    gs_connect:"Connect / reconnect Google", gs_open:"Open the spreadsheet", gs_not_configured:"Google connection isn't set up on this site yet (missing Client ID)", gs_need_reconnect:"Please reconnect — press 'Connect / reconnect Google'", btn_save_edit:"Save changes", btn_cancel:"Cancel", confirm_delete:"Delete this donation?",
     today_prefix:"Today: ",
     nav_profile:"Profile", nav_study:"Study", nav_charity:"Charity", nav_about:"About Pledge", nav_support:"Support",
     btn_sign_out:"Sign out",
@@ -469,9 +478,10 @@ const I18N = {
     year_charity_title:"Resumen anual — caridad", label_charity_year:"Caridad este año",
     donation_list_title:"Lista de donaciones", table_amount:"Monto", table_recipient:"Entregado a", table_datetime:"Fecha y hora", empty_donations:"Todavía no hay donaciones registradas",
     export_btn:"Exportar a Excel", export_unavailable:"La exportación de archivos no está disponible aquí ahora",
-    drive_sync_title:"Sincronización automática con Drive", drive_sync_hint:"Cuando está activado, cada nuevo registro actualiza automáticamente un archivo de Excel en tu Google Drive",
-    drive_sync_label:"Actualizar automáticamente en Google Drive", drive_syncing:"Sincronizando…", drive_synced:"✓ Sincronizado con Drive",
+    drive_sync_title:"Sincronizar con Google Sheets en tu Drive", drive_sync_hint:"Una hoja de cálculo con dos pestañas (estudio y caridad), creada en el Drive de cada usuario y actualizada automáticamente tras cada cambio.",
+    drive_sync_label:"Actualizar automáticamente la hoja en mi Drive", drive_syncing:"Sincronizando…", drive_synced:"✓ Sincronizado con Drive",
     drive_sync_error:"Error de sincronización con Drive", drive_unavailable:"Google Drive no está disponible ahora", drive_open_link:"Abrir el archivo en Drive",
+    gs_connect:"Conectar / reconectar Google", gs_open:"Abrir la hoja", gs_not_configured:"La conexión con Google aún no está configurada en este sitio (falta el Client ID)", gs_need_reconnect:"Reconecta — pulsa 'Conectar / reconectar Google'", btn_save_edit:"Guardar cambios", btn_cancel:"Cancelar", confirm_delete:"¿Eliminar esta donación?",
     today_prefix:"Hoy: ",
     nav_profile:"Perfil", nav_study:"Estudio", nav_charity:"Caridad", nav_about:"Qué es Pledge", nav_support:"Soporte",
     btn_sign_out:"Cerrar sesión",
@@ -627,6 +637,7 @@ function fmtDateTime(ts){
 }
 
 function sumStudy(month){ return data.studyEntries.filter(e=>e.month===month).reduce((s,e)=>s+(+e.studyMin||0),0); }
+function escHtml(v){ return String(v==null?'':v).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function goalCur(){ return data.currency==='$' ? '$' : '₪'; }
 function rate(){ return (+data.usdRate>0) ? +data.usdRate : 3.6; }
 function toGoalCur(amount, fromCur){
@@ -672,7 +683,7 @@ function applyLanguage(){
   showProfileView();
   renderHebDate();
   render();
-  if(data.driveSync) setDriveStatus(data.driveFileId ? t('drive_synced') : '');
+  if(data.driveSync) setDriveStatus(data.sheetId ? t('drive_synced') : '');
   renderFeed();
 }
 
@@ -718,10 +729,10 @@ function render(){
   document.getElementById('yCharitySub').textContent = yCharityGoal
     ? `${fmtMoney(totalCharity)}${goalCur()}${t('out_of')}${fmtMoney(yCharityGoal)}${goalCur()}` : t('hint_set_goal');
 
-  const donations = data.charityEntries.slice().reverse();
+  const donations = data.charityEntries.map((d,i)=>({d,i})).reverse();
   document.getElementById('donationListWrap').innerHTML = donations.length
-    ? `<table><thead><tr><th>${t('table_month')}</th><th>${t('table_amount')}</th><th>${t('table_recipient')}</th><th>${t('table_datetime')}</th></tr></thead><tbody>${
-        donations.map(d=>`<tr><td>${monthLabel(d.month)}</td><td>${fmtMoney(d.amount)}${d.currency||goalCur()}${(d.currency||goalCur())!==goalCur() ? `<br><small style="color:var(--ink-dim)">≈ ${fmtMoney(entryInGoal(d))}${goalCur()}</small>` : ''}</td><td>${d.recipient||'—'}</td><td>${fmtDateTime(d.ts)}</td></tr>`).join('')
+    ? `<table><thead><tr><th>${t('table_month')}</th><th>${t('table_amount')}</th><th>${t('table_recipient')}</th><th>${t('table_datetime')}</th><th></th></tr></thead><tbody>${
+        donations.map(({d,i})=>`<tr><td>${monthLabel(d.month)}</td><td>${fmtMoney(d.amount)}${d.currency||goalCur()}${(d.currency||goalCur())!==goalCur() ? `<br><small style="color:var(--ink-dim)">≈ ${fmtMoney(entryInGoal(d))}${goalCur()}</small>` : ''}</td><td>${escHtml(d.recipient)||'—'}</td><td>${fmtDateTime(d.ts)}</td><td style="white-space:nowrap"><button type="button" class="icon-btn" data-edit="${i}" title="${t('btn_edit')}">✎</button><button type="button" class="icon-btn" data-del="${i}" title="🗑">🗑</button></td></tr>`).join('')
       }</tbody></table>`
     : `<p class="empty">${t('empty_donations')}</p>`;
 }
@@ -822,16 +833,16 @@ document.getElementById('exportExcel').addEventListener('click', async ()=>{
     const wbArray = buildWorkbook();
     const blob = new Blob([wbArray], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
 
-    if(!window.claude || typeof window.claude.use !== 'function'){
-      alert(t('export_unavailable'));
-      return;
+    let downloads = null;
+    if(window.claude && typeof window.claude.use === 'function'){ try{ downloads = await window.claude.use('downloads'); }catch(_){} }
+    if(downloads){
+      await downloads.save({filename:'pledge-data.xlsx', data: blob});
+    } else {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'pledge-data.xlsx';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href), 5000);
     }
-    const downloads = await window.claude.use('downloads');
-    if(!downloads){
-      alert(t('export_unavailable'));
-      return;
-    }
-    await downloads.save({filename:'pledge-data.xlsx', data: blob});
   }catch(err){
     console.error('Export failed', err);
   }finally{
@@ -840,66 +851,125 @@ document.getElementById('exportExcel').addEventListener('click', async ()=>{
   }
 });
 
-// ---- Google Drive auto-sync ----
-const DRIVE_FILE_TITLE = 'Pledge Data';
-
-async function getMcp(){
-  if(!window.claude || typeof window.claude.use !== 'function') return null;
-  try{ return await window.claude.use('mcp'); }catch(e){ return null; }
-}
+// ---- Google Sheets sync (each user's own Drive) ----
+// To enable: create an OAuth Client ID (type "Web application") in Google Cloud, enable the Google Sheets API,
+// add this site's address under "Authorized JavaScript origins", and paste the Client ID below.
+const GOOGLE_CLIENT_ID = '';
+const GS_SCOPE = 'https://www.googleapis.com/auth/drive.file';
+let gTokenClient = null, gToken = null, gTokenExp = 0, gsSyncing = false, gsSyncAgain = false;
 
 function setDriveStatus(text){
   const el = document.getElementById('driveSyncStatus');
   if(el) el.textContent = text;
 }
-
-async function syncToDrive(){
+function renderGsLink(){
+  const a = document.getElementById('gsOpenLink');
+  if(!a) return;
+  if(data.sheetUrl){ a.href = data.sheetUrl; a.style.display = 'inline'; }
+  else { a.style.display = 'none'; }
+}
+function loadGsi(){
+  return new Promise((resolve, reject)=>{
+    if(window.google && google.accounts && google.accounts.oauth2) return resolve();
+    const sc = document.createElement('script');
+    sc.src = 'https://accounts.google.com/gsi/client';
+    sc.onload = ()=>resolve(); sc.onerror = reject;
+    document.head.appendChild(sc);
+  });
+}
+async function getGoogleToken(interactive){
+  if(gToken && Date.now() < gTokenExp - 60000) return gToken;
+  await loadGsi();
+  return new Promise((resolve, reject)=>{
+    const timer = setTimeout(()=>reject(new Error('need_auth')), 20000);
+    if(!gTokenClient){
+      gTokenClient = google.accounts.oauth2.initTokenClient({client_id: GOOGLE_CLIENT_ID, scope: GS_SCOPE, callback: ()=>{}});
+    }
+    gTokenClient.callback = (resp)=>{
+      clearTimeout(timer);
+      if(resp.error || !resp.access_token) return reject(new Error('need_auth'));
+      gToken = resp.access_token; gTokenExp = Date.now() + (resp.expires_in||3600)*1000;
+      resolve(gToken);
+    };
+    gTokenClient.error_callback = ()=>{ clearTimeout(timer); reject(new Error('need_auth')); };
+    gTokenClient.requestAccessToken({prompt: interactive ? 'consent' : ''});
+  });
+}
+async function gFetch(tok, url, method, body){
+  const res = await fetch(url, {method: method||'GET', headers: {'Authorization':'Bearer '+tok, 'Content-Type':'application/json'}, body: body ? JSON.stringify(body) : undefined});
+  if(res.status===401){ gToken = null; throw new Error('need_auth'); }
+  if(!res.ok){ const e = new Error('http_'+res.status); e.status = res.status; throw e; }
+  return res.json();
+}
+async function createSpreadsheet(tok){
+  const titles = [t('nav_study'), t('nav_charity')];
+  const r = await gFetch(tok, 'https://sheets.googleapis.com/v4/spreadsheets', 'POST', {
+    properties:{title:'Pledge Data'}, sheets: titles.map(n=>({properties:{title:n}}))
+  });
+  data.sheetId = r.spreadsheetId; data.sheetUrl = r.spreadsheetUrl; data.sheetTitles = titles;
+  save(); renderGsLink();
+}
+async function ensureSpreadsheet(tok){
+  if(data.sheetId){
+    try{
+      const r = await gFetch(tok, `https://sheets.googleapis.com/v4/spreadsheets/${data.sheetId}?fields=sheets.properties.title`);
+      const titles = (r.sheets||[]).map(x=>x.properties.title);
+      if(titles.length >= 2){ data.sheetTitles = titles.slice(0,2); return; }
+    }catch(e){
+      if(e.message==='need_auth') throw e;
+    }
+  }
+  await createSpreadsheet(tok);
+}
+function sheetValues(){
+  const goal = goalCur();
+  const study = [[t('table_month'), t('label_hours'), t('label_minutes')]];
+  for(const e of data.studyEntries){ const m = +e.studyMin||0; study.push([monthLabel(e.month), Math.floor(m/60), m%60]); }
+  const charity = [[t('table_month'), t('table_amount'), t('label_currency'), t('table_amount')+' ('+goal+')', t('table_recipient'), t('table_datetime')]];
+  for(const e of data.charityEntries){
+    charity.push([monthLabel(e.month), +e.amount||0, e.currency||goal, Math.round(entryInGoal(e)*100)/100, e.recipient||'', e.ts ? fmtDateTime(e.ts) : '']);
+  }
+  return {study, charity};
+}
+async function writeSheets(tok){
+  const q = (n)=>"'"+String(n).replace(/'/g,"''")+"'";
+  const [t0, t1] = data.sheetTitles;
+  const v = sheetValues();
+  const base = `https://sheets.googleapis.com/v4/spreadsheets/${data.sheetId}/values`;
+  await gFetch(tok, base+':batchClear', 'POST', {ranges:[q(t0)+'!A:Z', q(t1)+'!A:Z']});
+  await gFetch(tok, base+':batchUpdate', 'POST', {valueInputOption:'RAW', data:[
+    {range:q(t0)+'!A1', values:v.study}, {range:q(t1)+'!A1', values:v.charity}
+  ]});
+}
+async function syncToDrive(interactive){
   if(!data.driveSync) return;
+  if(!GOOGLE_CLIENT_ID){ setDriveStatus(t('gs_not_configured')); return; }
+  if(gsSyncing){ gsSyncAgain = true; return; }
+  gsSyncing = true;
   setDriveStatus(t('drive_syncing'));
   try{
-    await ensureXLSX();
-    const wbArray = buildWorkbook();
-    const base64 = arrayBufferToBase64(wbArray);
-
-    const mcp = await getMcp();
-    if(!mcp){ setDriveStatus(t('drive_unavailable')); return; }
-
-    if(data.driveFileId){
-      try{ await mcp.callTool('Google Drive', 'trash_file', {fileId: data.driveFileId}); }catch(e){ /* may already be gone */ }
-      data.driveFileId = null;
-    } else {
-      try{
-        const searchRes = await mcp.callTool('Google Drive', 'search_files', {query: `title = '${DRIVE_FILE_TITLE}'`});
-        const files = searchRes && searchRes.payload && searchRes.payload.files;
-        if(files && files.length){
-          await mcp.callTool('Google Drive', 'trash_file', {fileId: files[0].id});
-        }
-      }catch(e){ /* ignore lookup failure, proceed to create */ }
-    }
-
-    const createRes = await mcp.callTool('Google Drive', 'create_file', {
-      title: DRIVE_FILE_TITLE,
-      base64Content: base64,
-      contentMimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
-    });
-    const payload = createRes && createRes.payload;
-    if(payload && payload.id){
-      data.driveFileId = payload.id;
-      data.driveFileUrl = payload.viewUrl || null;
-    }
-    save();
+    const tok = await getGoogleToken(!!interactive);
+    await ensureSpreadsheet(tok);
+    await writeSheets(tok);
     setDriveStatus(t('drive_synced'));
   }catch(err){
-    console.error('Drive sync failed', err);
-    setDriveStatus(t('drive_sync_error'));
+    console.error('Sheets sync failed', err);
+    setDriveStatus(err && err.message==='need_auth' ? t('gs_need_reconnect') : t('drive_sync_error'));
+  }finally{
+    gsSyncing = false;
+    if(gsSyncAgain){ gsSyncAgain = false; syncToDrive(false); }
   }
 }
-
 document.getElementById('driveSyncToggle').addEventListener('change', (e)=>{
   data.driveSync = e.target.checked;
   save();
-  if(data.driveSync) syncToDrive();
-  else setDriveStatus('');
+  if(data.driveSync) syncToDrive(true); else setDriveStatus('');
+});
+document.getElementById('gsConnectBtn').addEventListener('click', ()=>{
+  data.driveSync = true;
+  document.getElementById('driveSyncToggle').checked = true;
+  save();
+  syncToDrive(true);
 });
 
 // ---- Study timer ----
@@ -962,17 +1032,58 @@ document.getElementById('addStudyEntry').addEventListener('click', ()=>{
   syncToDrive();
 });
 
+let editingCharityIdx = null;
+function setCharityEditMode(on){
+  const addBtn = document.getElementById('addCharityEntry');
+  addBtn.dataset.i18n = on ? 'btn_save_edit' : 'btn_add_entry';
+  addBtn.textContent = t(addBtn.dataset.i18n);
+  document.getElementById('cancelCharityEdit').style.display = on ? '' : 'none';
+  if(!on) editingCharityIdx = null;
+}
+function clearCharityForm(){
+  document.getElementById('entryCharityAmount').value=''; document.getElementById('entryRecipient').value='';
+}
 document.getElementById('addCharityEntry').addEventListener('click', ()=>{
   const month = document.getElementById('charityEntryMonth').value;
   const amount = +document.getElementById('entryCharityAmount').value || 0;
   const currency = document.getElementById('entryCharityCurrency').value === '$' ? '$' : '₪';
   const recipient = document.getElementById('entryRecipient').value.trim();
   if(amount===0) return;
-  data.charityEntries.push({month, amount, currency, recipient, ts: Date.now()});
+  if(editingCharityIdx!=null && data.charityEntries[editingCharityIdx]){
+    const old = data.charityEntries[editingCharityIdx];
+    data.charityEntries[editingCharityIdx] = Object.assign({}, old, {month, amount, currency, recipient, editedAt: Date.now()});
+    setCharityEditMode(false);
+  } else {
+    data.charityEntries.push({month, amount, currency, recipient, ts: Date.now()});
+  }
   save();
-  document.getElementById('entryCharityAmount').value=''; document.getElementById('entryRecipient').value='';
+  clearCharityForm();
   render();
   syncToDrive();
+});
+document.getElementById('cancelCharityEdit').addEventListener('click', ()=>{ setCharityEditMode(false); clearCharityForm(); });
+document.getElementById('donationListWrap').addEventListener('click', (ev)=>{
+  const eb = ev.target.closest('[data-edit]'), db = ev.target.closest('[data-del]');
+  if(eb){
+    const i = +eb.dataset.edit, e = data.charityEntries[i];
+    if(!e) return;
+    editingCharityIdx = i;
+    const sel = document.getElementById('charityEntryMonth');
+    if(![...sel.options].some(o=>o.value===e.month)){ const o=document.createElement('option'); o.value=e.month; o.textContent=monthLabel(e.month); sel.appendChild(o); }
+    sel.value = e.month;
+    document.getElementById('entryCharityAmount').value = e.amount;
+    document.getElementById('entryCharityCurrency').value = e.currency==='$' ? '$' : '₪';
+    document.getElementById('entryRecipient').value = e.recipient || '';
+    setCharityEditMode(true);
+    document.getElementById('charityEntry').scrollIntoView({behavior:'smooth', block:'start'});
+  } else if(db){
+    const i = +db.dataset.del;
+    if(!data.charityEntries[i]) return;
+    if(!confirm(t('confirm_delete'))) return;
+    data.charityEntries.splice(i,1);
+    if(editingCharityIdx!=null){ setCharityEditMode(false); clearCharityForm(); }
+    save(); render(); syncToDrive();
+  }
 });
 
 document.getElementById('studyEntryMonth').addEventListener('change', render);
@@ -1001,6 +1112,8 @@ document.querySelectorAll('.navbtn').forEach(btn=>{
 });
 
 function initAppUI(){
+  renderGsLink();
+  if(GOOGLE_CLIENT_ID) loadGsi().catch(()=>{});
   data.currency = goalCur();
   if(!(+data.usdRate>0)) data.usdRate = 3.6;
   document.getElementById('entryCharityCurrency').value = goalCur();
@@ -1008,7 +1121,7 @@ function initAppUI(){
   document.getElementById('pRate').value = rate();
   document.getElementById('pLeap').checked = !!data.leapYear;
   document.getElementById('driveSyncToggle').checked = !!data.driveSync;
-  if(data.driveSync) setDriveStatus(data.driveFileId ? t('drive_synced') : '');
+  if(data.driveSync) setDriveStatus(data.sheetId ? t('drive_synced') : '');
   document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active', b.dataset.lang===data.lang));
   document.documentElement.lang = data.lang;
   document.documentElement.dir = data.lang==='he' ? 'rtl' : 'ltr';
