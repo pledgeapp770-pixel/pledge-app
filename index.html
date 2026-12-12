@@ -170,6 +170,25 @@
       </div>
       <p class="hint" id="driveSyncStatus"></p>
     </section>
+
+    <section id="feedSection">
+      <h2 data-i18n="feed_title">קישור פרטי לאקסל / Google Sheets</h2>
+      <p class="hint" data-i18n="feed_hint">קישור אישי שמציג את הנתונים שלך כטבלה. מדביקים אותו פעם אחת באקסל או ב-Google Sheets, והגיליון מתרענן לבד.</p>
+      <div id="feedLinks" style="display:none;">
+        <div class="field" style="margin-bottom:10px;"><label data-i18n="feed_study_link">קישור ללימוד</label>
+          <input type="text" id="feedStudyUrl" readonly dir="ltr">
+          <div class="btnrow"><button type="button" class="secondary" data-copy="feedStudyUrl" data-i18n="btn_copy">העתק</button></div></div>
+        <div class="field" style="margin-bottom:10px;"><label data-i18n="feed_charity_link">קישור לצדקה</label>
+          <input type="text" id="feedCharityUrl" readonly dir="ltr">
+          <div class="btnrow"><button type="button" class="secondary" data-copy="feedCharityUrl" data-i18n="btn_copy">העתק</button></div></div>
+        <p class="hint" data-i18n="feed_howto">Google Sheets: בתא כלשהו כותבים =IMPORTDATA("הקישור"). אקסל: Data ← From Web ← מדביקים את הקישור. את הקישור אל תשתף עם אחרים.</p>
+      </div>
+      <div class="btnrow">
+        <button id="feedCreate" data-i18n="btn_feed_create">צור קישור</button>
+        <button class="secondary" id="feedRevoke" style="display:none;" data-i18n="btn_feed_revoke">בטל קישור</button>
+      </div>
+      <p class="hint" id="feedStatus"></p>
+    </section>
   </div>
 
   <!-- ==== STUDY PAGE ==== -->
@@ -364,6 +383,9 @@ const I18N = {
     today_prefix:"היום: ",
     nav_profile:"פרופיל", nav_study:"לימוד", nav_charity:"צדקה", nav_about:"מהו פלעדזש", nav_support:"תמיכה",
     btn_sign_out:"התנתקות",
+    btn_feed_create:"צור קישור", btn_feed_regen:"צור קישור חדש (מבטל את הישן)", btn_feed_revoke:"בטל קישור", btn_copy:"העתק", feed_copied:"הועתק", feed_error:"לא הצלחתי ליצור קישור",
+    feed_title:"קישור פרטי לאקסל / Google Sheets", feed_hint:"קישור אישי שמציג את הנתונים שלך כטבלה. מדביקים אותו פעם אחת באקסל או ב-Google Sheets, והגיליון מתרענן לבד.",
+    feed_study_link:"קישור ללימוד", feed_charity_link:"קישור לצדקה", feed_howto:"Google Sheets: בתא כלשהו כותבים =IMPORTDATA(\"הקישור\"). אקסל: Data ← From Web ← מדביקים את הקישור. את הקישור אל תשתף עם אחרים.",
     auth_title:"ברוך הבא ל-Pledge", auth_hint:"התחבר כדי לשמור את הנתונים שלך בבטחה",
     auth_signin_tab:"התחברות", auth_signup_tab:"הרשמה", auth_email:"אימייל", auth_password:"סיסמה",
     auth_missing_fields:"נא למלא אימייל וסיסמה", auth_check_email:"נרשמת בהצלחה! בדוק את תיבת המייל שלך לאישור החשבון, ואז התחבר.",
@@ -407,6 +429,9 @@ const I18N = {
     today_prefix:"Today: ",
     nav_profile:"Profile", nav_study:"Study", nav_charity:"Charity", nav_about:"About Pledge", nav_support:"Support",
     btn_sign_out:"Sign out",
+    btn_feed_create:"Create link", btn_feed_regen:"Create new link (revokes the old one)", btn_feed_revoke:"Revoke link", btn_copy:"Copy", feed_copied:"Copied", feed_error:"Couldn't create the link",
+    feed_title:"Private link for Excel / Google Sheets", feed_hint:"A personal link that shows your data as a table. Paste it once into Excel or Google Sheets and the sheet refreshes by itself.",
+    feed_study_link:"Study link", feed_charity_link:"Charity link", feed_howto:"Google Sheets: in any cell type =IMPORTDATA(\"the link\"). Excel: Data → From Web → paste the link. Don't share the link with anyone.",
     auth_title:"Welcome to Pledge", auth_hint:"Sign in to keep your data safe",
     auth_signin_tab:"Sign in", auth_signup_tab:"Sign up", auth_email:"Email", auth_password:"Password",
     auth_missing_fields:"Please enter an email and password", auth_check_email:"Signed up! Check your inbox to confirm your account, then sign in.",
@@ -450,6 +475,9 @@ const I18N = {
     today_prefix:"Hoy: ",
     nav_profile:"Perfil", nav_study:"Estudio", nav_charity:"Caridad", nav_about:"Qué es Pledge", nav_support:"Soporte",
     btn_sign_out:"Cerrar sesión",
+    btn_feed_create:"Crear enlace", btn_feed_regen:"Crear enlace nuevo (anula el anterior)", btn_feed_revoke:"Anular enlace", btn_copy:"Copiar", feed_copied:"Copiado", feed_error:"No se pudo crear el enlace",
+    feed_title:"Enlace privado para Excel / Google Sheets", feed_hint:"Un enlace personal que muestra tus datos como tabla. Pégalo una vez en Excel o Google Sheets y la hoja se actualiza sola.",
+    feed_study_link:"Enlace de estudio", feed_charity_link:"Enlace de caridad", feed_howto:"Google Sheets: en cualquier celda escribe =IMPORTDATA(\"el enlace\"). Excel: Data → From Web → pega el enlace. No compartas el enlace.",
     auth_title:"Bienvenido a Pledge", auth_hint:"Inicia sesión para guardar tus datos de forma segura",
     auth_signin_tab:"Iniciar sesión", auth_signup_tab:"Registrarse", auth_email:"Correo electrónico", auth_password:"Contraseña",
     auth_missing_fields:"Ingresa un correo y una contraseña", auth_check_email:"¡Registrado! Revisa tu correo para confirmar la cuenta y luego inicia sesión.",
@@ -645,6 +673,7 @@ function applyLanguage(){
   renderHebDate();
   render();
   if(data.driveSync) setDriveStatus(data.driveFileId ? t('drive_synced') : '');
+  renderFeed();
 }
 
 function render(){
@@ -1010,6 +1039,50 @@ document.getElementById('fetchRateBtn').addEventListener('click', async ()=>{
   }
 });
 
+// ---- Private feed link ----
+const FEED_BASE = SUPABASE_URL + '/functions/v1/pledge-feed';
+let feedToken = null;
+function genToken(){ const a = new Uint8Array(24); crypto.getRandomValues(a); return Array.from(a, b=>b.toString(16).padStart(2,'0')).join(''); }
+function renderFeed(){
+  const has = !!feedToken;
+  document.getElementById('feedLinks').style.display = has ? 'block' : 'none';
+  document.getElementById('feedRevoke').style.display = has ? '' : 'none';
+  const cb = document.getElementById('feedCreate');
+  cb.dataset.i18n = has ? 'btn_feed_regen' : 'btn_feed_create';
+  cb.textContent = t(cb.dataset.i18n);
+  if(has){
+    document.getElementById('feedStudyUrl').value = `${FEED_BASE}?token=${feedToken}&sheet=study`;
+    document.getElementById('feedCharityUrl').value = `${FEED_BASE}?token=${feedToken}&sheet=charity`;
+  }
+}
+async function loadFeedToken(){
+  try{
+    const { data: r } = await supabaseClient.from('pledge_data').select('feed_token').eq('user_id', currentUserId).maybeSingle();
+    feedToken = (r && r.feed_token) || null;
+  }catch(e){ feedToken = null; }
+  renderFeed();
+}
+async function setFeedToken(tok){
+  const st = document.getElementById('feedStatus');
+  st.textContent = '';
+  try{
+    await saveToSupabase();
+    const { error } = await supabaseClient.from('pledge_data').update({feed_token: tok}).eq('user_id', currentUserId);
+    if(error) throw error;
+    feedToken = tok;
+  }catch(e){
+    console.error('feed token failed', e);
+    st.textContent = t('feed_error');
+  }
+  renderFeed();
+}
+document.getElementById('feedCreate').addEventListener('click', ()=>setFeedToken(genToken()));
+document.getElementById('feedRevoke').addEventListener('click', ()=>setFeedToken(null));
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click', async ()=>{
+  const v = document.getElementById(b.dataset.copy).value;
+  try{ await navigator.clipboard.writeText(v); const old=b.textContent; b.textContent=t('feed_copied'); setTimeout(()=>{b.textContent=t('btn_copy');},1500); }catch(e){}
+}));
+
 // ---- Auth flow ----
 let authMode = 'signin';
 
@@ -1032,6 +1105,7 @@ async function onAuthenticated(userId){
   document.getElementById('appRoot').style.display = 'block';
   data = await loadUserData();
   initAppUI();
+  loadFeedToken();
 }
 
 function showAuthGate(){
