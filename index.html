@@ -162,7 +162,6 @@
         <p id="sumRate"></p>
         <div class="btnrow" style="margin-top:10px;">
           <button class="secondary" id="editProfile" data-i18n="btn_edit">ערוך</button>
-          <button class="secondary" id="exportExcel" data-i18n="export_btn">ייצוא לאקסל</button>
           <button class="secondary" id="resetAll" data-i18n="btn_reset_all">איפוס הכל</button>
           <button class="secondary" id="signOutBtn" data-i18n="btn_sign_out">התנתקות</button>
         </div>
@@ -178,31 +177,12 @@
       </div>
       <div class="btnrow">
         <button type="button" class="secondary" id="gsConnectBtn" data-i18n="gs_connect">התחבר / חבר מחדש ל-Google</button>
+        <button type="button" class="secondary" id="gsRecreateBtn" style="display:none;" data-i18n="gs_recreate">צור גיליון חדש</button>
         <a id="gsOpenLink" class="gs-link" href="#" target="_blank" rel="noopener" data-i18n="gs_open">פתח את הגיליון</a>
       </div>
       <p class="hint" id="driveSyncStatus"></p>
     </section>
 
-    <section id="feedSection">
-      <h2 data-i18n="feed_title">קישור פרטי לאקסל / Google Sheets</h2>
-      <p class="hint" data-i18n="feed_hint">קישור אישי שמציג את הנתונים שלך כטבלה. מדביקים אותו פעם אחת באקסל או ב-Google Sheets, והגיליון מתרענן לבד.</p>
-      <div id="feedLinks" style="display:none;">
-        <div class="field" style="margin-bottom:10px;"><label data-i18n="feed_study_link">קישור ללימוד</label>
-          <input type="text" id="feedStudyUrl" readonly dir="ltr">
-          <div class="btnrow"><button type="button" class="secondary" data-copy="feedStudyUrl" data-i18n="btn_copy">העתק</button></div></div>
-        <div class="field" style="margin-bottom:10px;"><label data-i18n="feed_charity_link">קישור לצדקה</label>
-          <input type="text" id="feedCharityUrl" readonly dir="ltr">
-          <div class="btnrow"><button type="button" class="secondary" data-copy="feedCharityUrl" data-i18n="btn_copy">העתק</button></div></div>
-        <div class="btnrow" style="margin-bottom:6px;"><button type="button" id="feedDownload" data-i18n="btn_feed_download">הורד קובץ מוכן ל-Google Sheets</button></div>
-        <p class="hint" data-i18n="feed_download_hint">מורידים את הקובץ, מעלים לדרייב ופותחים עם Google Sheets. שתי הלשוניות כבר מחוברות לנתונים שלך.</p>
-        <p class="hint" data-i18n="feed_howto">Google Sheets: בתא כלשהו כותבים =IMPORTDATA("הקישור"). אקסל: Data ← From Web ← מדביקים את הקישור. את הקישור אל תשתף עם אחרים.</p>
-      </div>
-      <div class="btnrow">
-        <button id="feedCreate" data-i18n="btn_feed_create">צור קישור</button>
-        <button class="secondary" id="feedRevoke" style="display:none;" data-i18n="btn_feed_revoke">בטל קישור</button>
-      </div>
-      <p class="hint" id="feedStatus"></p>
-    </section>
   </div>
 
   <!-- ==== STUDY PAGE ==== -->
@@ -394,7 +374,8 @@ const I18N = {
     drive_sync_title:"סנכרון ל-Google Sheets בדרייב שלך", drive_sync_hint:"גיליון אחד עם שתי לשוניות (לימוד וצדקה) שנוצר בדרייב של כל משתמש ומתעדכן אוטומטית אחרי כל שינוי.",
     drive_sync_label:"עדכן אוטומטית את הגיליון בדרייב שלי", drive_syncing:"מסנכרן…", drive_synced:"✓ מסונכרן לדרייב",
     drive_sync_error:"שגיאה בסנכרון לדרייב", drive_unavailable:"Google Drive אינו זמין כרגע", drive_open_link:"פתח את הקובץ בדרייב",
-    gs_connect:"התחבר / חבר מחדש ל-Google", gs_open:"פתח את הגיליון", gs_not_configured:"כדי לסנכרן ל-Google Sheets צריך להתחבר עם Google", gs_need_reconnect:"צריך לחבר מחדש — לחץ על 'התחבר / חבר מחדש ל-Google'", btn_save_edit:"שמור שינוי", btn_cancel:"ביטול", confirm_delete:"למחוק את התרומה הזו?",
+    gs_connect:"התחבר / חבר מחדש ל-Google",
+    gs_recreate:"צור גיליון חדש", gs_recreate_confirm:"ליצור גיליון חדש בדרייב? הגיליון הישן יישאר בדרייב שלך ולא יתעדכן יותר.", gs_open:"פתח את הגיליון", gs_not_configured:"כדי לסנכרן ל-Google Sheets צריך להתחבר עם Google", gs_need_reconnect:"צריך לחבר מחדש — לחץ על 'התחבר / חבר מחדש ל-Google'", btn_save_edit:"שמור שינוי", btn_cancel:"ביטול", confirm_delete:"למחוק את התרומה הזו?",
     today_prefix:"היום: ",
     nav_profile:"פרופיל", nav_study:"לימוד", nav_charity:"צדקה", nav_about:"מהו פלעדזש", nav_support:"תמיכה",
     btn_sign_out:"התנתקות",
@@ -443,7 +424,8 @@ const I18N = {
     drive_sync_title:"Sync to Google Sheets in your Drive", drive_sync_hint:"One spreadsheet with two tabs (study and charity), created in each user's own Drive and updated automatically after every change.",
     drive_sync_label:"Auto-update the spreadsheet in my Drive", drive_syncing:"Syncing…", drive_synced:"✓ Synced to Drive",
     drive_sync_error:"Drive sync error", drive_unavailable:"Google Drive isn't available right now", drive_open_link:"Open the file in Drive",
-    gs_connect:"Connect / reconnect Google", gs_open:"Open the spreadsheet", gs_not_configured:"To sync to Google Sheets, sign in with Google", gs_need_reconnect:"Please reconnect — press 'Connect / reconnect Google'", btn_save_edit:"Save changes", btn_cancel:"Cancel", confirm_delete:"Delete this donation?",
+    gs_connect:"Connect / reconnect Google",
+    gs_recreate:"Create a new spreadsheet", gs_recreate_confirm:"Create a new spreadsheet in Drive? The old one stays in your Drive and will no longer be updated.", gs_open:"Open the spreadsheet", gs_not_configured:"To sync to Google Sheets, sign in with Google", gs_need_reconnect:"Please reconnect — press 'Connect / reconnect Google'", btn_save_edit:"Save changes", btn_cancel:"Cancel", confirm_delete:"Delete this donation?",
     today_prefix:"Today: ",
     nav_profile:"Profile", nav_study:"Study", nav_charity:"Charity", nav_about:"About Pledge", nav_support:"Support",
     btn_sign_out:"Sign out",
@@ -492,7 +474,8 @@ const I18N = {
     drive_sync_title:"Sincronizar con Google Sheets en tu Drive", drive_sync_hint:"Una hoja de cálculo con dos pestañas (estudio y caridad), creada en el Drive de cada usuario y actualizada automáticamente tras cada cambio.",
     drive_sync_label:"Actualizar automáticamente la hoja en mi Drive", drive_syncing:"Sincronizando…", drive_synced:"✓ Sincronizado con Drive",
     drive_sync_error:"Error de sincronización con Drive", drive_unavailable:"Google Drive no está disponible ahora", drive_open_link:"Abrir el archivo en Drive",
-    gs_connect:"Conectar / reconectar Google", gs_open:"Abrir la hoja", gs_not_configured:"Para sincronizar con Google Sheets, inicia sesión con Google", gs_need_reconnect:"Reconecta — pulsa 'Conectar / reconectar Google'", btn_save_edit:"Guardar cambios", btn_cancel:"Cancelar", confirm_delete:"¿Eliminar esta donación?",
+    gs_connect:"Conectar / reconectar Google",
+    gs_recreate:"Crear una hoja nueva", gs_recreate_confirm:"¿Crear una hoja nueva en Drive? La anterior se queda en tu Drive y ya no se actualizará.", gs_open:"Abrir la hoja", gs_not_configured:"Para sincronizar con Google Sheets, inicia sesión con Google", gs_need_reconnect:"Reconecta — pulsa 'Conectar / reconectar Google'", btn_save_edit:"Guardar cambios", btn_cancel:"Cancelar", confirm_delete:"¿Eliminar esta donación?",
     today_prefix:"Hoy: ",
     nav_profile:"Perfil", nav_study:"Estudio", nav_charity:"Caridad", nav_about:"Qué es Pledge", nav_support:"Soporte",
     btn_sign_out:"Cerrar sesión",
@@ -697,7 +680,6 @@ function applyLanguage(){
   renderHebDate();
   render();
   if(data.driveSync) setDriveStatus(data.sheetId ? t('drive_synced') : '');
-  renderFeed();
 }
 
 function render(){
@@ -782,92 +764,10 @@ document.getElementById('editProfile').addEventListener('click', ()=>{
   showProfileView();
 });
 
-// ---- Excel export ----
-function ensureXLSX(){
-  if(window.XLSX) return Promise.resolve();
-  return new Promise((resolve, reject)=>{
-    const s = document.createElement('script');
-    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
-    s.onload = resolve;
-    s.onerror = reject;
-    document.head.appendChild(s);
-  });
-}
-
-// ---- Shared workbook builder ----
-function buildWorkbook(){
-  const wb = XLSX.utils.book_new();
-
-  const studyRows = data.studyEntries.map(e=>({
-    [t('table_month')]: monthLabel(e.month),
-    [t('label_hours')]: Math.floor((e.studyMin||0)/60),
-    [t('label_minutes')]: (e.studyMin||0)%60
-  }));
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(studyRows), t('nav_study').slice(0,31));
-
-  const charityRows = data.charityEntries.map(e=>({
-    [t('table_month')]: monthLabel(e.month),
-    [t('table_amount')]: e.amount,
-    [t('label_currency')]: e.currency || goalCur(),
-    [t('table_amount')+' ('+goalCur()+')']: Math.round(entryInGoal(e)*100)/100,
-    [t('table_recipient')]: e.recipient || '',
-    [t('table_datetime')]: fmtDateTime(e.ts)
-  }));
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(charityRows), t('nav_charity').slice(0,31));
-
-  const profileRows = [{
-    [t('label_name')]: data.name || '',
-    [t('label_year')]: data.hebYear || '',
-    [t('label_study_goal')]: data.studyGoalHours || 0,
-    [t('label_charity_goal')]: data.charityGoal || 0,
-    [t('label_currency')]: goalCur(),
-    [t('label_rate')]: rate()
-  }];
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(profileRows), t('nav_profile').slice(0,31));
-
-  return XLSX.write(wb, {type:'array', bookType:'xlsx'});
-}
-function arrayBufferToBase64(buf){
-  let binary = '';
-  const bytes = new Uint8Array(buf);
-  const chunk = 0x8000;
-  for(let i=0;i<bytes.length;i+=chunk){
-    binary += String.fromCharCode.apply(null, bytes.subarray(i, i+chunk));
-  }
-  return btoa(binary);
-}
-
-document.getElementById('exportExcel').addEventListener('click', async ()=>{
-  const btn = document.getElementById('exportExcel');
-  const originalText = btn.textContent;
-  try{
-    btn.disabled = true;
-    await ensureXLSX();
-    const wbArray = buildWorkbook();
-    const blob = new Blob([wbArray], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
-
-    let downloads = null;
-    if(window.claude && typeof window.claude.use === 'function'){ try{ downloads = await window.claude.use('downloads'); }catch(_){} }
-    if(downloads){
-      await downloads.save({filename:'pledge-data.xlsx', data: blob});
-    } else {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob); a.download = 'pledge-data.xlsx';
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(()=>URL.revokeObjectURL(a.href), 5000);
-    }
-  }catch(err){
-    console.error('Export failed', err);
-  }finally{
-    btn.disabled = false;
-    btn.textContent = originalText;
-  }
-});
-
 // ---- Google Sheets sync (each user's own Drive) ----
 // To enable: create an OAuth Client ID (type "Web application") in Google Cloud, enable the Google Sheets API,
 // add this site's address under "Authorized JavaScript origins", and paste the Client ID below.
-const GOOGLE_CLIENT_ID = '';
+const GOOGLE_CLIENT_ID = '831843960139-h3hsqc8tksddj63lpin02nmjd4p7764q.apps.googleusercontent.com';
 const GS_SCOPE = 'https://www.googleapis.com/auth/drive.file';
 let gTokenClient = null, gToken = null, gTokenExp = 0, gsSyncing = false, gsSyncAgain = false, gHint = '';
 function haveValidGToken(){ return !!gToken && Date.now() < gTokenExp - 60000; }
@@ -883,6 +783,8 @@ function setDriveStatus(text){
   if(el) el.textContent = text;
 }
 function renderGsLink(){
+  const rb = document.getElementById('gsRecreateBtn');
+  if(rb) rb.style.display = data.sheetId ? '' : 'none';
   const a = document.getElementById('gsOpenLink');
   if(!a) return;
   if(data.sheetUrl){ a.href = data.sheetUrl; a.style.display = 'inline'; }
@@ -927,14 +829,15 @@ async function createSpreadsheet(tok){
     properties:{title:'Pledge Data'}, sheets: titles.map(n=>({properties:{title:n}}))
   });
   data.sheetId = r.spreadsheetId; data.sheetUrl = r.spreadsheetUrl; data.sheetTitles = titles;
+  data.sheetIds = (r.sheets||[]).map(x=>x.properties.sheetId); data.sheetFormatV = 0;
   save(); renderGsLink();
 }
 async function ensureSpreadsheet(tok){
   if(data.sheetId){
     try{
-      const r = await gFetch(tok, `https://sheets.googleapis.com/v4/spreadsheets/${data.sheetId}?fields=sheets.properties.title`);
-      const titles = (r.sheets||[]).map(x=>x.properties.title);
-      if(titles.length >= 2){ data.sheetTitles = titles.slice(0,2); return; }
+      const r = await gFetch(tok, `https://sheets.googleapis.com/v4/spreadsheets/${data.sheetId}?fields=sheets.properties(sheetId,title)`);
+      const props = (r.sheets||[]).map(x=>x.properties);
+      if(props.length >= 2){ data.sheetTitles = props.slice(0,2).map(x=>x.title); data.sheetIds = props.slice(0,2).map(x=>x.sheetId); return; }
     }catch(e){
       if(e.message==='need_auth') throw e;
     }
@@ -961,6 +864,44 @@ async function writeSheets(tok){
     {range:q(t0)+'!A1', values:v.study}, {range:q(t1)+'!A1', values:v.charity}
   ]});
 }
+const SHEET_FORMAT_V = 1;
+async function formatSheets(tok){
+  const ids = data.sheetIds;
+  if(!ids || ids.length < 2) return;
+  const navy = {red:0.071, green:0.173, blue:0.333}, white = {red:1, green:1, blue:1}, band = {red:0.937, green:0.961, blue:0.988};
+  const rtl = data.lang === 'he';
+  const reqs = [];
+  const full = (data.sheetFormatV||0) < SHEET_FORMAT_V;
+  const widths = [[130,130,130],[110,100,80,160,220,150]];
+  ids.slice(0,2).forEach((sid, i)=>{
+    const n = widths[i].length;
+    if(!full){
+      reqs.push({updateSheetProperties:{properties:{sheetId:sid, rightToLeft:rtl}, fields:'rightToLeft'}});
+      return;
+    }
+    reqs.push({updateSheetProperties:{properties:{sheetId:sid, rightToLeft:rtl, tabColorStyle:{rgbColor:navy},
+      gridProperties:{frozenRowCount:1, hideGridlines:true}}, fields:'rightToLeft,tabColorStyle,gridProperties.frozenRowCount,gridProperties.hideGridlines'}});
+    reqs.push({repeatCell:{range:{sheetId:sid, startRowIndex:0, endRowIndex:1, startColumnIndex:0, endColumnIndex:n},
+      cell:{userEnteredFormat:{backgroundColor:navy, textFormat:{bold:true, fontSize:11, foregroundColor:white},
+        horizontalAlignment:'CENTER', verticalAlignment:'MIDDLE', wrapStrategy:'WRAP'}},
+      fields:'userEnteredFormat(backgroundColor,textFormat,horizontalAlignment,verticalAlignment,wrapStrategy)'}});
+    reqs.push({repeatCell:{range:{sheetId:sid, startRowIndex:1, endRowIndex:1000, startColumnIndex:0, endColumnIndex:n},
+      cell:{userEnteredFormat:{horizontalAlignment:'CENTER', verticalAlignment:'MIDDLE'}},
+      fields:'userEnteredFormat(horizontalAlignment,verticalAlignment)'}});
+    if(i === 1){
+      [[1,2],[3,4]].forEach(([a,b])=>reqs.push({repeatCell:{range:{sheetId:sid, startRowIndex:1, endRowIndex:1000, startColumnIndex:a, endColumnIndex:b},
+        cell:{userEnteredFormat:{numberFormat:{type:'NUMBER', pattern:'#,##0.##'}}}, fields:'userEnteredFormat.numberFormat'}}));
+    }
+    reqs.push({addBanding:{bandedRange:{range:{sheetId:sid, startRowIndex:1, endRowIndex:1000, startColumnIndex:0, endColumnIndex:n},
+      rowProperties:{firstBandColor:white, secondBandColor:band}}}});
+    widths[i].forEach((w, j)=>reqs.push({updateDimensionProperties:{range:{sheetId:sid, dimension:'COLUMNS', startIndex:j, endIndex:j+1},
+      properties:{pixelSize:w}, fields:'pixelSize'}}));
+    reqs.push({updateDimensionProperties:{range:{sheetId:sid, dimension:'ROWS', startIndex:0, endIndex:1},
+      properties:{pixelSize:38}, fields:'pixelSize'}});
+  });
+  await gFetch(tok, `https://sheets.googleapis.com/v4/spreadsheets/${data.sheetId}:batchUpdate`, 'POST', {requests: reqs});
+  if(full){ data.sheetFormatV = SHEET_FORMAT_V; save(); }
+}
 async function syncToDrive(interactive){
   if(!data.driveSync) return;
   if(!GOOGLE_CLIENT_ID && !haveValidGToken()){
@@ -974,6 +915,7 @@ async function syncToDrive(interactive){
     const tok = haveValidGToken() ? gToken : await getGoogleToken(!!interactive);
     await ensureSpreadsheet(tok);
     await writeSheets(tok);
+    try{ await formatSheets(tok); }catch(fe){ console.error('Sheet formatting failed', fe); if(fe && fe.message==='need_auth') throw fe; }
     setDriveStatus(t('drive_synced'));
   }catch(err){
     console.error('Sheets sync failed', err);
@@ -987,6 +929,14 @@ document.getElementById('driveSyncToggle').addEventListener('change', (e)=>{
   data.driveSync = e.target.checked;
   save();
   if(data.driveSync) syncToDrive(true); else setDriveStatus('');
+});
+document.getElementById('gsRecreateBtn').addEventListener('click', ()=>{
+  if(!confirm(t('gs_recreate_confirm'))) return;
+  data.sheetId = null; data.sheetUrl = null; data.sheetIds = null; data.sheetTitles = null; data.sheetFormatV = 0;
+  data.driveSync = true;
+  document.getElementById('driveSyncToggle').checked = true;
+  save(); renderGsLink();
+  syncToDrive(true);
 });
 document.getElementById('gsConnectBtn').addEventListener('click', ()=>{
   data.driveSync = true;
@@ -1175,75 +1125,6 @@ document.getElementById('fetchRateBtn').addEventListener('click', async ()=>{
   }
 });
 
-// ---- Private feed link ----
-const FEED_BASE = SUPABASE_URL + '/functions/v1/pledge-feed';
-let feedToken = null;
-function genToken(){ const a = new Uint8Array(24); crypto.getRandomValues(a); return Array.from(a, b=>b.toString(16).padStart(2,'0')).join(''); }
-function renderFeed(){
-  const has = !!feedToken;
-  document.getElementById('feedLinks').style.display = has ? 'block' : 'none';
-  document.getElementById('feedRevoke').style.display = has ? '' : 'none';
-  const cb = document.getElementById('feedCreate');
-  cb.dataset.i18n = has ? 'btn_feed_regen' : 'btn_feed_create';
-  cb.textContent = t(cb.dataset.i18n);
-  if(has){
-    document.getElementById('feedStudyUrl').value = `${FEED_BASE}?token=${feedToken}&sheet=study`;
-    document.getElementById('feedCharityUrl').value = `${FEED_BASE}?token=${feedToken}&sheet=charity`;
-  }
-}
-async function loadFeedToken(){
-  try{
-    const { data: r } = await supabaseClient.from('pledge_data').select('feed_token').eq('user_id', currentUserId).maybeSingle();
-    feedToken = (r && r.feed_token) || null;
-  }catch(e){ feedToken = null; }
-  renderFeed();
-}
-async function setFeedToken(tok){
-  const st = document.getElementById('feedStatus');
-  st.textContent = '';
-  try{
-    await saveToSupabase();
-    const { error } = await supabaseClient.from('pledge_data').update({feed_token: tok}).eq('user_id', currentUserId);
-    if(error) throw error;
-    feedToken = tok;
-  }catch(e){
-    console.error('feed token failed', e);
-    st.textContent = t('feed_error');
-  }
-  renderFeed();
-}
-document.getElementById('feedCreate').addEventListener('click', ()=>setFeedToken(genToken()));
-document.getElementById('feedRevoke').addEventListener('click', ()=>setFeedToken(null));
-document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click', async ()=>{
-  const v = document.getElementById(b.dataset.copy).value;
-  try{ await navigator.clipboard.writeText(v); const old=b.textContent; b.textContent=t('feed_copied'); setTimeout(()=>{b.textContent=t('btn_copy');},1500); }catch(e){}
-}));
-
-async function saveBlobFile(blob, filename){
-  let downloads = null;
-  if(window.claude && typeof window.claude.use === 'function'){ try{ downloads = await window.claude.use('downloads'); }catch(_){} }
-  if(downloads){ await downloads.save({filename, data: blob}); return; }
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob); a.download = filename;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(()=>URL.revokeObjectURL(a.href), 5000);
-}
-document.getElementById('feedDownload').addEventListener('click', async ()=>{
-  if(!feedToken) return;
-  const btn = document.getElementById('feedDownload');
-  btn.disabled = true;
-  try{
-    await ensureXLSX();
-    const mk = (sheet)=>XLSX.utils.aoa_to_sheet([[{t:'s', v:'', f:`IMPORTDATA("${FEED_BASE}?token=${feedToken}&sheet=${sheet}")`}]]);
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, mk('study'), t('nav_study').slice(0,31));
-    XLSX.utils.book_append_sheet(wb, mk('charity'), t('nav_charity').slice(0,31));
-    const arr = XLSX.write(wb, {type:'array', bookType:'xlsx'});
-    await saveBlobFile(new Blob([arr], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}), 'pledge-google-sheets.xlsx');
-  }catch(e){ console.error(e); document.getElementById('feedStatus').textContent = t('feed_error'); }
-  finally{ btn.disabled = false; }
-});
-
 // ---- Auth flow ----
 let authMode = 'signin';
 
@@ -1267,7 +1148,6 @@ async function onAuthenticated(userId){
   document.getElementById('appRoot').style.display = 'block';
   data = await loadUserData();
   initAppUI();
-  loadFeedToken();
 }
 
 function showAuthGate(){
