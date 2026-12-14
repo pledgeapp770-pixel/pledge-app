@@ -12,7 +12,7 @@
     --bg:#FFFFFF; --surface:#FFFFFF; --surface-2:#F5F8FD; --surface-3:#E6ECF7;
     --ink:#0B1B3A; --ink-2:#34445F; --ink-dim:#5A6B86;
     --brand:#123C8C; --brand-2:#0B2A66; --brand-tint:#E8EEFB; --gold:#C98A14;
-    --line:#E1E7F2; --focus:#2F6BFF; --danger:#B42318;
+    --line:#E1E7F2; --focus:#2F6BFF; --danger:#B42318; --tint-hover:#D9E3F8;
     --radius:20px; --radius-sm:12px;
     --shadow:0 1px 2px rgba(11,27,58,.05), 0 10px 28px rgba(11,27,58,.06);
     --nav-h:68px;
@@ -45,12 +45,12 @@
   input[type=checkbox]{min-height:0; width:22px; height:22px; accent-color:var(--brand); padding:0; flex-shrink:0;}
   .checkrow{display:flex; align-items:center; gap:10px; margin-bottom:14px; min-height:44px;}
   .checkrow label{font-size:.9375rem; color:var(--ink); font-weight:500;}
-  button{background:var(--brand); color:#FFFFFF; border:none; border-radius:14px; min-height:48px; padding:0 22px; font-weight:600; font-size:1rem; cursor:pointer; transition:background-color .18s, box-shadow .18s, opacity .18s;}
+  button{background:var(--brand); color:#FFFFFF; border:none; border-radius:14px; min-height:48px; padding:0 22px; font-weight:600; font-size:1rem; cursor:pointer; transition:background-color .25s, color .25s, border-color .25s, box-shadow .18s, opacity .18s, transform .12s;}
   button:hover{background:var(--brand-2);}
-  button:active{background:var(--brand-2); box-shadow:inset 0 2px 6px rgba(0,0,0,.25);}
+  button:active{background:var(--brand-2); box-shadow:inset 0 2px 6px rgba(0,0,0,.25); transform:scale(.97);}
   button:disabled{opacity:.5; cursor:not-allowed;}
   button.secondary{background:var(--brand-tint); color:var(--brand-2);}
-  button.secondary:hover{background:#D9E3F8;}
+  button.secondary:hover{background:var(--tint-hover);}
   .btnrow{display:flex; gap:10px; flex-wrap:wrap; margin-top:6px; align-items:center;}
   .lang-row{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:6px;}
   .lang-btn{background:#FFFFFF; border:1.5px solid var(--line); color:var(--ink-2); font-weight:600; min-height:44px; padding:0 18px; border-radius:999px;}
@@ -64,7 +64,7 @@
   .pie{width:136px; height:136px; position:relative; display:flex; align-items:center; justify-content:center;}
   .pie svg{position:absolute; inset:0; width:100%; height:100%;}
   .ring-track{stroke:var(--surface-3);}
-  .sec-hero .ring-track{stroke:#DCE5F5;}
+  .sec-hero .ring-track{stroke:var(--surface-3);}
   .ring-fill{transition:stroke-dashoffset .7s cubic-bezier(.22,1,.36,1);}
   .pie span{position:relative; z-index:1; font-size:1.55rem; font-weight:700; color:var(--ink);}
   .pie-block .name{font-weight:700; font-size:1rem; color:var(--ink);}
@@ -91,11 +91,14 @@
   .faq p{font-size:.9375rem; margin:0 0 14px;}
   .faq strong{display:block; margin-bottom:3px; color:var(--ink);}
   .faq span{color:var(--ink-dim);}
-  .gs-link{font-weight:600; font-size:.9375rem; color:var(--brand); text-decoration:none; display:none; min-height:44px; align-items:center;}
+  .gs-link{grid-column:1/-1; display:none; align-items:center; justify-content:center; min-height:48px; padding:8px 16px; border-radius:14px; background:var(--brand-tint); color:var(--brand-2); font-weight:600; font-size:1rem; text-decoration:none; text-align:center; transition:background-color .18s;}
+  .gs-link:hover{background:var(--tint-hover);}
+  #driveSync .btnrow{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; align-items:stretch;}
+  #driveSync .btnrow button{width:100%; padding:8px 14px; line-height:1.25; text-align:center;}
   .sidenav{position:fixed; bottom:0; left:0; right:0; display:flex; flex-direction:row; background:rgba(255,255,255,.97); border-top:1px solid var(--line); padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px)); z-index:10; box-shadow:0 -6px 24px rgba(11,27,58,.06);}
   .navbtn{flex:1; min-width:0; background:none; color:var(--ink-dim); border-radius:14px; min-height:56px; padding:2px 2px; font-size:.75rem; font-weight:600; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; text-align:center; line-height:1.15; box-shadow:none;}
   .navbtn:hover{background:none; color:var(--ink);}
-  .navbtn:active{background:none; box-shadow:none;}
+  .navbtn:active{background:none; box-shadow:none; transform:none;}
   .navbtn .ni{display:grid; place-items:center; width:56px; height:30px; border-radius:999px; transition:background-color .2s;}
   .navbtn svg{width:22px; height:22px;}
   .navbtn.active{color:var(--brand-2); font-weight:700;}
@@ -114,6 +117,26 @@
   .auth-google:hover{background:var(--surface-2);}
   .auth-or{display:flex; align-items:center; gap:12px; color:var(--ink-dim); font-size:.8125rem; margin:16px 0;}
   .auth-or::before,.auth-or::after{content:''; flex:1; height:1px; background:var(--line);}
+
+  .page.active > section{animation:secIn .45s cubic-bezier(.22,1,.36,1) both;}
+  .page.active > section:nth-child(2){animation-delay:.06s;}
+  .page.active > section:nth-child(3){animation-delay:.12s;}
+  .page.active > section:nth-child(4){animation-delay:.18s;}
+  .page.active > section:nth-child(5){animation-delay:.24s;}
+  @keyframes secIn{from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:none;}}
+  @keyframes pop{0%{transform:scale(.75);} 60%{transform:scale(1.18);} 100%{transform:scale(1);}}
+  .navbtn.active .ni svg{animation:pop .38s ease-out;}
+  @keyframes pulseGlow{0%{box-shadow:0 0 0 0 rgba(47,107,255,.4);} 70%{box-shadow:0 0 0 16px rgba(47,107,255,0);} 100%{box-shadow:0 0 0 0 rgba(47,107,255,0);}}
+  .timer-display.running{animation:pulseGlow 2s ease-out infinite;}
+  @keyframes itemIn{from{opacity:0; transform:translateY(-10px); background-color:var(--brand-tint);} to{opacity:1; transform:none; background-color:transparent;}}
+  .ditem.new{animation:itemIn .6s ease-out;}
+  .dtotal{margin:6px 0 4px; font-weight:700; color:var(--brand-2);}
+  .swatches{display:grid; grid-template-columns:repeat(auto-fit,minmax(135px,1fr)); gap:10px;}
+  .swatch{background:#FFFFFF; color:var(--ink); border:1.5px solid var(--line); display:flex; align-items:center; justify-content:flex-start; gap:10px; padding:0 14px;}
+  .swatch:hover{background:var(--surface-2);}
+  .swatch i{width:24px; height:24px; border-radius:50%; flex-shrink:0; box-shadow:inset 0 0 0 2px rgba(255,255,255,.55), 0 0 0 1px rgba(0,0,0,.14);}
+  .swatch[aria-pressed="true"]{border-color:var(--brand); background:var(--brand-tint);}
+  .swatch[aria-pressed="true"]::after{content:'✓'; margin-inline-start:auto; color:var(--brand-2); font-weight:700;}
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important;}
   }
@@ -202,6 +225,19 @@
           <button class="secondary" id="resetAll" data-i18n="btn_reset_all">איפוס הכל</button>
           <button class="secondary" id="signOutBtn" data-i18n="btn_sign_out">התנתקות</button>
         </div>
+      </div>
+    </section>
+
+    <section id="themeSection">
+      <h2 data-i18n="theme_title">צבעי האפליקציה</h2>
+      <p class="hint" data-i18n="theme_hint">בחר צבע מרכזי. הבחירה נשמרת בחשבון שלך.</p>
+      <div class="swatches" id="swatches" role="group">
+        <button type="button" class="swatch secondary-reset" data-theme="navy" aria-pressed="true"><i style="background:#123C8C"></i><span data-i18n="theme_navy">כחול כהה</span></button>
+        <button type="button" class="swatch secondary-reset" data-theme="emerald" aria-pressed="false"><i style="background:#0F6B4F"></i><span data-i18n="theme_emerald">ירוק</span></button>
+        <button type="button" class="swatch secondary-reset" data-theme="purple" aria-pressed="false"><i style="background:#5B2C9E"></i><span data-i18n="theme_purple">סגול</span></button>
+        <button type="button" class="swatch secondary-reset" data-theme="rose" aria-pressed="false"><i style="background:#9B1C4B"></i><span data-i18n="theme_rose">בורדו</span></button>
+        <button type="button" class="swatch secondary-reset" data-theme="teal" aria-pressed="false"><i style="background:#0E7490"></i><span data-i18n="theme_teal">טורקיז</span></button>
+        <button type="button" class="swatch secondary-reset" data-theme="charcoal" aria-pressed="false"><i style="background:#2B3445"></i><span data-i18n="theme_charcoal">אפור כהה</span></button>
       </div>
     </section>
 
@@ -310,6 +346,8 @@
         </div>
       </div>
       <h2 style="margin-top:16px;" data-i18n="donation_list_title">רשימת נתינות</h2>
+      <div class="row"><div class="field"><label for="donationFilter" data-i18n="filter_label">סינון לפי חודש</label><select id="donationFilter"></select></div></div>
+      <p class="dtotal" id="donationTotal"></p>
       <div id="donationListWrap"></div>
     </section>
   </div>
@@ -374,7 +412,9 @@ let currentUserId = null;
 const KEY = 'pledge-data-v7';
 const REG_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר","ניסן","אייר","סיוון","תמוז","אב","אלול"];
 const LEAP_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר א'","אדר ב'","ניסן","אייר","סיוון","תמוז","אב","אלול"];
-const GOLD = '#123C8C', TEAL = '#C98A14', WELL = '#E6ECF7';
+let GOLD = '#123C8C', TEAL = '#C98A14';
+const WELL = '#E6ECF7';
+let flashTs = null, animateAll = false;
 
 const MONTH_EN = {"תשרי":"Tishrei","חשוון":"Cheshvan","כסלו":"Kislev","טבת":"Tevet","שבט":"Shevat","אדר":"Adar","אדר א'":"Adar I","אדר ב'":"Adar II","ניסן":"Nisan","אייר":"Iyar","סיוון":"Sivan","תמוז":"Tammuz","אב":"Av","אלול":"Elul"};
 const MONTH_ES = {"תשרי":"Tishrei","חשוון":"Jesván","כסלו":"Kislev","טבת":"Tevet","שבט":"Shevat","אדר":"Adar","אדר א'":"Adar I","אדר ב'":"Adar II","ניסן":"Nisán","אייר":"Iyar","סיוון":"Siván","תמוז":"Tamuz","אב":"Av","אלול":"Elul"};
@@ -412,7 +452,8 @@ const I18N = {
     drive_sync_label:"עדכן אוטומטית את הגיליון בדרייב שלי", drive_syncing:"מסנכרן…", drive_synced:"✓ מסונכרן לדרייב",
     drive_sync_error:"שגיאה בסנכרון לדרייב", drive_unavailable:"Google Drive אינו זמין כרגע", drive_open_link:"פתח את הקובץ בדרייב",
     gs_connect:"התחבר / חבר מחדש ל-Google",
-    gs_recreate:"צור גיליון חדש", gs_recreate_confirm:"ליצור גיליון חדש בדרייב? הגיליון הישן יישאר בדרייב שלך ולא יתעדכן יותר.", gs_open:"פתח את הגיליון", gs_not_configured:"כדי לסנכרן ל-Google Sheets צריך להתחבר עם Google", gs_need_reconnect:"צריך לחבר מחדש — לחץ על 'התחבר / חבר מחדש ל-Google'", btn_save_edit:"שמור שינוי", btn_cancel:"ביטול", btn_delete:"מחק", confirm_delete:"למחוק את התרומה הזו?",
+    gs_recreate:"צור גיליון חדש", gs_recreate_confirm:"ליצור גיליון חדש בדרייב? הגיליון הישן יישאר בדרייב שלך ולא יתעדכן יותר.", gs_open:"פתח את הגיליון", gs_not_configured:"כדי לסנכרן ל-Google Sheets צריך להתחבר עם Google", gs_need_reconnect:"צריך לחבר מחדש — לחץ על 'התחבר / חבר מחדש ל-Google'", btn_save_edit:"שמור שינוי", btn_cancel:"ביטול", btn_delete:"מחק",
+    filter_label:"סינון לפי חודש", filter_all:"כל התרומות", filter_total:"סה״כ", theme_title:"צבעי האפליקציה", theme_hint:"בחר צבע מרכזי. הבחירה נשמרת בחשבון שלך.", theme_navy:"כחול כהה", theme_emerald:"ירוק", theme_purple:"סגול", theme_rose:"בורדו", theme_teal:"טורקיז", theme_charcoal:"אפור כהה", confirm_delete:"למחוק את התרומה הזו?",
     today_prefix:"היום: ",
     nav_profile:"פרופיל", nav_study:"לימוד", nav_charity:"צדקה", nav_about:"מהו פלעדזש", nav_support:"תמיכה",
     btn_sign_out:"התנתקות",
@@ -462,7 +503,8 @@ const I18N = {
     drive_sync_label:"Auto-update the spreadsheet in my Drive", drive_syncing:"Syncing…", drive_synced:"✓ Synced to Drive",
     drive_sync_error:"Drive sync error", drive_unavailable:"Google Drive isn't available right now", drive_open_link:"Open the file in Drive",
     gs_connect:"Connect / reconnect Google",
-    gs_recreate:"Create a new spreadsheet", gs_recreate_confirm:"Create a new spreadsheet in Drive? The old one stays in your Drive and will no longer be updated.", gs_open:"Open the spreadsheet", gs_not_configured:"To sync to Google Sheets, sign in with Google", gs_need_reconnect:"Please reconnect — press 'Connect / reconnect Google'", btn_save_edit:"Save changes", btn_cancel:"Cancel", btn_delete:"Delete", confirm_delete:"Delete this donation?",
+    gs_recreate:"Create a new spreadsheet", gs_recreate_confirm:"Create a new spreadsheet in Drive? The old one stays in your Drive and will no longer be updated.", gs_open:"Open the spreadsheet", gs_not_configured:"To sync to Google Sheets, sign in with Google", gs_need_reconnect:"Please reconnect — press 'Connect / reconnect Google'", btn_save_edit:"Save changes", btn_cancel:"Cancel", btn_delete:"Delete",
+    filter_label:"Filter by month", filter_all:"All donations", filter_total:"Total", theme_title:"App colors", theme_hint:"Pick a main color. It's saved to your account.", theme_navy:"Navy", theme_emerald:"Emerald", theme_purple:"Purple", theme_rose:"Burgundy", theme_teal:"Teal", theme_charcoal:"Charcoal", confirm_delete:"Delete this donation?",
     today_prefix:"Today: ",
     nav_profile:"Profile", nav_study:"Study", nav_charity:"Charity", nav_about:"About Pledge", nav_support:"Support",
     btn_sign_out:"Sign out",
@@ -512,7 +554,8 @@ const I18N = {
     drive_sync_label:"Actualizar automáticamente la hoja en mi Drive", drive_syncing:"Sincronizando…", drive_synced:"✓ Sincronizado con Drive",
     drive_sync_error:"Error de sincronización con Drive", drive_unavailable:"Google Drive no está disponible ahora", drive_open_link:"Abrir el archivo en Drive",
     gs_connect:"Conectar / reconectar Google",
-    gs_recreate:"Crear una hoja nueva", gs_recreate_confirm:"¿Crear una hoja nueva en Drive? La anterior se queda en tu Drive y ya no se actualizará.", gs_open:"Abrir la hoja", gs_not_configured:"Para sincronizar con Google Sheets, inicia sesión con Google", gs_need_reconnect:"Reconecta — pulsa 'Conectar / reconectar Google'", btn_save_edit:"Guardar cambios", btn_cancel:"Cancelar", btn_delete:"Eliminar", confirm_delete:"¿Eliminar esta donación?",
+    gs_recreate:"Crear una hoja nueva", gs_recreate_confirm:"¿Crear una hoja nueva en Drive? La anterior se queda en tu Drive y ya no se actualizará.", gs_open:"Abrir la hoja", gs_not_configured:"Para sincronizar con Google Sheets, inicia sesión con Google", gs_need_reconnect:"Reconecta — pulsa 'Conectar / reconectar Google'", btn_save_edit:"Guardar cambios", btn_cancel:"Cancelar", btn_delete:"Eliminar",
+    filter_label:"Filtrar por mes", filter_all:"Todas las donaciones", filter_total:"Total", theme_title:"Colores de la app", theme_hint:"Elige un color principal. Se guarda en tu cuenta.", theme_navy:"Azul marino", theme_emerald:"Esmeralda", theme_purple:"Púrpura", theme_rose:"Burdeos", theme_teal:"Turquesa", theme_charcoal:"Grafito", confirm_delete:"¿Eliminar esta donación?",
     today_prefix:"Hoy: ",
     nav_profile:"Perfil", nav_study:"Estudio", nav_charity:"Caridad", nav_about:"Qué es Pledge", nav_support:"Soporte",
     btn_sign_out:"Cerrar sesión",
@@ -660,6 +703,12 @@ function buildMonthSelects(){
     sel.innerHTML = months.map(m=>`<option value="${m}">${monthLabel(m)}</option>`).join('');
     sel.value = months.includes(prevVal) ? prevVal : detectCurrentMonth();
   });
+  const fsel = document.getElementById('donationFilter');
+  if(fsel){
+    const prevF = fsel.value || 'all';
+    fsel.innerHTML = `<option value="all">${t('filter_all')}</option>` + months.map(m=>`<option value="${m}">${monthLabel(m)}</option>`).join('');
+    fsel.value = (prevF==='all' || months.includes(prevF)) ? prevF : 'all';
+  }
 }
 
 function fmtDateTime(ts){
@@ -683,22 +732,61 @@ function entryInGoal(e){ return toGoalCur(e.amount, e.currency); }
 function fmtMoney(n){ return (Math.round((+n||0)*100)/100).toLocaleString(undefined,{maximumFractionDigits:2}); }
 function sumCharity(month){ return data.charityEntries.filter(e=>e.month===month).reduce((s,e)=>s+entryInGoal(e),0); }
 
+
+const THEMES = {
+  navy:{brand:'#123C8C', brand2:'#0B2A66', tint:'#E8EEFB', tintHover:'#D9E3F8', s2:'#F5F8FD', s3:'#E6ECF7', accent:'#C98A14'},
+  emerald:{brand:'#0F6B4F', brand2:'#0A4A37', tint:'#E4F4EE', tintHover:'#D2EBE1', s2:'#F3FAF7', s3:'#DDEDE6', accent:'#C98A14'},
+  purple:{brand:'#5B2C9E', brand2:'#3F1D72', tint:'#EFE8FA', tintHover:'#E2D6F5', s2:'#F8F5FD', s3:'#E9E1F6', accent:'#C98A14'},
+  rose:{brand:'#9B1C4B', brand2:'#6E1235', tint:'#FBE8EF', tintHover:'#F5D5E1', s2:'#FDF5F8', s3:'#F3DDE6', accent:'#C98A14'},
+  teal:{brand:'#0E7490', brand2:'#0A5468', tint:'#E0F4F8', tintHover:'#CCEAF1', s2:'#F2FAFC', s3:'#D6EBF1', accent:'#C98A14'},
+  charcoal:{brand:'#2B3445', brand2:'#151B28', tint:'#EDEFF3', tintHover:'#DFE3EA', s2:'#F6F7F9', s3:'#E3E6EC', accent:'#C98A14'}
+};
+function applyTheme(name){
+  const th = THEMES[name] || THEMES.navy;
+  const r = document.documentElement.style;
+  r.setProperty('--brand', th.brand); r.setProperty('--brand-2', th.brand2);
+  r.setProperty('--brand-tint', th.tint); r.setProperty('--tint-hover', th.tintHover);
+  r.setProperty('--surface-2', th.s2); r.setProperty('--surface-3', th.s3); r.setProperty('--gold', th.accent);
+  GOLD = th.brand; TEAL = th.accent;
+  document.querySelectorAll('.swatch').forEach(b=>b.setAttribute('aria-pressed', b.dataset.theme===(THEMES[name]?name:'navy') ? 'true' : 'false'));
+  render();
+}
+
+function tweenPct(el, to, ms){
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){ el.textContent = Math.round(to)+'%'; return; }
+  const t0 = performance.now();
+  function step(now){
+    const k = Math.min(1, (now - t0)/ms), e = 1 - Math.pow(1-k, 3);
+    el.textContent = Math.round(to*e) + '%';
+    if(k < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+function replayPie(pie){
+  const f = pie.querySelector('.ring-fill'); if(!f) return;
+  f.style.transition = 'none'; f.style.strokeDashoffset = f.dataset.c; void f.getBoundingClientRect();
+  f.style.transition = ''; f.style.strokeDashoffset = f.dataset.target;
+  const span = pie.querySelector('span'); if(span) tweenPct(span, +f.dataset.pct, 800);
+}
+function replayRings(root){ root.querySelectorAll('.pie').forEach(replayPie); }
 function setPie(pieEl, pctEl, pct, color){
   const clamped = Math.max(0, Math.min(100, pct));
-  let svg = pieEl.querySelector('svg');
+  let svg = pieEl.querySelector('svg'), fresh = false;
   if(!svg){
+    fresh = true;
     svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
     svg.setAttribute('viewBox','0 0 120 120'); svg.setAttribute('aria-hidden','true');
     svg.innerHTML = '<circle class="ring-track" cx="60" cy="60" r="52" fill="none" stroke-width="11"/><circle class="ring-fill" cx="60" cy="60" r="52" fill="none" stroke-width="11" stroke-linecap="round" transform="rotate(-90 60 60)"/>';
     pieEl.insertBefore(svg, pieEl.firstChild);
   }
-  const C = 2*Math.PI*52, fill = svg.querySelector('.ring-fill');
+  const C = 2*Math.PI*52, fill = svg.querySelector('.ring-fill'), target = C*(1-clamped/100);
   fill.style.stroke = color;
   fill.style.strokeDasharray = C;
-  fill.style.strokeDashoffset = C*(1-clamped/100);
   fill.style.strokeOpacity = clamped>0 ? 1 : 0;
-  pctEl.textContent = Math.round(pct) + '%';
+  fill.dataset.c = C; fill.dataset.target = target; fill.dataset.pct = pct;
   pieEl.setAttribute('role','img'); pieEl.setAttribute('aria-label', Math.round(pct)+'%');
+  if(fresh){ fill.style.strokeDashoffset = C; pctEl.textContent = '0%'; requestAnimationFrame(()=>replayPie(pieEl)); }
+  else { fill.style.strokeDashoffset = target; pctEl.textContent = Math.round(pct) + '%'; }
 }
 
 function showProfileView(){
@@ -773,14 +861,18 @@ function render(){
   document.getElementById('yCharitySub').textContent = yCharityGoal
     ? `${fmtMoney(totalCharity)}${goalCur()}${t('out_of')}${fmtMoney(yCharityGoal)}${goalCur()}` : t('hint_set_goal');
 
-  const donations = data.charityEntries.map((d,i)=>({d,i})).reverse();
+  const flt = (document.getElementById('donationFilter')||{}).value || 'all';
+  const donations = data.charityEntries.map((d,i)=>({d,i})).filter(x=>flt==='all' || x.d.month===flt).reverse();
+  const totalEl = document.getElementById('donationTotal');
+  if(totalEl) totalEl.textContent = donations.length ? `${t('filter_total')}: ${fmtMoney(donations.reduce((a,x)=>a+entryInGoal(x.d),0))}${goalCur()}` : '';
   document.getElementById('donationListWrap').innerHTML = donations.length
     ? `<ul class="dlist">${donations.map(({d,i})=>{
         const cur = d.currency||goalCur();
         const conv = cur!==goalCur() ? `<small>≈ ${fmtMoney(entryInGoal(d))}${goalCur()}</small>` : '';
-        return `<li class="ditem"><div class="dmain"><div class="damt">${fmtMoney(d.amount)}${cur}${conv}</div><div class="dwho">${escHtml(d.recipient)||'—'}</div><div class="dmeta">${monthLabel(d.month)} · ${fmtDateTime(d.ts)}</div></div><div class="dact"><button type="button" class="icon-btn" data-edit="${i}" aria-label="${t('btn_edit')}" title="${t('btn_edit')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M14.5 7.5l3 3"/></svg></button><button type="button" class="icon-btn danger" data-del="${i}" aria-label="${t('btn_delete')}" title="${t('btn_delete')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10 11v5M14 11v5"/></svg></button></div></li>`;
+        return `<li class="ditem${(animateAll || d.ts===flashTs) ? ' new' : ''}"><div class="dmain"><div class="damt">${fmtMoney(d.amount)}${cur}${conv}</div><div class="dwho">${escHtml(d.recipient)||'—'}</div><div class="dmeta">${monthLabel(d.month)} · ${fmtDateTime(d.ts)}</div></div><div class="dact"><button type="button" class="icon-btn" data-edit="${i}" aria-label="${t('btn_edit')}" title="${t('btn_edit')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M14.5 7.5l3 3"/></svg></button><button type="button" class="icon-btn danger" data-del="${i}" aria-label="${t('btn_delete')}" title="${t('btn_delete')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10 11v5M14 11v5"/></svg></button></div></li>`;
       }).join('')}</ul>`
     : `<p class="empty">${t('empty_donations')}</p>`;
+  flashTs = null; animateAll = false;
 }
 
 document.querySelectorAll('.lang-btn').forEach(btn=>{
@@ -838,7 +930,7 @@ function renderGsLink(){
   if(rb) rb.style.display = data.sheetId ? '' : 'none';
   const a = document.getElementById('gsOpenLink');
   if(!a) return;
-  if(data.sheetUrl){ a.href = data.sheetUrl; a.style.display = 'inline'; }
+  if(data.sheetUrl){ a.href = data.sheetUrl; a.style.display = 'flex'; }
   else { a.style.display = 'none'; }
 }
 function loadGsi(){
@@ -1011,7 +1103,9 @@ function fmtTimer(totalSec){
   return `${h}:${m}:${s}`;
 }
 function updateTimerDisplay(){
-  document.getElementById('timerDisplay').textContent = fmtTimer(getElapsedSec());
+  const td = document.getElementById('timerDisplay');
+  td.textContent = fmtTimer(getElapsedSec());
+  td.classList.toggle('running', !!(data.timer && data.timer.running));
 }
 setInterval(updateTimerDisplay, 1000);
 
@@ -1076,15 +1170,17 @@ document.getElementById('addCharityEntry').addEventListener('click', ()=>{
   if(editingCharityIdx!=null && data.charityEntries[editingCharityIdx]){
     const old = data.charityEntries[editingCharityIdx];
     data.charityEntries[editingCharityIdx] = Object.assign({}, old, {month, amount, currency, recipient, editedAt: Date.now()});
+    flashTs = old.ts;
     setCharityEditMode(false);
   } else {
-    data.charityEntries.push({month, amount, currency, recipient, ts: Date.now()});
+    const nts = Date.now(); data.charityEntries.push({month, amount, currency, recipient, ts: nts}); flashTs = nts;
   }
   save();
   clearCharityForm();
   render();
   syncToDrive();
 });
+document.getElementById('donationFilter').addEventListener('change', ()=>{ animateAll = true; render(); });
 document.getElementById('cancelCharityEdit').addEventListener('click', ()=>{ setCharityEditMode(false); clearCharityForm(); });
 document.getElementById('donationListWrap').addEventListener('click', (ev)=>{
   const eb = ev.target.closest('[data-edit]'), db = ev.target.closest('[data-del]');
@@ -1135,6 +1231,7 @@ document.querySelectorAll('.navbtn').forEach(btn=>{
     const page = btn.dataset.page;
     window.scrollTo({top:0});
     document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active', p.id==='page-'+page));
+    replayRings(document.getElementById('page-'+page));
   });
 });
 
@@ -1159,6 +1256,7 @@ function initAppUI(){
   showProfileView();
   render();
   updateTimerDisplay();
+  applyTheme(data.theme || 'navy');
 }
 
 document.getElementById('fetchRateBtn').addEventListener('click', async ()=>{
@@ -1178,6 +1276,10 @@ document.getElementById('fetchRateBtn').addEventListener('click', async ()=>{
     setTimeout(()=>{ btn.textContent = t('btn_fetch_rate'); }, 3000);
   }
 });
+
+document.querySelectorAll('.swatch').forEach(b=>b.addEventListener('click', ()=>{
+  data.theme = b.dataset.theme; save(); applyTheme(data.theme);
+}));
 
 // ---- Auth flow ----
 let authMode = 'signin';
