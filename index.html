@@ -217,6 +217,14 @@
   .m-top{display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-weight:600; margin-bottom:6px;}
   .m-top b{font-weight:700;}
   .m-top small{color:var(--ink-dim); font-weight:500;}
+  .date-nav{display:flex; align-items:center; gap:6px;}
+  .date-nav input[type=date]{flex:1; min-width:0; text-align:center;}
+  .date-nav .dnav{width:48px; padding:0; flex-shrink:0; display:grid; place-items:center;}
+  .date-nav .dnav svg{width:20px; height:20px;}
+  html[dir="rtl"] .dnav svg{transform:scaleX(-1);}
+  .date-sub{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:8px;}
+  .hebline{color:var(--ink-dim); font-size:.9375rem; font-weight:600;}
+  .dtoday{min-height:44px; padding:0 16px; flex-shrink:0;}
   .metric-card .pies{gap:14px;}
   .metric-card .pie-block{min-width:0; flex:1 1 110px;}
   .metric-card .pie{width:112px; height:112px;}
@@ -434,14 +442,21 @@
 
     <section id="studyEntry">
       <h2 data-i18n="study_entry_title">עדכון לימוד בפועל</h2>
-      <div class="row">
-        <div class="field"><label data-i18n="label_month">חודש עברי</label><select id="studyEntryMonth"></select></div>
+      <div class="field date-field" style="margin-bottom:12px;">
+        <label for="studyEntryDate" data-i18n="label_date">תאריך</label>
+        <div class="date-nav">
+          <button type="button" class="secondary dnav" data-kind="study" data-step="-1" data-i18n-aria="date_prev" aria-label="יום קודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <input type="date" id="studyEntryDate">
+          <button type="button" class="secondary dnav" data-kind="study" data-step="1" data-i18n-aria="date_next" aria-label="יום הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <div class="date-sub"><span class="hebline" id="studyEntryHeb"></span><button type="button" class="secondary dtoday" data-kind="study" data-i18n="date_today">היום</button></div>
+        <select id="studyEntryMonth" hidden></select>
       </div>
       <div class="row">
         <div class="field"><label data-i18n="label_hours">שעות</label><input type="number" id="entryStudyH" min="0" placeholder="0"></div>
         <div class="field"><label data-i18n="label_minutes">דקות</label><input type="number" id="entryStudyM" min="0" max="59" placeholder="0"></div>
       </div>
-      <div class="btnrow"><button id="addStudyEntry" data-i18n="btn_add_entry">הוסף רישום</button></div>
+      <div class="btnrow"><button id="addStudyEntry" data-i18n="btn_add_entry">הוסף רישום</button><button type="button" class="secondary" id="cancelStudyEdit" style="display:none;" data-i18n="btn_cancel">ביטול</button></div>
     </section>
 
     <section>
@@ -454,6 +469,10 @@
         </div>
       </div>
       <div id="yStudyTableWrap"></div>
+      <h2 style="margin-top:16px;" data-i18n="study_list_title">רשימת לימוד</h2>
+      <div class="row"><div class="field"><label for="studyFilter" data-i18n="filter_label">סינון לפי חודש</label><select id="studyFilter"></select></div></div>
+      <p class="dtotal" id="studyTotal"></p>
+      <div id="studyListWrap"></div>
     </section>
   </div>
 
@@ -472,8 +491,15 @@
 
     <section id="charityEntry">
       <h2 data-i18n="charity_entry_title">עדכון צדקה בפועל</h2>
-      <div class="row">
-        <div class="field"><label data-i18n="label_month">חודש עברי</label><select id="charityEntryMonth"></select></div>
+      <div class="field date-field" style="margin-bottom:12px;">
+        <label for="charityEntryDate" data-i18n="label_date">תאריך</label>
+        <div class="date-nav">
+          <button type="button" class="secondary dnav" data-kind="charity" data-step="-1" data-i18n-aria="date_prev" aria-label="יום קודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <input type="date" id="charityEntryDate">
+          <button type="button" class="secondary dnav" data-kind="charity" data-step="1" data-i18n-aria="date_next" aria-label="יום הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <div class="date-sub"><span class="hebline" id="charityEntryHeb"></span><button type="button" class="secondary dtoday" data-kind="charity" data-i18n="date_today">היום</button></div>
+        <select id="charityEntryMonth" hidden></select>
       </div>
       <div class="row">
         <div class="field"><label data-i18n="label_amount">סכום</label><input type="number" id="entryCharityAmount" min="0" step="any" placeholder="0"></div>
@@ -592,7 +618,7 @@ const REG_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר
 const LEAP_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר א'","אדר ב'","ניסן","אייר","סיוון","תמוז","אב","אלול"];
 let GOLD = '#123C8C', TEAL = '#C98A14';
 const WELL = '#E6ECF7';
-let flashTs = null, animateAll = false;
+let flashTs = null, animateAll = false, flashStudyTs = null, animateAllStudy = false, editingStudyIdx = null;
 
 const MONTH_EN = {"תשרי":"Tishrei","חשוון":"Cheshvan","כסלו":"Kislev","טבת":"Tevet","שבט":"Shevat","אדר":"Adar","אדר א'":"Adar I","אדר ב'":"Adar II","ניסן":"Nisan","אייר":"Iyar","סיוון":"Sivan","תמוז":"Tammuz","אב":"Av","אלול":"Elul"};
 const MONTH_ES = {"תשרי":"Tishrei","חשוון":"Jesván","כסלו":"Kislev","טבת":"Tevet","שבט":"Shevat","אדר":"Adar","אדר א'":"Adar I","אדר ב'":"Adar II","ניסן":"Nisán","אייר":"Iyar","סיוון":"Siván","תמוז":"Tamuz","אב":"Av","אלול":"Elul"};
@@ -631,6 +657,7 @@ const I18N = {
     drive_sync_error:"שגיאה בסנכרון לדרייב", drive_unavailable:"Google Drive אינו זמין כרגע", drive_open_link:"פתח את הקובץ בדרייב",
     gs_connect:"התחבר / חבר מחדש ל-Google",
     gs_recreate:"צור גיליון חדש", gs_recreate_confirm:"ליצור גיליון חדש בדרייב? הגיליון הישן יישאר בדרייב שלך ולא יתעדכן יותר.", gs_open:"פתח את הגיליון", gs_not_configured:"כדי לסנכרן ל-Google Sheets צריך להתחבר עם Google", gs_need_reconnect:"צריך לחבר מחדש — לחץ על 'התחבר / חבר מחדש ל-Google'", btn_save_edit:"שמור שינוי", btn_cancel:"ביטול", btn_delete:"מחק",
+    label_date:"תאריך", date_prev:"יום קודם", date_next:"יום הבא", date_today:"היום", study_list_title:"רשימת לימוד", empty_study:"עדיין אין רישומי לימוד", toast_study_updated:"הלימוד עודכן", toast_study_deleted:"הלימוד נמחק", confirm_delete_study:"למחוק את רישום הלימוד הזה?",
     look_title:"מראה האפליקציה", look_hint:"הצבע משפיע על כל האפליקציה כולל הלוגו. הבחירה נשמרת בחשבון שלך.", look_mode:"מצב תצוגה", look_light:"בהיר", look_dark:"כהה", look_auto:"לפי המכשיר", look_hue:"גוון", look_sat:"עוצמת צבע", look_brightness:"בהירות", look_hex:"קוד צבע", look_reset:"איפוס צבע", avatar_edit:"שינוי תמונה או אייקון", avatar_hint:"בחר אייקון או העלה תמונה", avatar_upload:"העלה תמונה", avatar_remove:"הסר תמונה", avatar_icon:"אייקון", id_signed_as:"מחובר כ", id_guest:"משתמש", metrics_title:"המדדים שלי", metrics_month:"החודש", metrics_year:"השנה", metrics_of_goal:"מהיעד", metrics_no_goal:"לא הוגדר יעד", metrics_donations:"תרומות", metrics_sessions:"רישומי לימוד", metrics_study:"לימוד", metrics_charity:"צדקה", toast_study_added:"נוסף לימוד", toast_donation_added:"נוספה תרומה", toast_donation_updated:"התרומה עודכנה", toast_donation_deleted:"התרומה נמחקה",
     a11y_open:"פתח הגדרות נגישות", a11y_title:"נגישות", a11y_hint:"ההגדרות נשמרות במכשיר הזה ופועלות גם לפני כניסה לחשבון.", a11y_close:"סגירה", a11y_size:"גודל טקסט", a11y_smaller:"הקטן טקסט", a11y_larger:"הגדל טקסט", a11y_contrast:"ניגודיות גבוהה", a11y_cb:"מצב עיוורון צבעים (כחול וכתום)", a11y_motion:"הפחתת תנועה ואנימציות", a11y_bold:"טקסט מודגש", a11y_spacing:"מרווחי טקסט נוחים לקריאה", a11y_targets:"כפתורים ושדות גדולים", a11y_reset:"איפוס הגדרות נגישות",
     label_goal_currency:"מטבע ההתחייבות", label_currencies:"מטבעות לשימוש באתר", currencies_label:"מטבעות", rates_title:"שערי חליפין (שקלים לכל יחידה)", btn_fetch_rates:"עדכן שערים אוטומטית", rates_updated_at:"שערים עודכנו", rates_default_note:"שערי ברירת מחדל משוערים. מומלץ לעדכן או להזין ידנית.",
@@ -685,6 +712,7 @@ const I18N = {
     drive_sync_error:"Drive sync error", drive_unavailable:"Google Drive isn't available right now", drive_open_link:"Open the file in Drive",
     gs_connect:"Connect / reconnect Google",
     gs_recreate:"Create a new spreadsheet", gs_recreate_confirm:"Create a new spreadsheet in Drive? The old one stays in your Drive and will no longer be updated.", gs_open:"Open the spreadsheet", gs_not_configured:"To sync to Google Sheets, sign in with Google", gs_need_reconnect:"Please reconnect — press 'Connect / reconnect Google'", btn_save_edit:"Save changes", btn_cancel:"Cancel", btn_delete:"Delete",
+    label_date:"Date", date_prev:"Previous day", date_next:"Next day", date_today:"Today", study_list_title:"Study list", empty_study:"No study entries yet", toast_study_updated:"Study updated", toast_study_deleted:"Study deleted", confirm_delete_study:"Delete this study entry?",
     look_title:"App appearance", look_hint:"The color applies to the whole app, including the logo. Saved to your account.", look_mode:"Display mode", look_light:"Light", look_dark:"Dark", look_auto:"Device default", look_hue:"Hue", look_sat:"Color intensity", look_brightness:"Brightness", look_hex:"Color code", look_reset:"Reset color", avatar_edit:"Change photo or icon", avatar_hint:"Pick an icon or upload a photo", avatar_upload:"Upload photo", avatar_remove:"Remove photo", avatar_icon:"Icon", id_signed_as:"Signed in as", id_guest:"User", metrics_title:"My metrics", metrics_month:"This month", metrics_year:"This year", metrics_of_goal:"of goal", metrics_no_goal:"No goal set", metrics_donations:"Donations", metrics_sessions:"Study entries", metrics_study:"Study", metrics_charity:"Charity", toast_study_added:"Study added", toast_donation_added:"Donation added", toast_donation_updated:"Donation updated", toast_donation_deleted:"Donation deleted",
     a11y_open:"Open accessibility settings", a11y_title:"Accessibility", a11y_hint:"Settings are saved on this device and also work before signing in.", a11y_close:"Close", a11y_size:"Text size", a11y_smaller:"Smaller text", a11y_larger:"Larger text", a11y_contrast:"High contrast", a11y_cb:"Color-blind mode (blue & orange)", a11y_motion:"Reduce motion and animations", a11y_bold:"Bold text", a11y_spacing:"Comfortable text spacing", a11y_targets:"Larger buttons and fields", a11y_reset:"Reset accessibility settings",
     label_goal_currency:"Commitment currency", label_currencies:"Currencies to use on the site", currencies_label:"Currencies", rates_title:"Exchange rates (shekels per unit)", btn_fetch_rates:"Update rates automatically", rates_updated_at:"Rates updated", rates_default_note:"Approximate default rates. Please update or enter them manually.",
@@ -739,6 +767,7 @@ const I18N = {
     drive_sync_error:"Error de sincronización con Drive", drive_unavailable:"Google Drive no está disponible ahora", drive_open_link:"Abrir el archivo en Drive",
     gs_connect:"Conectar / reconectar Google",
     gs_recreate:"Crear una hoja nueva", gs_recreate_confirm:"¿Crear una hoja nueva en Drive? La anterior se queda en tu Drive y ya no se actualizará.", gs_open:"Abrir la hoja", gs_not_configured:"Para sincronizar con Google Sheets, inicia sesión con Google", gs_need_reconnect:"Reconecta — pulsa 'Conectar / reconectar Google'", btn_save_edit:"Guardar cambios", btn_cancel:"Cancelar", btn_delete:"Eliminar",
+    label_date:"Fecha", date_prev:"Día anterior", date_next:"Día siguiente", date_today:"Hoy", study_list_title:"Lista de estudio", empty_study:"Todavía no hay registros de estudio", toast_study_updated:"Estudio actualizado", toast_study_deleted:"Estudio eliminado", confirm_delete_study:"¿Eliminar este registro de estudio?",
     look_title:"Apariencia de la app", look_hint:"El color se aplica a toda la app, incluido el logo. Se guarda en tu cuenta.", look_mode:"Modo de pantalla", look_light:"Claro", look_dark:"Oscuro", look_auto:"Según el dispositivo", look_hue:"Tono", look_sat:"Intensidad del color", look_brightness:"Brillo", look_hex:"Código de color", look_reset:"Restablecer color", avatar_edit:"Cambiar foto o icono", avatar_hint:"Elige un icono o sube una foto", avatar_upload:"Subir foto", avatar_remove:"Quitar foto", avatar_icon:"Icono", id_signed_as:"Sesión iniciada como", id_guest:"Usuario", metrics_title:"Mis métricas", metrics_month:"Este mes", metrics_year:"Este año", metrics_of_goal:"de la meta", metrics_no_goal:"Sin meta definida", metrics_donations:"Donaciones", metrics_sessions:"Registros de estudio", metrics_study:"Estudio", metrics_charity:"Caridad", toast_study_added:"Estudio añadido", toast_donation_added:"Donación añadida", toast_donation_updated:"Donación actualizada", toast_donation_deleted:"Donación eliminada",
     a11y_open:"Abrir ajustes de accesibilidad", a11y_title:"Accesibilidad", a11y_hint:"Los ajustes se guardan en este dispositivo y funcionan también antes de iniciar sesión.", a11y_close:"Cerrar", a11y_size:"Tamaño del texto", a11y_smaller:"Texto más pequeño", a11y_larger:"Texto más grande", a11y_contrast:"Alto contraste", a11y_cb:"Modo daltonismo (azul y naranja)", a11y_motion:"Reducir movimiento y animaciones", a11y_bold:"Texto en negrita", a11y_spacing:"Espaciado de texto cómodo", a11y_targets:"Botones y campos más grandes", a11y_reset:"Restablecer accesibilidad",
     label_goal_currency:"Moneda del compromiso", label_currencies:"Monedas para usar en el sitio", currencies_label:"Monedas", rates_title:"Tipos de cambio (séqueles por unidad)", btn_fetch_rates:"Actualizar tipos automáticamente", rates_updated_at:"Tipos actualizados", rates_default_note:"Tipos aproximados por defecto. Actualízalos o ingrésalos a mano.",
@@ -899,12 +928,14 @@ function buildMonthSelects(){
     sel.innerHTML = months.map(m=>`<option value="${m}">${monthLabel(m)}</option>`).join('');
     sel.value = months.includes(prevVal) ? prevVal : detectCurrentMonth();
   });
-  const fsel = document.getElementById('donationFilter');
-  if(fsel){
+  ['donationFilter','studyFilter'].forEach(fid=>{
+    const fsel = document.getElementById(fid);
+    if(!fsel) return;
     const prevF = fsel.value || 'all';
     fsel.innerHTML = `<option value="all">${t('filter_all')}</option>` + months.map(m=>`<option value="${m}">${monthLabel(m)}</option>`).join('');
     fsel.value = (prevF==='all' || months.includes(prevF)) ? prevF : 'all';
-  }
+  });
+  if(typeof refreshEntryDates === 'function') refreshEntryDates();
 }
 
 function fmtDateTime(ts){
@@ -1243,9 +1274,18 @@ function render(){
     ? `<ul class="dlist">${donations.map(({d,i})=>{
         const cur = d.currency||goalCur();
         const conv = cur!==goalCur() ? `<small>≈ ${fmtMoney(entryInGoal(d))}${goalCur()}</small>` : '';
-        return `<li class="ditem${(animateAll || d.ts===flashTs) ? ' new' : ''}"><div class="dmain"><div class="damt">${fmtMoney(d.amount)}${cur}${conv}</div><div class="dwho">${escHtml(d.recipient)||'—'}</div><div class="dmeta">${monthLabel(d.month)} · ${fmtDateTime(d.ts)}</div></div><div class="dact"><button type="button" class="icon-btn" data-edit="${i}" aria-label="${t('btn_edit')}" title="${t('btn_edit')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M14.5 7.5l3 3"/></svg></button><button type="button" class="icon-btn danger" data-del="${i}" aria-label="${t('btn_delete')}" title="${t('btn_delete')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10 11v5M14 11v5"/></svg></button></div></li>`;
+        return `<li class="ditem${(animateAll || d.ts===flashTs) ? ' new' : ''}"><div class="dmain"><div class="damt">${fmtMoney(d.amount)}${cur}${conv}</div><div class="dwho">${escHtml(d.recipient)||'—'}</div><div class="dmeta">${monthLabel(d.month)} · ${whenText(d)}</div></div><div class="dact"><button type="button" class="icon-btn" data-edit="${i}" aria-label="${t('btn_edit')}" title="${t('btn_edit')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M14.5 7.5l3 3"/></svg></button><button type="button" class="icon-btn danger" data-del="${i}" aria-label="${t('btn_delete')}" title="${t('btn_delete')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10 11v5M14 11v5"/></svg></button></div></li>`;
       }).join('')}</ul>`
     : `<p class="empty">${t('empty_donations')}</p>`;
+  const sflt = (document.getElementById('studyFilter')||{}).value || 'all';
+  const sitems = data.studyEntries.map((e,i)=>({e,i})).filter(x=>sflt==='all' || x.e.month===sflt).reverse();
+  const sTotalEl = document.getElementById('studyTotal');
+  if(sTotalEl) sTotalEl.textContent = sitems.length ? `${t('filter_total')}: ${fmtHM(sitems.reduce((a,x)=>a+(+x.e.studyMin||0),0))}` : '';
+  const sw = document.getElementById('studyListWrap');
+  if(sw) sw.innerHTML = sitems.length
+    ? `<ul class="dlist">${sitems.map(({e,i})=>`<li class="ditem${(animateAllStudy || e.ts===flashStudyTs) ? ' new' : ''}"><div class="dmain"><div class="damt">${fmtHM(e.studyMin)}</div><div class="dmeta">${monthLabel(e.month)} · ${whenText(e)}</div></div><div class="dact"><button type="button" class="icon-btn" data-sedit="${i}" aria-label="${t('btn_edit')}" title="${t('btn_edit')}">${ICON_E}</button><button type="button" class="icon-btn danger" data-sdel="${i}" aria-label="${t('btn_delete')}" title="${t('btn_delete')}">${ICON_D}</button></div></li>`).join('')}</ul>`
+    : `<p class="empty">${t('empty_study')}</p>`;
+  flashStudyTs = null; animateAllStudy = false;
   flashTs = null; animateAll = false;
   renderMetrics();
   renderAvatar();
@@ -1370,7 +1410,7 @@ function sheetValues(){
   for(const e of data.studyEntries){ const m = +e.studyMin||0; study.push([monthLabel(e.month), Math.floor(m/60), m%60]); }
   const charity = [[t('table_month'), t('table_amount'), t('label_currency'), t('table_amount')+' ('+goal+')', t('table_recipient'), t('table_datetime')]];
   for(const e of data.charityEntries){
-    charity.push([monthLabel(e.month), +e.amount||0, e.currency||goal, Math.round(entryInGoal(e)*100)/100, e.recipient||'', e.ts ? fmtDateTime(e.ts) : '']);
+    charity.push([monthLabel(e.month), +e.amount||0, e.currency||goal, Math.round(entryInGoal(e)*100)/100, e.recipient||'', e.ts ? whenText(e) : '']);
   }
   return {study, charity};
 }
@@ -1508,25 +1548,69 @@ document.getElementById('timerSave').addEventListener('click', ()=>{
   const studyMin = Math.round(elapsedSec/60);
   if(studyMin <= 0) return;
   const month = document.getElementById('studyEntryMonth').value || detectCurrentMonth();
-  data.studyEntries.push({month, studyMin});
+  const st = stampFor(document.getElementById('studyEntryDate').value || todayStr(), null);
+  data.studyEntries.push({month, studyMin, ts: st.ts, date: st.date, backdated: st.backdated}); flashStudyTs = st.ts;
   data.timer = {running:false, startedAt:null, accumulatedSec:0};
   save(); updateTimerDisplay(); render();
   toast(`${t('toast_study_added')}: ${fmtHM(studyMin)} · ${monthLabel(month)}`);
   syncToDrive();
 });
 
+function setStudyEditMode(on){
+  const b = document.getElementById('addStudyEntry');
+  b.dataset.i18n = on ? 'btn_save_edit' : 'btn_add_entry';
+  b.textContent = t(b.dataset.i18n);
+  document.getElementById('cancelStudyEdit').style.display = on ? '' : 'none';
+  if(!on) editingStudyIdx = null;
+}
+function clearStudyForm(){ document.getElementById('entryStudyH').value = ''; document.getElementById('entryStudyM').value = ''; }
 document.getElementById('addStudyEntry').addEventListener('click', ()=>{
   const month = document.getElementById('studyEntryMonth').value;
   const h = +document.getElementById('entryStudyH').value || 0;
   const m = +document.getElementById('entryStudyM').value || 0;
   const studyMin = h*60+m;
   if(studyMin===0) return;
-  data.studyEntries.push({month, studyMin});
+  const dateVal = document.getElementById('studyEntryDate').value || todayStr();
+  let toastKey = 'toast_study_added';
+  if(editingStudyIdx!=null && data.studyEntries[editingStudyIdx]){
+    const old = data.studyEntries[editingStudyIdx], st = stampFor(dateVal, old);
+    data.studyEntries[editingStudyIdx] = Object.assign({}, old, {month, studyMin, editedAt: Date.now(), ts: st.ts, date: st.date, backdated: st.backdated});
+    flashStudyTs = st.ts; toastKey = 'toast_study_updated';
+    setStudyEditMode(false);
+  } else {
+    const st = stampFor(dateVal, null);
+    data.studyEntries.push({month, studyMin, ts: st.ts, date: st.date, backdated: st.backdated});
+    flashStudyTs = st.ts;
+  }
   save();
-  document.getElementById('entryStudyH').value=''; document.getElementById('entryStudyM').value='';
+  clearStudyForm();
   render();
-  toast(`${t('toast_study_added')}: ${fmtHM(studyMin)} · ${monthLabel(month)}`);
+  toast(`${t(toastKey)}: ${fmtHM(studyMin)} · ${monthLabel(month)}`);
   syncToDrive();
+});
+document.getElementById('cancelStudyEdit').addEventListener('click', ()=>{ setStudyEditMode(false); clearStudyForm(); });
+document.getElementById('studyFilter').addEventListener('change', ()=>{ animateAllStudy = true; render(); });
+document.getElementById('studyListWrap').addEventListener('click', (ev)=>{
+  const eb = ev.target.closest('[data-sedit]'), db = ev.target.closest('[data-sdel]');
+  if(eb){
+    const i = +eb.dataset.sedit, e = data.studyEntries[i];
+    if(!e) return;
+    editingStudyIdx = i;
+    setEntryDate('study', entryDateStr(e));
+    document.getElementById('entryStudyH').value = Math.floor((+e.studyMin||0)/60) || '';
+    document.getElementById('entryStudyM').value = (+e.studyMin||0)%60 || '';
+    setStudyEditMode(true);
+    document.getElementById('studyEntry').scrollIntoView({behavior:'smooth', block:'start'});
+  } else if(db){
+    const i = +db.dataset.sdel;
+    if(!data.studyEntries[i]) return;
+    if(!confirm(t('confirm_delete_study'))) return;
+    const gone = data.studyEntries.splice(i,1)[0];
+    if(editingStudyIdx!=null){ setStudyEditMode(false); clearStudyForm(); }
+    save(); render();
+    toast(`${t('toast_study_deleted')}: ${fmtHM(gone.studyMin)}`, 'trash');
+    syncToDrive();
+  }
 });
 
 let editingCharityIdx = null;
@@ -1549,12 +1633,14 @@ document.getElementById('addCharityEntry').addEventListener('click', ()=>{
   let toastKey = 'toast_donation_added';
   if(editingCharityIdx!=null && data.charityEntries[editingCharityIdx]){
     const old = data.charityEntries[editingCharityIdx];
-    data.charityEntries[editingCharityIdx] = Object.assign({}, old, {month, amount, currency, recipient, editedAt: Date.now()});
-    flashTs = old.ts;
+    const st = stampFor(document.getElementById('charityEntryDate').value || todayStr(), old);
+    data.charityEntries[editingCharityIdx] = Object.assign({}, old, {month, amount, currency, recipient, editedAt: Date.now(), ts: st.ts, date: st.date, backdated: st.backdated});
+    flashTs = st.ts;
     toastKey = 'toast_donation_updated';
     setCharityEditMode(false);
   } else {
-    const nts = Date.now(); data.charityEntries.push({month, amount, currency, recipient, ts: nts}); flashTs = nts;
+    const st = stampFor(document.getElementById('charityEntryDate').value || todayStr(), null);
+    data.charityEntries.push({month, amount, currency, recipient, ts: st.ts, date: st.date, backdated: st.backdated}); flashTs = st.ts;
   }
   save();
   clearCharityForm();
@@ -1573,6 +1659,7 @@ document.getElementById('donationListWrap').addEventListener('click', (ev)=>{
     const sel = document.getElementById('charityEntryMonth');
     if(![...sel.options].some(o=>o.value===e.month)){ const o=document.createElement('option'); o.value=e.month; o.textContent=monthLabel(e.month); sel.appendChild(o); }
     sel.value = e.month;
+    setEntryDate('charity', entryDateStr(e));
     document.getElementById('entryCharityAmount').value = e.amount;
     setEntryCurrency(e.currency || goalCur());
     document.getElementById('entryRecipient').value = e.recipient || '';
@@ -1674,6 +1761,80 @@ document.getElementById('curChecks').addEventListener('change', ()=>{
 });
 
 
+
+// ---- Dates, stamps and entry date navigation ----
+const ICON_E = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M14.5 7.5l3 3"/></svg>';
+const ICON_D = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10 11v5M14 11v5"/></svg>';
+function pad2(n){ return String(n).padStart(2,'0'); }
+function localDateStr(x){ const d = (x instanceof Date) ? x : new Date(x); return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`; }
+function todayStr(){ return localDateStr(new Date()); }
+function parseDateStr(s){ const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d, 12, 0, 0); }
+let HEB_MONTH_FMT = null;
+try{ HEB_MONTH_FMT = new Intl.DateTimeFormat('he-u-ca-hebrew', {month:'long'}); }catch(_){}
+function hebMonthOfDate(dt){
+  const months = getMonths();
+  try{
+    const s = HEB_MONTH_FMT.format(dt);
+    const found = months.find(m => s.includes(m.replace("'","׳")) || s.includes(m) || m.includes(s));
+    if(found) return found;
+  }catch(_){}
+  return months[0];
+}
+function hebDateText(dt){
+  try{
+    const day = parseInt(new Intl.DateTimeFormat('en-u-ca-hebrew', {day:'numeric'}).format(dt), 10);
+    const yn = parseInt((new Intl.DateTimeFormat('en-u-ca-hebrew', {year:'numeric'}).format(dt).match(/\d+/) || [0])[0], 10);
+    const m = monthLabel(hebMonthOfDate(dt));
+    return data.lang==='he' ? `${hebrewNumeral(day)} ב${m} ${hebrewNumeral(yn%1000)}` : `${day} ${m} ${yn}`;
+  }catch(_){ return ''; }
+}
+function fmtDate(ts){
+  if(!ts) return '—';
+  const locale = data.lang==='he' ? 'he-IL' : (data.lang==='es' ? 'es-ES' : 'en-US');
+  try{ return new Intl.DateTimeFormat(locale, {dateStyle:'medium'}).format(new Date(ts)); }catch(_){ return new Date(ts).toLocaleDateString(); }
+}
+function stampFor(dateStr, old){
+  const today = todayStr();
+  if(old && old.ts && old.date === dateStr) return {ts:old.ts, date:dateStr, backdated:!!old.backdated};
+  if(old && old.ts && !old.date && localDateStr(old.ts) === dateStr) return {ts:old.ts, date:dateStr, backdated:false};
+  if(dateStr === today) return {ts:Date.now(), date:dateStr, backdated:false};
+  return {ts:parseDateStr(dateStr).getTime(), date:dateStr, backdated:true};
+}
+function whenText(e){ if(!e || !e.ts) return '—'; return e.backdated ? fmtDate(e.ts) : fmtDateTime(e.ts); }
+function dateForMonth(m){
+  const base = new Date();
+  for(let k=0; k<=420; k++){
+    for(const sgn of [-1, 1]){
+      const dt = new Date(base.getFullYear(), base.getMonth(), base.getDate() + sgn*k, 12);
+      if(hebMonthOfDate(dt) === m) return localDateStr(dt);
+    }
+  }
+  return todayStr();
+}
+function entryDateStr(e){ return e.date || (e.ts ? localDateStr(e.ts) : dateForMonth(e.month)); }
+function setEntryDate(kind, dateStr, noRender){
+  const inp = document.getElementById(kind+'EntryDate'); if(!inp) return;
+  const today = todayStr();
+  if(!dateStr || dateStr > today) dateStr = today;
+  inp.max = today; inp.value = dateStr;
+  const dt = parseDateStr(dateStr);
+  document.getElementById(kind+'EntryHeb').textContent = hebDateText(dt);
+  const mSel = document.getElementById(kind+'EntryMonth'), mo = hebMonthOfDate(dt);
+  if(![...mSel.options].some(o=>o.value===mo)){ const o = document.createElement('option'); o.value = mo; o.textContent = monthLabel(mo); mSel.appendChild(o); }
+  mSel.value = mo;
+  document.querySelectorAll(`.dnav[data-kind="${kind}"][data-step="1"]`).forEach(b=>{ b.disabled = dateStr >= today; });
+  if(!noRender && document.body.classList.contains('in-app')) render();
+}
+function refreshEntryDates(){
+  ['study','charity'].forEach(k=>{ const inp = document.getElementById(k+'EntryDate'); setEntryDate(k, (inp && inp.value) || todayStr(), true); });
+}
+document.querySelectorAll('.dnav').forEach(b=>b.addEventListener('click', ()=>{
+  const kind = b.dataset.kind, inp = document.getElementById(kind+'EntryDate');
+  const dt = parseDateStr(inp.value || todayStr()); dt.setDate(dt.getDate() + (+b.dataset.step));
+  setEntryDate(kind, localDateStr(dt));
+}));
+document.querySelectorAll('.dtoday').forEach(b=>b.addEventListener('click', ()=>setEntryDate(b.dataset.kind, todayStr())));
+['study','charity'].forEach(k=>document.getElementById(k+'EntryDate').addEventListener('change', e=>setEntryDate(k, e.target.value)));
 
 // ---- Toast ----
 const TOAST_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>';
