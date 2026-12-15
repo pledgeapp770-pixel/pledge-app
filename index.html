@@ -217,6 +217,12 @@
   .m-top{display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-weight:600; margin-bottom:6px;}
   .m-top b{font-weight:700;}
   .m-top small{color:var(--ink-dim); font-weight:500;}
+  .metric-card .pies{gap:14px;}
+  .metric-card .pie-block{min-width:0; flex:1 1 110px;}
+  .metric-card .pie{width:112px; height:112px;}
+  .metric-card .pie span{font-size:1.3rem;}
+  .metric-card .sub{max-width:140px;}
+  .m-stats{text-align:center; margin-top:14px;}
   .mbar{height:10px; border-radius:999px; background:var(--surface-3); overflow:hidden;}
   .mbar i{display:block; height:100%; border-radius:999px; background:var(--brand); transition:width .7s cubic-bezier(.22,1,.36,1);}
   .mbar i.c{background:var(--gold);}
@@ -292,7 +298,17 @@
 
     <section id="metricsSection">
       <h2 data-i18n="metrics_title">המדדים שלי</h2>
-      <div class="metric-grid" id="metricsBox"></div>
+      <div class="metric-grid" id="metricsBox">
+        <div class="metric-card">
+          <h3 id="mMonthTitle">—</h3>
+          <div class="pies"><div class="pie-block"><div class="name" data-i18n="metrics_study">לימוד</div><div class="pie" id="pmStudyPie"><span id="pmStudyPct">0%</span></div><div class="sub" id="pmStudySub">—</div></div><div class="pie-block"><div class="name" data-i18n="metrics_charity">צדקה</div><div class="pie" id="pmCharityPie"><span id="pmCharityPct">0%</span></div><div class="sub" id="pmCharitySub">—</div></div></div>
+        </div>
+        <div class="metric-card">
+          <h3 id="mYearTitle">—</h3>
+          <div class="pies"><div class="pie-block"><div class="name" data-i18n="metrics_study">לימוד</div><div class="pie" id="pyStudyPie"><span id="pyStudyPct">0%</span></div><div class="sub" id="pyStudySub">—</div></div><div class="pie-block"><div class="name" data-i18n="metrics_charity">צדקה</div><div class="pie" id="pyCharityPie"><span id="pyCharityPct">0%</span></div><div class="sub" id="pyCharitySub">—</div></div></div>
+          <p class="m-stats" id="mStats"></p>
+        </div>
+      </div>
     </section>
 
     <section id="profile">
@@ -1739,27 +1755,26 @@ function renderAvatar(){
 })();
 
 // ---- Metrics ----
-function metricRow(label, actualTxt, goalTxt, pct, cls){
-  const c = Math.max(0, Math.min(100, pct));
-  return `<div class="metric"><div class="m-top"><span>${label}</span><b>${actualTxt}${goalTxt ? ` <small>/ ${goalTxt}</small>` : ''}</b></div><div class="mbar" role="img" aria-label="${Math.round(pct)}%"><i class="${cls}" style="width:${c}%"></i></div><div class="m-sub">${goalTxt ? `${Math.round(pct)}% ${t('metrics_of_goal')}` : t('metrics_no_goal')}</div></div>`;
-}
 function renderMetrics(){
-  const box = document.getElementById('metricsBox'); if(!box) return;
+  if(!document.getElementById('pmStudyPie')) return;
   const months = getMonths(), cm = detectCurrentMonth(), cur = goalCur();
   const goalMin = (data.studyGoalHours||0)*60, cg = data.charityGoal||0;
   const sM = sumStudy(cm), cM = sumCharity(cm);
   const sY = data.studyEntries.reduce((a,e)=>a+(+e.studyMin||0),0), cY = data.charityEntries.reduce((a,e)=>a+entryInGoal(e),0);
   const sGY = goalMin*months.length, cGY = cg*months.length;
   const pct = (a,g)=> g ? a/g*100 : 0;
-  const card = (title, rows, extra)=>`<div class="metric-card"><h3>${title}</h3>${rows}${extra||''}</div>`;
-  const monthCard = card(`${t('metrics_month')} · ${monthLabel(cm)}`,
-    metricRow(t('metrics_study'), fmtHM(sM), goalMin ? fmtHM(goalMin) : '', pct(sM,goalMin), '') +
-    metricRow(t('metrics_charity'), fmtMoney(cM)+cur, cg ? fmtMoney(cg)+cur : '', pct(cM,cg), 'c'));
-  const yearCard = card(`${t('metrics_year')}${data.hebYear ? ' · '+escHtml(data.hebYear) : ''}`,
-    metricRow(t('metrics_study'), fmtHM(sY), sGY ? fmtHM(sGY) : '', pct(sY,sGY), '') +
-    metricRow(t('metrics_charity'), fmtMoney(cY)+cur, cGY ? fmtMoney(cGY)+cur : '', pct(cY,cGY), 'c'),
-    `<p class="m-stats">${t('metrics_donations')}: ${data.charityEntries.length} · ${t('metrics_sessions')}: ${data.studyEntries.length}</p>`);
-  box.innerHTML = monthCard + yearCard;
+  document.getElementById('mMonthTitle').textContent = `${t('metrics_month')} · ${monthLabel(cm)}`;
+  document.getElementById('mYearTitle').textContent = `${t('metrics_year')}${data.hebYear ? ' · '+data.hebYear : ''}`;
+  const ring = (pfx, kind, actual, goal, color, fmtA, fmtG)=>{
+    setPie(document.getElementById(pfx+kind+'Pie'), document.getElementById(pfx+kind+'Pct'), pct(actual,goal), color);
+    document.getElementById(pfx+kind+'Sub').textContent = goal ? `${fmtA(actual)}${t('out_of')}${fmtG(goal)}` : t('metrics_no_goal');
+  };
+  const fm = n=>fmtMoney(n)+cur;
+  ring('pm','Study', sM, goalMin, GOLD, fmtHM, fmtHM);
+  ring('pm','Charity', cM, cg, TEAL, fm, fm);
+  ring('py','Study', sY, sGY, GOLD, fmtHM, fmtHM);
+  ring('py','Charity', cY, cGY, TEAL, fm, fm);
+  document.getElementById('mStats').textContent = `${t('metrics_donations')}: ${data.charityEntries.length} · ${t('metrics_sessions')}: ${data.studyEntries.length}`;
 }
 
 // ---- Accessibility ----
