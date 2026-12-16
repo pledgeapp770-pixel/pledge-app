@@ -290,23 +290,11 @@
   <div class="page active" id="page-profile">
     <section id="identity" class="sec-hero">
       <div class="id-row">
-        <button type="button" class="avatar-btn" id="avatarBtn" aria-haspopup="true" aria-expanded="false" aria-controls="avatarPicker" data-i18n-aria="avatar_edit" aria-label="שינוי תמונה או אייקון">
-          <span class="avatar" id="avatarView" aria-hidden="true"></span>
-          <span class="avatar-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg></span>
-        </button>
+        <span class="avatar" id="avatarView" aria-hidden="true"></span>
         <div class="id-text">
           <p class="id-name" id="idName"></p>
           <p class="id-mail"><span data-i18n="id_signed_as">מחובר כ</span> <bdi id="idEmail" dir="ltr"></bdi></p>
         </div>
-      </div>
-      <div class="avatar-picker" id="avatarPicker" hidden>
-        <p class="hint" data-i18n="avatar_hint">בחר אייקון או העלה תמונה</p>
-        <div class="avatar-icons" id="avatarIcons"></div>
-        <div class="btnrow">
-          <button type="button" class="secondary" id="avatarUploadBtn" data-i18n="avatar_upload">העלה תמונה</button>
-          <button type="button" class="secondary" id="avatarRemoveBtn" data-i18n="avatar_remove">הסר תמונה</button>
-        </div>
-        <input type="file" id="avatarFile" accept="image/*" hidden>
       </div>
     </section>
 
@@ -1892,18 +1880,7 @@ function toast(msg, icon){
   setTimeout(kill, 3800);
 }
 
-// ---- Avatar & identity ----
-const AV_ICONS = {
-  book:'<path d="M4 5c2-1 5-1 7 0v14c-2-1-5-1-7 0V5z"/><path d="M20 5c-2-1-5-1-7 0v14c2-1 5-1 7 0V5z"/>',
-  heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
-  star:'<path d="M12 4l2.4 5 5.6.7-4.1 3.8 1.1 5.5L12 16.2 7 19l1.1-5.5L4 9.7 9.6 9z"/>',
-  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/>',
-  leaf:'<path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19c3-4 6-6 9-8"/>',
-  moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
-  home:'<path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/>',
-  coin:'<circle cx="12" cy="12" r="8"/><path d="M12 7.5v9M9.6 10c0-1 1-1.6 2.4-1.6s2.4.6 2.4 1.6-1 1.4-2.4 1.8-2.4.8-2.4 1.8 1 1.6 2.4 1.6 2.4-.6 2.4-1.6"/>'
-};
-function iconSvg(name){ return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${AV_ICONS[name]}</svg>`; }
+// ---- Identity (Google profile picture, or initials when there is none) ----
 function userInitials(){
   const n = ((data.name||'').trim()) || (currentUserEmail||'').split('@')[0] || '?';
   const parts = n.split(/[\s._-]+/).filter(Boolean);
@@ -1914,47 +1891,15 @@ function renderAvatar(){
   const nameEl = document.getElementById('idName'); if(!nameEl) return;
   nameEl.textContent = (data.name||'').trim() || (currentUserEmail||'').split('@')[0] || t('id_guest');
   document.getElementById('idEmail').textContent = currentUserEmail || '—';
-  document.querySelectorAll('.av-opt').forEach(b=>{ b.setAttribute('aria-pressed', (!data.avatar && data.avatarIcon===b.dataset.icon) ? 'true' : 'false'); });
-  const key = [data.avatar ? data.avatar.length : 0, data.avatarIcon||'', googleAvatarUrl, userInitials()].join('|');
+  const key = [googleAvatarUrl, userInitials()].join('|');
   if(key === lastAvatarKey) return;
   lastAvatarKey = key;
   const el = document.getElementById('avatarView');
-  if(data.avatar){ el.innerHTML = `<img alt="" src="${data.avatar}">`; }
-  else if(data.avatarIcon && AV_ICONS[data.avatarIcon]){ el.innerHTML = iconSvg(data.avatarIcon); }
-  else if(googleAvatarUrl){
+  if(googleAvatarUrl){
     el.innerHTML = `<img alt="" referrerpolicy="no-referrer" src="${escHtml(googleAvatarUrl)}">`;
     el.querySelector('img').onerror = ()=>{ el.textContent = userInitials(); };
   } else { el.textContent = userInitials(); }
 }
-(function(){
-  const grid = document.getElementById('avatarIcons');
-  grid.innerHTML = Object.keys(AV_ICONS).map((k,i)=>`<button type="button" class="av-opt" data-icon="${k}" aria-pressed="false" aria-label="${(I18N[data.lang]||I18N.he).avatar_icon} ${i+1}">${iconSvg(k)}</button>`).join('');
-  grid.addEventListener('click', e=>{
-    const b = e.target.closest('.av-opt'); if(!b) return;
-    data.avatarIcon = b.dataset.icon; data.avatar = null; save(); renderAvatar();
-  });
-  const btn = document.getElementById('avatarBtn'), picker = document.getElementById('avatarPicker');
-  btn.addEventListener('click', ()=>{ picker.hidden = !picker.hidden; btn.setAttribute('aria-expanded', picker.hidden ? 'false' : 'true'); });
-  const file = document.getElementById('avatarFile');
-  document.getElementById('avatarUploadBtn').addEventListener('click', ()=>file.click());
-  file.addEventListener('change', ()=>{
-    const f = file.files && file.files[0]; if(!f) return;
-    const rd = new FileReader();
-    rd.onload = ()=>{
-      const img = new Image();
-      img.onload = ()=>{
-        const S = 160, c = document.createElement('canvas'); c.width = c.height = S;
-        const m = Math.min(img.width, img.height);
-        c.getContext('2d').drawImage(img, (img.width-m)/2, (img.height-m)/2, m, m, 0, 0, S, S);
-        data.avatar = c.toDataURL('image/jpeg', .85); data.avatarIcon = null;
-        save(); renderAvatar(); file.value = '';
-      };
-      img.src = rd.result;
-    };
-    rd.readAsDataURL(f);
-  });
-  document.getElementById('avatarRemoveBtn').addEventListener('click', ()=>{ data.avatar = null; data.avatarIcon = null; save(); renderAvatar(); });
-})();
 
 // ---- Metrics ----
 function renderMetrics(){
