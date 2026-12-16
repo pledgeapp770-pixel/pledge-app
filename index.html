@@ -225,6 +225,12 @@
   .date-sub{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:8px;}
   .hebline{color:var(--ink-dim); font-size:.9375rem; font-weight:600;}
   .dtoday{min-height:44px; padding:0 16px; flex-shrink:0;}
+  .dayline{margin:10px 0 0; padding:10px 12px; border-radius:12px; background:var(--surface-2); color:var(--ink); font-weight:600; font-size:.9375rem;}
+  .day-stats{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .day-stat{background:var(--surface); border-radius:14px; padding:12px; display:flex; flex-direction:column; gap:4px;}
+  .day-stat b{font-size:1.35rem; line-height:1.2;}
+  .ds-label{color:var(--ink-dim); font-weight:600; font-size:.875rem;}
+  .day-stat small{color:var(--ink-dim);}
   .metric-card .pies{gap:14px;}
   .metric-card .pie-block{min-width:0; flex:1 1 110px;}
   .metric-card .pie{width:112px; height:112px;}
@@ -307,6 +313,13 @@
     <section id="metricsSection">
       <h2 data-i18n="metrics_title">המדדים שלי</h2>
       <div class="metric-grid" id="metricsBox">
+        <div class="metric-card">
+          <h3 id="mTodayTitle">—</h3>
+          <div class="day-stats">
+            <div class="day-stat"><span class="ds-label" data-i18n="metrics_study">לימוד</span><b id="tdStudy">—</b><small id="tdStudySub"></small></div>
+            <div class="day-stat"><span class="ds-label" data-i18n="metrics_charity">צדקה</span><b id="tdCharity">—</b><small id="tdCharitySub"></small></div>
+          </div>
+        </div>
         <div class="metric-card">
           <h3 id="mMonthTitle">—</h3>
           <div class="pies"><div class="pie-block"><div class="name" data-i18n="metrics_study">לימוד</div><div class="pie" id="pmStudyPie"><span id="pmStudyPct">0%</span></div><div class="sub" id="pmStudySub">—</div></div><div class="pie-block"><div class="name" data-i18n="metrics_charity">צדקה</div><div class="pie" id="pmCharityPie"><span id="pmCharityPct">0%</span></div><div class="sub" id="pmCharitySub">—</div></div></div>
@@ -450,6 +463,7 @@
           <button type="button" class="secondary dnav" data-kind="study" data-step="1" data-i18n-aria="date_next" aria-label="יום הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
         <div class="date-sub"><span class="hebline" id="studyEntryHeb"></span><button type="button" class="secondary dtoday" data-kind="study" data-i18n="date_today">היום</button></div>
+        <p class="dayline" id="studyDayLine"></p>
         <select id="studyEntryMonth" hidden></select>
       </div>
       <div class="row">
@@ -499,6 +513,7 @@
           <button type="button" class="secondary dnav" data-kind="charity" data-step="1" data-i18n-aria="date_next" aria-label="יום הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
         <div class="date-sub"><span class="hebline" id="charityEntryHeb"></span><button type="button" class="secondary dtoday" data-kind="charity" data-i18n="date_today">היום</button></div>
+        <p class="dayline" id="charityDayLine"></p>
         <select id="charityEntryMonth" hidden></select>
       </div>
       <div class="row">
@@ -657,6 +672,7 @@ const I18N = {
     drive_sync_error:"שגיאה בסנכרון לדרייב", drive_unavailable:"Google Drive אינו זמין כרגע", drive_open_link:"פתח את הקובץ בדרייב",
     gs_connect:"התחבר / חבר מחדש ל-Google",
     gs_recreate:"צור גיליון חדש", gs_recreate_confirm:"ליצור גיליון חדש בדרייב? הגיליון הישן יישאר בדרייב שלך ולא יתעדכן יותר.", gs_open:"פתח את הגיליון", gs_not_configured:"כדי לסנכרן ל-Google Sheets צריך להתחבר עם Google", gs_need_reconnect:"צריך לחבר מחדש — לחץ על 'התחבר / חבר מחדש ל-Google'", btn_save_edit:"שמור שינוי", btn_cancel:"ביטול", btn_delete:"מחק",
+    day_total:"סה״כ ליום זה", day_entries:"רישומים", day_donations:"תרומות", day_none_study:"עוד לא נרשם לימוד ביום הזה", day_none_charity:"עוד לא נרשמה צדקה ביום הזה", metrics_today:"היום",
     label_date:"תאריך", date_prev:"יום קודם", date_next:"יום הבא", date_today:"היום", study_list_title:"רשימת לימוד", empty_study:"עדיין אין רישומי לימוד", toast_study_updated:"הלימוד עודכן", toast_study_deleted:"הלימוד נמחק", confirm_delete_study:"למחוק את רישום הלימוד הזה?",
     look_title:"מראה האפליקציה", look_hint:"הצבע משפיע על כל האפליקציה כולל הלוגו. הבחירה נשמרת בחשבון שלך.", look_mode:"מצב תצוגה", look_light:"בהיר", look_dark:"כהה", look_auto:"לפי המכשיר", look_hue:"גוון", look_sat:"עוצמת צבע", look_brightness:"בהירות", look_hex:"קוד צבע", look_reset:"איפוס צבע", avatar_edit:"שינוי תמונה או אייקון", avatar_hint:"בחר אייקון או העלה תמונה", avatar_upload:"העלה תמונה", avatar_remove:"הסר תמונה", avatar_icon:"אייקון", id_signed_as:"מחובר כ", id_guest:"משתמש", metrics_title:"המדדים שלי", metrics_month:"החודש", metrics_year:"השנה", metrics_of_goal:"מהיעד", metrics_no_goal:"לא הוגדר יעד", metrics_donations:"תרומות", metrics_sessions:"רישומי לימוד", metrics_study:"לימוד", metrics_charity:"צדקה", toast_study_added:"נוסף לימוד", toast_donation_added:"נוספה תרומה", toast_donation_updated:"התרומה עודכנה", toast_donation_deleted:"התרומה נמחקה",
     a11y_open:"פתח הגדרות נגישות", a11y_title:"נגישות", a11y_hint:"ההגדרות נשמרות במכשיר הזה ופועלות גם לפני כניסה לחשבון.", a11y_close:"סגירה", a11y_size:"גודל טקסט", a11y_smaller:"הקטן טקסט", a11y_larger:"הגדל טקסט", a11y_contrast:"ניגודיות גבוהה", a11y_cb:"מצב עיוורון צבעים (כחול וכתום)", a11y_motion:"הפחתת תנועה ואנימציות", a11y_bold:"טקסט מודגש", a11y_spacing:"מרווחי טקסט נוחים לקריאה", a11y_targets:"כפתורים ושדות גדולים", a11y_reset:"איפוס הגדרות נגישות",
@@ -712,6 +728,7 @@ const I18N = {
     drive_sync_error:"Drive sync error", drive_unavailable:"Google Drive isn't available right now", drive_open_link:"Open the file in Drive",
     gs_connect:"Connect / reconnect Google",
     gs_recreate:"Create a new spreadsheet", gs_recreate_confirm:"Create a new spreadsheet in Drive? The old one stays in your Drive and will no longer be updated.", gs_open:"Open the spreadsheet", gs_not_configured:"To sync to Google Sheets, sign in with Google", gs_need_reconnect:"Please reconnect — press 'Connect / reconnect Google'", btn_save_edit:"Save changes", btn_cancel:"Cancel", btn_delete:"Delete",
+    day_total:"Total for this day", day_entries:"entries", day_donations:"donations", day_none_study:"No study logged for this day yet", day_none_charity:"No charity logged for this day yet", metrics_today:"Today",
     label_date:"Date", date_prev:"Previous day", date_next:"Next day", date_today:"Today", study_list_title:"Study list", empty_study:"No study entries yet", toast_study_updated:"Study updated", toast_study_deleted:"Study deleted", confirm_delete_study:"Delete this study entry?",
     look_title:"App appearance", look_hint:"The color applies to the whole app, including the logo. Saved to your account.", look_mode:"Display mode", look_light:"Light", look_dark:"Dark", look_auto:"Device default", look_hue:"Hue", look_sat:"Color intensity", look_brightness:"Brightness", look_hex:"Color code", look_reset:"Reset color", avatar_edit:"Change photo or icon", avatar_hint:"Pick an icon or upload a photo", avatar_upload:"Upload photo", avatar_remove:"Remove photo", avatar_icon:"Icon", id_signed_as:"Signed in as", id_guest:"User", metrics_title:"My metrics", metrics_month:"This month", metrics_year:"This year", metrics_of_goal:"of goal", metrics_no_goal:"No goal set", metrics_donations:"Donations", metrics_sessions:"Study entries", metrics_study:"Study", metrics_charity:"Charity", toast_study_added:"Study added", toast_donation_added:"Donation added", toast_donation_updated:"Donation updated", toast_donation_deleted:"Donation deleted",
     a11y_open:"Open accessibility settings", a11y_title:"Accessibility", a11y_hint:"Settings are saved on this device and also work before signing in.", a11y_close:"Close", a11y_size:"Text size", a11y_smaller:"Smaller text", a11y_larger:"Larger text", a11y_contrast:"High contrast", a11y_cb:"Color-blind mode (blue & orange)", a11y_motion:"Reduce motion and animations", a11y_bold:"Bold text", a11y_spacing:"Comfortable text spacing", a11y_targets:"Larger buttons and fields", a11y_reset:"Reset accessibility settings",
@@ -767,6 +784,7 @@ const I18N = {
     drive_sync_error:"Error de sincronización con Drive", drive_unavailable:"Google Drive no está disponible ahora", drive_open_link:"Abrir el archivo en Drive",
     gs_connect:"Conectar / reconectar Google",
     gs_recreate:"Crear una hoja nueva", gs_recreate_confirm:"¿Crear una hoja nueva en Drive? La anterior se queda en tu Drive y ya no se actualizará.", gs_open:"Abrir la hoja", gs_not_configured:"Para sincronizar con Google Sheets, inicia sesión con Google", gs_need_reconnect:"Reconecta — pulsa 'Conectar / reconectar Google'", btn_save_edit:"Guardar cambios", btn_cancel:"Cancelar", btn_delete:"Eliminar",
+    day_total:"Total de este día", day_entries:"registros", day_donations:"donaciones", day_none_study:"Aún no hay estudio registrado este día", day_none_charity:"Aún no hay caridad registrada este día", metrics_today:"Hoy",
     label_date:"Fecha", date_prev:"Día anterior", date_next:"Día siguiente", date_today:"Hoy", study_list_title:"Lista de estudio", empty_study:"Todavía no hay registros de estudio", toast_study_updated:"Estudio actualizado", toast_study_deleted:"Estudio eliminado", confirm_delete_study:"¿Eliminar este registro de estudio?",
     look_title:"Apariencia de la app", look_hint:"El color se aplica a toda la app, incluido el logo. Se guarda en tu cuenta.", look_mode:"Modo de pantalla", look_light:"Claro", look_dark:"Oscuro", look_auto:"Según el dispositivo", look_hue:"Tono", look_sat:"Intensidad del color", look_brightness:"Brillo", look_hex:"Código de color", look_reset:"Restablecer color", avatar_edit:"Cambiar foto o icono", avatar_hint:"Elige un icono o sube una foto", avatar_upload:"Subir foto", avatar_remove:"Quitar foto", avatar_icon:"Icono", id_signed_as:"Sesión iniciada como", id_guest:"Usuario", metrics_title:"Mis métricas", metrics_month:"Este mes", metrics_year:"Este año", metrics_of_goal:"de la meta", metrics_no_goal:"Sin meta definida", metrics_donations:"Donaciones", metrics_sessions:"Registros de estudio", metrics_study:"Estudio", metrics_charity:"Caridad", toast_study_added:"Estudio añadido", toast_donation_added:"Donación añadida", toast_donation_updated:"Donación actualizada", toast_donation_deleted:"Donación eliminada",
     a11y_open:"Abrir ajustes de accesibilidad", a11y_title:"Accesibilidad", a11y_hint:"Los ajustes se guardan en este dispositivo y funcionan también antes de iniciar sesión.", a11y_close:"Cerrar", a11y_size:"Tamaño del texto", a11y_smaller:"Texto más pequeño", a11y_larger:"Texto más grande", a11y_contrast:"Alto contraste", a11y_cb:"Modo daltonismo (azul y naranja)", a11y_motion:"Reducir movimiento y animaciones", a11y_bold:"Texto en negrita", a11y_spacing:"Espaciado de texto cómodo", a11y_targets:"Botones y campos más grandes", a11y_reset:"Restablecer accesibilidad",
@@ -806,14 +824,7 @@ function applyStaticI18n(){
   document.querySelectorAll('[data-i18n-aria]').forEach(el=>{ el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
 }
 
-function getHebrewYearNumber(){
-  try{
-    const s = new Intl.DateTimeFormat('en-u-ca-hebrew',{year:'numeric'}).format(new Date());
-    const match = s.match(/\d+/);
-    if(match) return parseInt(match[0],10);
-  }catch(e){}
-  return null;
-}
+function getHebrewYearNumber(){ return hebFromGreg(new Date()).y; }
 function isHebrewLeapYear(y){ if(y==null) return false; return ((7*y+1) % 19) < 7; }
 
 function defaultData(){
@@ -871,6 +882,46 @@ function fmtHM(totalMin){
   return `${m} ${mAbbr}`;
 }
 
+// ---- Hebrew calendar (self-contained; verified against Intl for 1950-2099) ----
+function hebEpoch(){ return -1373427; }
+function hebElapsed(y){ const m = Math.floor((235*y-234)/19); const parts = 12084 + 13753*m; let d = m*29 + Math.floor(parts/25920); if((3*(d+1)) % 7 < 3) d++; return d; }
+function hebNewYear(y){ const e0 = hebElapsed(y-1), e1 = hebElapsed(y), e2 = hebElapsed(y+1); let delay = 0; if(e2-e1 === 356) delay = 2; else if(e1-e0 === 382) delay = 1; return e1 + delay; }
+function hebYearLen(y){ return hebNewYear(y+1) - hebNewYear(y); }
+function hebMonthLen(y,m){
+  if([2,4,6,10,13].includes(m)) return 29;
+  if(m===12 && !isHebrewLeapYear(y)) return 29;
+  if(m===8 && hebYearLen(y)%10 !== 5) return 29;
+  if(m===9 && hebYearLen(y)%10 === 3) return 29;
+  return 30;
+}
+function rdFromGreg(y,m,d){
+  const y1 = y-1; let n = 365*y1 + Math.floor(y1/4) - Math.floor(y1/100) + Math.floor(y1/400) + Math.floor((367*m-362)/12) + d;
+  const leap = (y%4===0 && (y%100!==0 || y%400===0));
+  if(m > 2) n += leap ? -1 : -2;
+  return n;
+}
+function hebFromGreg(dt){
+  const rd = rdFromGreg(dt.getFullYear(), dt.getMonth()+1, dt.getDate());
+  let yr = Math.floor((rd - hebEpoch()) / 365.2468) + 1;
+  while(rd < hebEpoch() + hebNewYear(yr)) yr--;
+  while(rd >= hebEpoch() + hebNewYear(yr+1)) yr++;
+  const order = [7,8,9,10,11,12].concat(isHebrewLeapYear(yr) ? [13] : [], [1,2,3,4,5,6]);
+  let day = rd - (hebEpoch() + hebNewYear(yr));
+  for(const mo of order){ const L = hebMonthLen(yr,mo); if(day < L) return {y:yr, m:mo, d:day+1}; day -= L; }
+  return {y:yr, m:7, d:1};
+}
+function hebMonthNameActual(h){
+  if(h.m === 12) return isHebrewLeapYear(h.y) ? "אדר א'" : 'אדר';
+  return {7:'תשרי',8:'חשוון',9:'כסלו',10:'טבת',11:'שבט',13:"אדר ב'",1:'ניסן',2:'אייר',3:'סיוון',4:'תמוז',5:'אב',6:'אלול'}[h.m];
+}
+function planMonthKey(h){
+  const name = hebMonthNameActual(h), months = getMonths();
+  if(months.includes(name)) return name;
+  if(name === "אדר א'" || name === "אדר ב'") return 'אדר';
+  if(name === 'אדר') return "אדר א'";
+  return months[0];
+}
+
 function hebrewNumeral(n){
   if(!n || n<=0) return '';
   const hundredMap = {100:'ק',200:'ר',300:'ש',400:'ת',500:'תק',600:'תר',700:'תש',800:'תת',900:'תתק'};
@@ -893,32 +944,11 @@ function hebrewNumeral(n){
 
 function renderHebDate(){
   const el = document.getElementById('hebDate');
-  try{
-    const day = parseInt(new Intl.DateTimeFormat('en-u-ca-hebrew',{day:'numeric'}).format(new Date()),10);
-    const yearNum = getHebrewYearNumber();
-    const monthHeb = detectCurrentMonth();
-    const monthDisp = monthLabel(monthHeb);
-    if(data.lang==='he'){
-      const dayHeb = hebrewNumeral(day);
-      const yearHeb = yearNum!=null ? hebrewNumeral(yearNum%1000) : '';
-      el.textContent = `${t('today_prefix')}${dayHeb} ב${monthDisp}${yearHeb ? ' '+yearHeb : ''}`;
-    } else {
-      el.textContent = `${t('today_prefix')}${day} ${monthDisp}${yearNum? ' '+yearNum : ''}`;
-    }
-  }catch(e){
-    el.textContent = t('today_prefix') + new Date().toLocaleDateString();
-  }
+  try{ el.textContent = t('today_prefix') + hebDateText(new Date()); }
+  catch(e){ el.textContent = t('today_prefix') + new Date().toLocaleDateString(); }
 }
 
-function detectCurrentMonth(){
-  const months = getMonths();
-  try{
-    const s = new Intl.DateTimeFormat('he-u-ca-hebrew',{month:'long'}).format(new Date());
-    const found = months.find(m => s.includes(m.replace("'","׳")) || s.includes(m) || m.includes(s));
-    if(found) return found;
-  }catch(e){}
-  return months[0];
-}
+function detectCurrentMonth(){ return hebMonthOfDate(new Date()); }
 
 function buildMonthSelects(){
   const months = getMonths();
@@ -1287,6 +1317,7 @@ function render(){
     : `<p class="empty">${t('empty_study')}</p>`;
   flashStudyTs = null; animateAllStudy = false;
   flashTs = null; animateAll = false;
+  renderDayLines();
   renderMetrics();
   renderAvatar();
 }
@@ -1769,24 +1800,12 @@ function pad2(n){ return String(n).padStart(2,'0'); }
 function localDateStr(x){ const d = (x instanceof Date) ? x : new Date(x); return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`; }
 function todayStr(){ return localDateStr(new Date()); }
 function parseDateStr(s){ const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d, 12, 0, 0); }
-let HEB_MONTH_FMT = null;
-try{ HEB_MONTH_FMT = new Intl.DateTimeFormat('he-u-ca-hebrew', {month:'long'}); }catch(_){}
-function hebMonthOfDate(dt){
-  const months = getMonths();
-  try{
-    const s = HEB_MONTH_FMT.format(dt);
-    const found = months.find(m => s.includes(m.replace("'","׳")) || s.includes(m) || m.includes(s));
-    if(found) return found;
-  }catch(_){}
-  return months[0];
-}
+function hebMonthOfDate(dt){ return planMonthKey(hebFromGreg(dt)); }
 function hebDateText(dt){
-  try{
-    const day = parseInt(new Intl.DateTimeFormat('en-u-ca-hebrew', {day:'numeric'}).format(dt), 10);
-    const yn = parseInt((new Intl.DateTimeFormat('en-u-ca-hebrew', {year:'numeric'}).format(dt).match(/\d+/) || [0])[0], 10);
-    const m = monthLabel(hebMonthOfDate(dt));
-    return data.lang==='he' ? `${hebrewNumeral(day)} ב${m} ${hebrewNumeral(yn%1000)}` : `${day} ${m} ${yn}`;
-  }catch(_){ return ''; }
+  const h = hebFromGreg(dt);
+  const name = hebMonthNameActual(h);
+  const m = monthLabel(name);
+  return data.lang==='he' ? `${hebrewNumeral(h.d)} ב${m.replace("'","׳")} ${hebrewNumeral(h.y%1000)}` : `${h.d} ${m} ${h.y}`;
 }
 function fmtDate(ts){
   if(!ts) return '—';
@@ -1825,6 +1844,28 @@ function setEntryDate(kind, dateStr, noRender){
   document.querySelectorAll(`.dnav[data-kind="${kind}"][data-step="1"]`).forEach(b=>{ b.disabled = dateStr >= today; });
   if(!noRender && document.body.classList.contains('in-app')) render();
 }
+function entriesOnDate(list, dateStr){ return list.filter(e=>e.date===dateStr || (!e.date && e.ts && localDateStr(e.ts)===dateStr)); }
+function dayStudy(dateStr){ const L = entriesOnDate(data.studyEntries, dateStr); return {min:L.reduce((a,e)=>a+(+e.studyMin||0),0), n:L.length}; }
+function dayCharity(dateStr){ const L = entriesOnDate(data.charityEntries, dateStr); return {amt:L.reduce((a,e)=>a+entryInGoal(e),0), n:L.length}; }
+function renderDayLines(){
+  const sEl = document.getElementById('studyDayLine'), cEl = document.getElementById('charityDayLine');
+  if(sEl){
+    const sd = document.getElementById('studyEntryDate').value || todayStr(), r = dayStudy(sd);
+    sEl.textContent = r.n ? `${t('day_total')}: ${fmtHM(r.min)} · ${r.n} ${t('day_entries')}` : t('day_none_study');
+  }
+  if(cEl){
+    const cd = document.getElementById('charityEntryDate').value || todayStr(), r = dayCharity(cd);
+    cEl.textContent = r.n ? `${t('day_total')}: ${fmtMoney(r.amt)}${goalCur()} · ${r.n} ${t('day_donations')}` : t('day_none_charity');
+  }
+}
+let lastDayStr = todayStr();
+setInterval(()=>{
+  const now = todayStr();
+  if(now !== lastDayStr){
+    lastDayStr = now;
+    if(document.body.classList.contains('in-app')){ renderHebDate(); refreshEntryDates(); render(); }
+  }
+}, 60000);
 function refreshEntryDates(){
   ['study','charity'].forEach(k=>{ const inp = document.getElementById(k+'EntryDate'); setEntryDate(k, (inp && inp.value) || todayStr(), true); });
 }
@@ -1924,6 +1965,12 @@ function renderMetrics(){
   const sY = data.studyEntries.reduce((a,e)=>a+(+e.studyMin||0),0), cY = data.charityEntries.reduce((a,e)=>a+entryInGoal(e),0);
   const sGY = goalMin*months.length, cGY = cg*months.length;
   const pct = (a,g)=> g ? a/g*100 : 0;
+  const td = todayStr(), ds = dayStudy(td), dc = dayCharity(td);
+  document.getElementById('mTodayTitle').textContent = `${t('metrics_today')} · ${hebDateText(new Date())}`;
+  document.getElementById('tdStudy').textContent = fmtHM(ds.min);
+  document.getElementById('tdStudySub').textContent = `${ds.n} ${t('day_entries')}`;
+  document.getElementById('tdCharity').textContent = fmtMoney(dc.amt) + cur;
+  document.getElementById('tdCharitySub').textContent = `${dc.n} ${t('day_donations')}`;
   document.getElementById('mMonthTitle').textContent = `${t('metrics_month')} · ${monthLabel(cm)}`;
   document.getElementById('mYearTitle').textContent = `${t('metrics_year')}${data.hebYear ? ' · '+data.hebYear : ''}`;
   const ring = (pfx, kind, actual, goal, color, fmtA, fmtG)=>{
