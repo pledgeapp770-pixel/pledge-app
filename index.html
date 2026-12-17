@@ -154,6 +154,9 @@
   .a11y-backdrop{position:fixed; inset:0; background:rgba(11,27,58,.45); z-index:40;}
   .a11y-panel{position:fixed; left:0; right:0; bottom:0; max-width:560px; margin:0 auto; max-height:88vh; overflow-y:auto; background:var(--surface); border-radius:24px 24px 0 0; padding:20px 20px calc(24px + env(safe-area-inset-bottom,0px)); z-index:50; box-shadow:0 -10px 40px rgba(11,27,58,.28); animation:sheetUp .3s cubic-bezier(.22,1,.36,1);}
   .a11y-panel[hidden],.a11y-backdrop[hidden]{display:none;}
+  .update-bar{position:fixed; left:12px; right:12px; bottom:calc(var(--nav-h) + 12px + env(safe-area-inset-bottom,0px)); max-width:520px; margin:0 auto; z-index:55; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 12px 10px 16px; border-radius:16px; background:var(--ink); color:var(--bg); box-shadow:0 10px 30px rgba(0,0,0,.28); font-weight:600;}
+  .update-bar[hidden]{display:none;}
+  .update-bar button{min-height:40px; padding:0 16px; background:var(--bg); color:var(--ink);}
   .danger-btn{color:var(--danger);}
   .danger-fill{background:var(--danger); color:var(--on-ink);}
   .danger-fill:hover{background:var(--danger); filter:brightness(.92);}
@@ -596,6 +599,7 @@
     <button type="button" class="secondary" id="delCancel" data-i18n="btn_cancel">ביטול</button>
   </div>
 </div>
+<div class="update-bar" id="updateBar" role="status" hidden><span id="updateBarText" data-i18n="update_bar">גרסה חדשה זמינה</span><button type="button" id="updateNow" data-i18n="update_now">רענן עכשיו</button></div>
 <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="false"></div>
 <button type="button" class="a11y-fab" id="a11yFab" aria-haspopup="dialog" aria-expanded="false" aria-controls="a11yPanel" data-i18n-aria="a11y_open" aria-label="נגישות">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="7.4" r="1.1" fill="currentColor"/><path d="M7 10.4l5 .9 5-.9M12 11.3V15m0 0l-2.4 3.6M12 15l2.4 3.6"/></svg>
@@ -634,6 +638,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let currentUserId = null;
 
+const BUILD_ID = '20261217210947';
 const KEY = 'pledge-data-v7';
 const REG_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר","ניסן","אייר","סיוון","תמוז","אב","אלול"];
 const LEAP_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר א'","אדר ב'","ניסן","אייר","סיוון","תמוז","אב","אלול"];
@@ -678,6 +683,7 @@ const I18N = {
     drive_sync_error:"שגיאה בסנכרון לדרייב", drive_unavailable:"Google Drive אינו זמין כרגע", drive_open_link:"פתח את הקובץ בדרייב",
     gs_connect:"התחבר / חבר מחדש ל-Google",
     gs_recreate:"צור גיליון חדש", gs_recreate_confirm:"ליצור גיליון חדש בדרייב? הגיליון הישן יישאר בדרייב שלך ולא יתעדכן יותר.", gs_open:"פתח את הגיליון", gs_not_configured:"כדי לסנכרן ל-Google Sheets צריך להתחבר עם Google", gs_need_reconnect:"צריך לחבר מחדש — לחץ על 'התחבר / חבר מחדש ל-Google'", btn_save_edit:"שמור שינוי", btn_cancel:"ביטול", btn_delete:"מחק",
+    update_bar:"גרסה חדשה זמינה", update_now:"רענן עכשיו", update_reloading:"גרסה חדשה זמינה, מתעדכן…", heb_date_col:"תאריך עברי", greg_date_col:"תאריך לועזי",
     btn_delete_account:"מחיקת חשבון", del_title:"מחיקת חשבון לצמיתות", del_text:"הפעולה תמחק לצמיתות את החשבון שלך ואת כל הנתונים השמורים בו: פרופיל, רישומי לימוד ותרומות. אי אפשר לשחזר. גיליון Google Sheets שנוצר בדרייב שלך לא יימחק, ואפשר למחוק אותו ידנית מהדרייב.", del_type_email:"להמשך, הקלד את כתובת המייל שלך", del_confirm:"מחק את החשבון לצמיתות", del_error:"המחיקה נכשלה. נסה שוב בעוד רגע.", del_done:"החשבון נמחק",
     day_total:"סה״כ ליום זה", day_entries:"רישומים", day_donations:"תרומות", day_none_study:"עוד לא נרשם לימוד ביום הזה", day_none_charity:"עוד לא נרשמה צדקה ביום הזה", metrics_today:"היום",
     label_date:"תאריך", date_prev:"יום קודם", date_next:"יום הבא", date_today:"היום", study_list_title:"רשימת לימוד", empty_study:"עדיין אין רישומי לימוד", toast_study_updated:"הלימוד עודכן", toast_study_deleted:"הלימוד נמחק", confirm_delete_study:"למחוק את רישום הלימוד הזה?",
@@ -735,6 +741,7 @@ const I18N = {
     drive_sync_error:"Drive sync error", drive_unavailable:"Google Drive isn't available right now", drive_open_link:"Open the file in Drive",
     gs_connect:"Connect / reconnect Google",
     gs_recreate:"Create a new spreadsheet", gs_recreate_confirm:"Create a new spreadsheet in Drive? The old one stays in your Drive and will no longer be updated.", gs_open:"Open the spreadsheet", gs_not_configured:"To sync to Google Sheets, sign in with Google", gs_need_reconnect:"Please reconnect — press 'Connect / reconnect Google'", btn_save_edit:"Save changes", btn_cancel:"Cancel", btn_delete:"Delete",
+    update_bar:"A new version is available", update_now:"Refresh now", update_reloading:"New version available, updating…", heb_date_col:"Hebrew date", greg_date_col:"Gregorian date",
     btn_delete_account:"Delete account", del_title:"Delete account permanently", del_text:"This permanently deletes your account and all data saved in it: profile, study entries and donations. It can't be undone. The Google Sheets file created in your Drive is not deleted; you can remove it from Drive yourself.", del_type_email:"To continue, type your email address", del_confirm:"Delete my account permanently", del_error:"Deletion failed. Please try again in a moment.", del_done:"Account deleted",
     day_total:"Total for this day", day_entries:"entries", day_donations:"donations", day_none_study:"No study logged for this day yet", day_none_charity:"No charity logged for this day yet", metrics_today:"Today",
     label_date:"Date", date_prev:"Previous day", date_next:"Next day", date_today:"Today", study_list_title:"Study list", empty_study:"No study entries yet", toast_study_updated:"Study updated", toast_study_deleted:"Study deleted", confirm_delete_study:"Delete this study entry?",
@@ -792,6 +799,7 @@ const I18N = {
     drive_sync_error:"Error de sincronización con Drive", drive_unavailable:"Google Drive no está disponible ahora", drive_open_link:"Abrir el archivo en Drive",
     gs_connect:"Conectar / reconectar Google",
     gs_recreate:"Crear una hoja nueva", gs_recreate_confirm:"¿Crear una hoja nueva en Drive? La anterior se queda en tu Drive y ya no se actualizará.", gs_open:"Abrir la hoja", gs_not_configured:"Para sincronizar con Google Sheets, inicia sesión con Google", gs_need_reconnect:"Reconecta — pulsa 'Conectar / reconectar Google'", btn_save_edit:"Guardar cambios", btn_cancel:"Cancelar", btn_delete:"Eliminar",
+    update_bar:"Hay una versión nueva", update_now:"Actualizar ahora", update_reloading:"Hay una versión nueva, actualizando…", heb_date_col:"Fecha hebrea", greg_date_col:"Fecha gregoriana",
     btn_delete_account:"Eliminar cuenta", del_title:"Eliminar la cuenta de forma permanente", del_text:"Esto elimina para siempre tu cuenta y todos los datos guardados: perfil, registros de estudio y donaciones. No se puede deshacer. La hoja de Google Sheets creada en tu Drive no se elimina; puedes borrarla tú mismo desde Drive.", del_type_email:"Para continuar, escribe tu correo electrónico", del_confirm:"Eliminar mi cuenta para siempre", del_error:"No se pudo eliminar. Inténtalo de nuevo en un momento.", del_done:"Cuenta eliminada",
     day_total:"Total de este día", day_entries:"registros", day_donations:"donaciones", day_none_study:"Aún no hay estudio registrado este día", day_none_charity:"Aún no hay caridad registrada este día", metrics_today:"Hoy",
     label_date:"Fecha", date_prev:"Día anterior", date_next:"Día siguiente", date_today:"Hoy", study_list_title:"Lista de estudio", empty_study:"Todavía no hay registros de estudio", toast_study_updated:"Estudio actualizado", toast_study_deleted:"Estudio eliminado", confirm_delete_study:"¿Eliminar este registro de estudio?",
@@ -1446,11 +1454,14 @@ async function ensureSpreadsheet(tok){
 }
 function sheetValues(){
   const goal = goalCur();
-  const study = [[t('table_month'), t('label_hours'), t('label_minutes')]];
-  for(const e of data.studyEntries){ const m = +e.studyMin||0; study.push([monthLabel(e.month), Math.floor(m/60), m%60]); }
-  const charity = [[t('table_month'), t('table_amount'), t('label_currency'), t('table_amount')+' ('+goal+')', t('table_recipient'), t('table_datetime')]];
+  const dstr = e => e.date || (e.ts ? localDateStr(e.ts) : '');
+  const hebCell = e => { const ds = dstr(e); return ds ? hebDateText(parseDateStr(ds)) : ''; };
+  const gregCell = e => { const ds = dstr(e); return ds ? fmtDate(parseDateStr(ds).getTime()) : ''; };
+  const study = [[t('heb_date_col'), t('table_month'), t('label_hours'), t('label_minutes'), t('greg_date_col')]];
+  for(const e of data.studyEntries){ const m = +e.studyMin||0; study.push([hebCell(e), monthLabel(e.month), Math.floor(m/60), m%60, gregCell(e)]); }
+  const charity = [[t('heb_date_col'), t('table_month'), t('table_amount'), t('label_currency'), t('table_amount')+' ('+goal+')', t('table_recipient'), t('table_datetime')]];
   for(const e of data.charityEntries){
-    charity.push([monthLabel(e.month), +e.amount||0, e.currency||goal, Math.round(entryInGoal(e)*100)/100, e.recipient||'', e.ts ? whenText(e) : '']);
+    charity.push([hebCell(e), monthLabel(e.month), +e.amount||0, e.currency||goal, Math.round(entryInGoal(e)*100)/100, e.recipient||'', e.ts ? whenText(e) : '']);
   }
   return {study, charity};
 }
@@ -1464,7 +1475,7 @@ async function writeSheets(tok){
     {range:q(t0)+'!A1', values:v.study}, {range:q(t1)+'!A1', values:v.charity}
   ]});
 }
-const SHEET_FORMAT_V = 1;
+const SHEET_FORMAT_V = 2;
 async function formatSheets(tok){
   const ids = data.sheetIds;
   if(!ids || ids.length < 2) return;
@@ -1472,7 +1483,14 @@ async function formatSheets(tok){
   const rtl = data.lang === 'he';
   const reqs = [];
   const full = (data.sheetFormatV||0) < SHEET_FORMAT_V;
-  const widths = [[130,130,130],[110,100,80,160,220,150]];
+  let oldBands = [];
+  if(full){
+    try{
+      const r = await gFetch(tok, `https://sheets.googleapis.com/v4/spreadsheets/${data.sheetId}?fields=sheets(bandedRanges(bandedRangeId))`);
+      oldBands = (r.sheets||[]).flatMap(sh=>(sh.bandedRanges||[]).map(b=>b.bandedRangeId));
+    }catch(e){ if(e && e.message==='need_auth') throw e; }
+  }
+  const widths = [[150,110,70,70,130],[150,110,100,80,160,200,170]];
   ids.slice(0,2).forEach((sid, i)=>{
     const n = widths[i].length;
     if(!full){
@@ -1489,7 +1507,7 @@ async function formatSheets(tok){
       cell:{userEnteredFormat:{horizontalAlignment:'CENTER', verticalAlignment:'MIDDLE'}},
       fields:'userEnteredFormat(horizontalAlignment,verticalAlignment)'}});
     if(i === 1){
-      [[1,2],[3,4]].forEach(([a,b])=>reqs.push({repeatCell:{range:{sheetId:sid, startRowIndex:1, endRowIndex:1000, startColumnIndex:a, endColumnIndex:b},
+      [[2,3],[4,5]].forEach(([a,b])=>reqs.push({repeatCell:{range:{sheetId:sid, startRowIndex:1, endRowIndex:1000, startColumnIndex:a, endColumnIndex:b},
         cell:{userEnteredFormat:{numberFormat:{type:'NUMBER', pattern:'#,##0.##'}}}, fields:'userEnteredFormat.numberFormat'}}));
     }
     reqs.push({addBanding:{bandedRange:{range:{sheetId:sid, startRowIndex:1, endRowIndex:1000, startColumnIndex:0, endColumnIndex:n},
@@ -1499,6 +1517,7 @@ async function formatSheets(tok){
     reqs.push({updateDimensionProperties:{range:{sheetId:sid, dimension:'ROWS', startIndex:0, endIndex:1},
       properties:{pixelSize:38}, fields:'pixelSize'}});
   });
+  if(full && oldBands.length) reqs.unshift(...oldBands.map(id=>({deleteBanding:{bandedRangeId:id}})));
   await gFetch(tok, `https://sheets.googleapis.com/v4/spreadsheets/${data.sheetId}:batchUpdate`, 'POST', {requests: reqs});
   if(full){ data.sheetFormatV = SHEET_FORMAT_V; save(); }
 }
@@ -2033,6 +2052,47 @@ function a11yRefresh(){ applyA11y(); if(document.body.classList.contains('in-app
       err.textContent = t('del_error'); confirmBtn.disabled = false;
     }
   });
+})();
+
+// ---- Auto-refresh when a new version is published ----
+(function(){
+  try{ if(/[?&]v=/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash); }catch(_){}
+  let pending = null;
+  function canReloadNow(){
+    const ae = document.activeElement;
+    if(ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) && ae.type !== 'checkbox' && ae.type !== 'button' && ae.value) return false;
+    if(!document.getElementById('a11yPanel').hidden || !document.getElementById('delDialog').hidden) return false;
+    if(editingStudyIdx != null || editingCharityIdx != null || gsSyncing) return false;
+    return !['entryStudyH','entryStudyM','entryCharityAmount','entryRecipient','pName','pYear','pStudyH','pCharity'].some(id=>{ const el = document.getElementById(id); return el && el.value; });
+  }
+  function doReload(v){
+    try{ sessionStorage.setItem('pledge-reload-for', v); }catch(_){}
+    const fn = window.__pledgeReload || (u=>location.replace(u));
+    fn(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
+  }
+  function onNewVersion(v){
+    let done = null; try{ done = sessionStorage.getItem('pledge-reload-for'); }catch(_){}
+    if(done === v || pending) return;
+    pending = v;
+    if(canReloadNow()){ toast(t('update_reloading')); setTimeout(()=>doReload(v), 2500); return; }
+    document.getElementById('updateBar').hidden = false;
+    const wait = setInterval(()=>{ if(canReloadNow()){ clearInterval(wait); toast(t('update_reloading')); setTimeout(()=>doReload(v), 2500); } }, 10000);
+  }
+  async function checkForUpdate(){
+    if(!BUILD_ID || BUILD_ID.indexOf('__') === 0) return;
+    try{
+      const r = await fetch('version.txt?ts=' + Date.now(), {cache:'no-store'});
+      if(!r.ok) return;
+      const v = (await r.text()).trim();
+      if(v && v !== BUILD_ID) onNewVersion(v);
+    }catch(_){}
+  }
+  document.getElementById('updateNow').addEventListener('click', ()=>{ if(pending) doReload(pending); });
+  document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) checkForUpdate(); });
+  window.addEventListener('online', checkForUpdate);
+  setInterval(checkForUpdate, 5*60*1000);
+  setTimeout(checkForUpdate, 4000);
+  window.__checkForUpdate = checkForUpdate;
 })();
 
 // ---- Auth flow ----
