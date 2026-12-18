@@ -193,6 +193,12 @@
   .mode-btn svg{width:22px; height:22px;}
   .mode-btn:hover{background:var(--surface-2);}
   .mode-btn[aria-pressed="true"]{border-color:var(--brand); background:var(--brand-tint); color:var(--brand-2);}
+  .color-toggle{display:flex; align-items:center; justify-content:flex-start; gap:12px; width:100%; margin-bottom:12px;}
+  .color-dot{width:26px; height:26px; border-radius:50%; background:var(--brand); flex-shrink:0; box-shadow:inset 0 0 0 2px rgba(255,255,255,.55), 0 0 0 1px rgba(0,0,0,.18); transition:background-color .3s;}
+  .color-toggle .chev{width:20px; height:20px; margin-inline-start:auto; transition:transform .25s;}
+  .color-toggle[aria-expanded="true"] .chev{transform:rotate(180deg);}
+  #colorPanel[hidden]{display:none;}
+  #colorPanel:not([hidden]){animation:secIn .3s cubic-bezier(.22,1,.36,1);}
   .wheel-wrap{display:flex; flex-wrap:wrap; gap:20px; align-items:center; justify-content:center; margin-bottom:12px;}
   .wheel{position:relative; width:200px; height:200px; border-radius:50%; flex-shrink:0; touch-action:none; cursor:crosshair; background:radial-gradient(circle closest-side,#FFFFFF,rgba(255,255,255,0)), conic-gradient(from 90deg,hsl(0 100% 50%),hsl(60 100% 50%),hsl(120 100% 50%),hsl(180 100% 50%),hsl(240 100% 50%),hsl(300 100% 50%),hsl(360 100% 50%)); box-shadow:0 0 0 1px var(--line), var(--shadow);}
   .wheel-dot{position:absolute; width:26px; height:26px; border-radius:50%; border:3px solid #FFFFFF; box-shadow:0 0 0 1.5px rgba(0,0,0,.55), 0 2px 8px rgba(0,0,0,.35); transform:translate(-50%,-50%); pointer-events:none;}
@@ -392,6 +398,8 @@
         <button type="button" class="mode-btn" data-mode="dark" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><span data-i18n="look_dark">כהה</span></button>
         <button type="button" class="mode-btn" data-mode="auto" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg><span data-i18n="look_auto">לפי המכשיר</span></button>
       </div>
+      <button type="button" class="secondary color-toggle" id="colorToggle" aria-expanded="false" aria-controls="colorPanel"><span class="color-dot" aria-hidden="true"></span><span data-i18n="look_pick">בחירת צבע</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div id="colorPanel" hidden>
       <div class="wheel-wrap">
         <div class="wheel" id="colorWheel" aria-hidden="true"><span class="wheel-dot" id="wheelDot"></span></div>
         <div class="wheel-side">
@@ -402,6 +410,7 @@
         </div>
       </div>
       <div class="btnrow"><button type="button" class="secondary" id="lookReset" data-i18n="look_reset">איפוס צבע</button></div>
+      </div>
     </section>
 
     <section id="driveSync">
@@ -638,7 +647,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let currentUserId = null;
 
-const BUILD_ID = '20261217210947';
+const BUILD_ID = '20261218082526';
 const KEY = 'pledge-data-v7';
 const REG_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר","ניסן","אייר","סיוון","תמוז","אב","אלול"];
 const LEAP_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר א'","אדר ב'","ניסן","אייר","סיוון","תמוז","אב","אלול"];
@@ -683,6 +692,7 @@ const I18N = {
     drive_sync_error:"שגיאה בסנכרון לדרייב", drive_unavailable:"Google Drive אינו זמין כרגע", drive_open_link:"פתח את הקובץ בדרייב",
     gs_connect:"התחבר / חבר מחדש ל-Google",
     gs_recreate:"צור גיליון חדש", gs_recreate_confirm:"ליצור גיליון חדש בדרייב? הגיליון הישן יישאר בדרייב שלך ולא יתעדכן יותר.", gs_open:"פתח את הגיליון", gs_not_configured:"כדי לסנכרן ל-Google Sheets צריך להתחבר עם Google", gs_need_reconnect:"צריך לחבר מחדש — לחץ על 'התחבר / חבר מחדש ל-Google'", btn_save_edit:"שמור שינוי", btn_cancel:"ביטול", btn_delete:"מחק",
+    look_pick:"בחירת צבע",
     update_bar:"גרסה חדשה זמינה", update_now:"רענן עכשיו", update_reloading:"גרסה חדשה זמינה, מתעדכן…", heb_date_col:"תאריך עברי", greg_date_col:"תאריך לועזי",
     btn_delete_account:"מחיקת חשבון", del_title:"מחיקת חשבון לצמיתות", del_text:"הפעולה תמחק לצמיתות את החשבון שלך ואת כל הנתונים השמורים בו: פרופיל, רישומי לימוד ותרומות. אי אפשר לשחזר. גיליון Google Sheets שנוצר בדרייב שלך לא יימחק, ואפשר למחוק אותו ידנית מהדרייב.", del_type_email:"להמשך, הקלד את כתובת המייל שלך", del_confirm:"מחק את החשבון לצמיתות", del_error:"המחיקה נכשלה. נסה שוב בעוד רגע.", del_done:"החשבון נמחק",
     day_total:"סה״כ ליום זה", day_entries:"רישומים", day_donations:"תרומות", day_none_study:"עוד לא נרשם לימוד ביום הזה", day_none_charity:"עוד לא נרשמה צדקה ביום הזה", metrics_today:"היום",
@@ -741,6 +751,7 @@ const I18N = {
     drive_sync_error:"Drive sync error", drive_unavailable:"Google Drive isn't available right now", drive_open_link:"Open the file in Drive",
     gs_connect:"Connect / reconnect Google",
     gs_recreate:"Create a new spreadsheet", gs_recreate_confirm:"Create a new spreadsheet in Drive? The old one stays in your Drive and will no longer be updated.", gs_open:"Open the spreadsheet", gs_not_configured:"To sync to Google Sheets, sign in with Google", gs_need_reconnect:"Please reconnect — press 'Connect / reconnect Google'", btn_save_edit:"Save changes", btn_cancel:"Cancel", btn_delete:"Delete",
+    look_pick:"Choose a color",
     update_bar:"A new version is available", update_now:"Refresh now", update_reloading:"New version available, updating…", heb_date_col:"Hebrew date", greg_date_col:"Gregorian date",
     btn_delete_account:"Delete account", del_title:"Delete account permanently", del_text:"This permanently deletes your account and all data saved in it: profile, study entries and donations. It can't be undone. The Google Sheets file created in your Drive is not deleted; you can remove it from Drive yourself.", del_type_email:"To continue, type your email address", del_confirm:"Delete my account permanently", del_error:"Deletion failed. Please try again in a moment.", del_done:"Account deleted",
     day_total:"Total for this day", day_entries:"entries", day_donations:"donations", day_none_study:"No study logged for this day yet", day_none_charity:"No charity logged for this day yet", metrics_today:"Today",
@@ -799,6 +810,7 @@ const I18N = {
     drive_sync_error:"Error de sincronización con Drive", drive_unavailable:"Google Drive no está disponible ahora", drive_open_link:"Abrir el archivo en Drive",
     gs_connect:"Conectar / reconectar Google",
     gs_recreate:"Crear una hoja nueva", gs_recreate_confirm:"¿Crear una hoja nueva en Drive? La anterior se queda en tu Drive y ya no se actualizará.", gs_open:"Abrir la hoja", gs_not_configured:"Para sincronizar con Google Sheets, inicia sesión con Google", gs_need_reconnect:"Reconecta — pulsa 'Conectar / reconectar Google'", btn_save_edit:"Guardar cambios", btn_cancel:"Cancelar", btn_delete:"Eliminar",
+    look_pick:"Elegir color",
     update_bar:"Hay una versión nueva", update_now:"Actualizar ahora", update_reloading:"Hay una versión nueva, actualizando…", heb_date_col:"Fecha hebrea", greg_date_col:"Fecha gregoriana",
     btn_delete_account:"Eliminar cuenta", del_title:"Eliminar la cuenta de forma permanente", del_text:"Esto elimina para siempre tu cuenta y todos los datos guardados: perfil, registros de estudio y donaciones. No se puede deshacer. La hoja de Google Sheets creada en tu Drive no se elimina; puedes borrarla tú mismo desde Drive.", del_type_email:"Para continuar, escribe tu correo electrónico", del_confirm:"Eliminar mi cuenta para siempre", del_error:"No se pudo eliminar. Inténtalo de nuevo en un momento.", del_done:"Cuenta eliminada",
     day_total:"Total de este día", day_entries:"registros", day_donations:"donaciones", day_none_study:"Aún no hay estudio registrado este día", day_none_charity:"Aún no hay caridad registrada este día", metrics_today:"Hoy",
@@ -2022,6 +2034,13 @@ function a11yRefresh(){ applyA11y(); if(document.body.classList.contains('in-app
     a11y = {size:0, contrast:false, cb:false, nomotion:false, bold:false, spacing:false, targets:false}; a11yRefresh();
   });
 })();
+
+document.getElementById('colorToggle').addEventListener('click', ()=>{
+  const panel = document.getElementById('colorPanel'), btn = document.getElementById('colorToggle');
+  panel.hidden = !panel.hidden;
+  btn.setAttribute('aria-expanded', panel.hidden ? 'false' : 'true');
+  if(!panel.hidden){ syncLookControls(); try{ panel.scrollIntoView({block:'nearest', behavior:'smooth'}); }catch(_){} }
+});
 
 // ---- Delete account ----
 (function(){
