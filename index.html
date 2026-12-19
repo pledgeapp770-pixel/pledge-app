@@ -157,6 +157,11 @@
   .update-bar{position:fixed; left:12px; right:12px; bottom:calc(var(--nav-h) + 12px + env(safe-area-inset-bottom,0px)); max-width:520px; margin:0 auto; z-index:55; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 12px 10px 16px; border-radius:16px; background:var(--ink); color:var(--bg); box-shadow:0 10px 30px rgba(0,0,0,.28); font-weight:600;}
   .update-bar[hidden]{display:none;}
   .update-bar button{min-height:40px; padding:0 16px; background:var(--bg); color:var(--ink);}
+  .so-toggle{display:flex; align-items:center; justify-content:center; gap:10px; width:100%; margin-top:8px;}
+  .so-toggle svg{width:20px; height:20px;}
+  #soForm{margin-top:14px;}
+  #soForm[hidden]{display:none;}
+  .chip{display:inline-block; margin-inline-start:8px; padding:2px 10px; border-radius:999px; background:var(--brand-tint); color:var(--brand-2); font-size:.75rem; font-weight:600; vertical-align:middle;}
   .danger-btn{color:var(--danger);}
   .danger-fill{background:var(--danger); color:var(--on-ink);}
   .danger-fill:hover{background:var(--danger); filter:brightness(.92);}
@@ -350,7 +355,7 @@
       <div id="profileForm">
         <div class="row">
           <div class="field"><label data-i18n="label_name">שם (רשות)</label><input type="text" id="pName" data-i18n-ph="ph_name" placeholder="לדוגמה: יוסי"></div>
-          <div class="field"><label data-i18n="label_year">שנה עברית</label><input type="text" id="pYear" data-i18n-ph="ph_year" placeholder="לדוגמה: תשפ״ו"></div>
+          <div class="field"><label for="pYear" data-i18n="label_year">שנה עברית</label><select id="pYear"></select></div>
         </div>
         <div class="checkrow">
           <input type="checkbox" id="pLeap">
@@ -528,6 +533,27 @@
       <div class="btnrow"><button id="addCharityEntry" data-i18n="btn_add_entry">הוסף רישום</button><button type="button" class="secondary" id="cancelCharityEdit" style="display:none;" data-i18n="btn_cancel">ביטול</button></div>
     </section>
 
+    <section id="standingSection">
+      <h2 data-i18n="so_title">הוראות קבע</h2>
+      <p class="hint" data-i18n="so_hint">תרומה חוזרת שנרשמת אוטומטית באותו יום בכל חודש עברי, למספר החודשים שתבחר.</p>
+      <div id="soList"></div>
+      <button type="button" class="secondary so-toggle" id="soToggle" aria-expanded="false" aria-controls="soForm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="so_new">הוראת קבע חדשה</span></button>
+      <div id="soForm" hidden>
+        <div class="row">
+          <div class="field"><label for="soAmount" data-i18n="label_amount">סכום</label><input type="number" id="soAmount" min="0" step="any" placeholder="0"></div>
+          <div class="field" style="max-width:90px;"><label for="soCurrency" data-i18n="label_currency">מטבע</label><select id="soCurrency"></select></div>
+        </div>
+        <div class="field" style="margin-bottom:12px;"><label for="soRecipient" data-i18n="label_recipient">למי ניתן</label><input type="text" id="soRecipient" data-i18n-ph="ph_recipient" placeholder="לדוגמה: קופת עניי העיר"></div>
+        <div class="row">
+          <div class="field"><label for="soDate" data-i18n="so_first_date">תאריך התרומה הראשונה</label><input type="date" id="soDate"><span class="hebline" id="soHeb"></span></div>
+          <div class="field" style="max-width:130px;"><label for="soMonths" data-i18n="so_months">מספר חודשים</label><input type="number" id="soMonths" min="1" max="60" value="12" inputmode="numeric"></div>
+        </div>
+        <p class="dayline" id="soPreview"></p>
+        <p class="auth-error" id="soError" role="alert"></p>
+        <div class="btnrow"><button type="button" id="soSave" data-i18n="so_save">שמור הוראת קבע</button><button type="button" class="secondary" id="soCancelForm" data-i18n="btn_cancel">ביטול</button></div>
+      </div>
+    </section>
+
     <section>
       <h2 data-i18n="year_charity_title">סיכום שנתי — צדקה</h2>
       <div class="pies" style="margin-bottom:16px;">
@@ -647,7 +673,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let currentUserId = null;
 
-const BUILD_ID = '20261218082526';
+const BUILD_ID = '20261219154855';
 const KEY = 'pledge-data-v7';
 const REG_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר","ניסן","אייר","סיוון","תמוז","אב","אלול"];
 const LEAP_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר א'","אדר ב'","ניסן","אייר","סיוון","תמוז","אב","אלול"];
@@ -692,6 +718,8 @@ const I18N = {
     drive_sync_error:"שגיאה בסנכרון לדרייב", drive_unavailable:"Google Drive אינו זמין כרגע", drive_open_link:"פתח את הקובץ בדרייב",
     gs_connect:"התחבר / חבר מחדש ל-Google",
     gs_recreate:"צור גיליון חדש", gs_recreate_confirm:"ליצור גיליון חדש בדרייב? הגיליון הישן יישאר בדרייב שלך ולא יתעדכן יותר.", gs_open:"פתח את הגיליון", gs_not_configured:"כדי לסנכרן ל-Google Sheets צריך להתחבר עם Google", gs_need_reconnect:"צריך לחבר מחדש — לחץ על 'התחבר / חבר מחדש ל-Google'", btn_save_edit:"שמור שינוי", btn_cancel:"ביטול", btn_delete:"מחק",
+    year_current:"השנה הנוכחית",
+    so_title:"הוראות קבע", so_hint:"תרומה חוזרת שנרשמת אוטומטית באותו יום בכל חודש עברי, למספר החודשים שתבחר.", so_new:"הוראת קבע חדשה", so_first_date:"תאריך התרומה הראשונה", so_months:"מספר חודשים", so_will_record:"יירשמו", so_save:"שמור הוראת קבע", so_none:"עדיין אין הוראות קבע", so_next:"הבאה", so_cancel_order:"בטל הוראת קבע", so_cancelled:"בוטלה", so_done:"הושלמה", so_confirm_cancel:"לבטל את הוראת הקבע? תרומות שכבר נרשמו יישארו, והבאות לא יירשמו.", so_per_month:"לחודש", so_months_unit:"חודשים", so_badge:"הוראת קבע", so_err:"נא להזין סכום חיובי, תאריך ומספר חודשים בין 1 ל-60", toast_so_created:"הוראת הקבע נשמרה", toast_so_applied:"נרשמו תרומות מהוראת קבע", toast_so_cancelled:"הוראת הקבע בוטלה",
     look_pick:"בחירת צבע",
     update_bar:"גרסה חדשה זמינה", update_now:"רענן עכשיו", update_reloading:"גרסה חדשה זמינה, מתעדכן…", heb_date_col:"תאריך עברי", greg_date_col:"תאריך לועזי",
     btn_delete_account:"מחיקת חשבון", del_title:"מחיקת חשבון לצמיתות", del_text:"הפעולה תמחק לצמיתות את החשבון שלך ואת כל הנתונים השמורים בו: פרופיל, רישומי לימוד ותרומות. אי אפשר לשחזר. גיליון Google Sheets שנוצר בדרייב שלך לא יימחק, ואפשר למחוק אותו ידנית מהדרייב.", del_type_email:"להמשך, הקלד את כתובת המייל שלך", del_confirm:"מחק את החשבון לצמיתות", del_error:"המחיקה נכשלה. נסה שוב בעוד רגע.", del_done:"החשבון נמחק",
@@ -751,6 +779,8 @@ const I18N = {
     drive_sync_error:"Drive sync error", drive_unavailable:"Google Drive isn't available right now", drive_open_link:"Open the file in Drive",
     gs_connect:"Connect / reconnect Google",
     gs_recreate:"Create a new spreadsheet", gs_recreate_confirm:"Create a new spreadsheet in Drive? The old one stays in your Drive and will no longer be updated.", gs_open:"Open the spreadsheet", gs_not_configured:"To sync to Google Sheets, sign in with Google", gs_need_reconnect:"Please reconnect — press 'Connect / reconnect Google'", btn_save_edit:"Save changes", btn_cancel:"Cancel", btn_delete:"Delete",
+    year_current:"current year",
+    so_title:"Standing orders", so_hint:"A recurring donation recorded automatically on the same day of each Hebrew month, for the number of months you choose.", so_new:"New standing order", so_first_date:"First donation date", so_months:"Number of months", so_will_record:"Will record", so_save:"Save standing order", so_none:"No standing orders yet", so_next:"Next", so_cancel_order:"Cancel standing order", so_cancelled:"Cancelled", so_done:"Completed", so_confirm_cancel:"Cancel this standing order? Donations already recorded stay; future ones won't be recorded.", so_per_month:"per month", so_months_unit:"months", so_badge:"Standing order", so_err:"Enter a positive amount, a date, and 1 to 60 months", toast_so_created:"Standing order saved", toast_so_applied:"Standing-order donations recorded", toast_so_cancelled:"Standing order cancelled",
     look_pick:"Choose a color",
     update_bar:"A new version is available", update_now:"Refresh now", update_reloading:"New version available, updating…", heb_date_col:"Hebrew date", greg_date_col:"Gregorian date",
     btn_delete_account:"Delete account", del_title:"Delete account permanently", del_text:"This permanently deletes your account and all data saved in it: profile, study entries and donations. It can't be undone. The Google Sheets file created in your Drive is not deleted; you can remove it from Drive yourself.", del_type_email:"To continue, type your email address", del_confirm:"Delete my account permanently", del_error:"Deletion failed. Please try again in a moment.", del_done:"Account deleted",
@@ -810,6 +840,8 @@ const I18N = {
     drive_sync_error:"Error de sincronización con Drive", drive_unavailable:"Google Drive no está disponible ahora", drive_open_link:"Abrir el archivo en Drive",
     gs_connect:"Conectar / reconectar Google",
     gs_recreate:"Crear una hoja nueva", gs_recreate_confirm:"¿Crear una hoja nueva en Drive? La anterior se queda en tu Drive y ya no se actualizará.", gs_open:"Abrir la hoja", gs_not_configured:"Para sincronizar con Google Sheets, inicia sesión con Google", gs_need_reconnect:"Reconecta — pulsa 'Conectar / reconectar Google'", btn_save_edit:"Guardar cambios", btn_cancel:"Cancelar", btn_delete:"Eliminar",
+    year_current:"año actual",
+    so_title:"Órdenes permanentes", so_hint:"Una donación recurrente que se registra automáticamente el mismo día de cada mes hebreo, durante los meses que elijas.", so_new:"Nueva orden permanente", so_first_date:"Fecha de la primera donación", so_months:"Número de meses", so_will_record:"Se registrarán", so_save:"Guardar orden permanente", so_none:"Aún no hay órdenes permanentes", so_next:"Siguiente", so_cancel_order:"Cancelar orden permanente", so_cancelled:"Cancelada", so_done:"Completada", so_confirm_cancel:"¿Cancelar esta orden permanente? Las donaciones ya registradas se quedan; las futuras no se registrarán.", so_per_month:"al mes", so_months_unit:"meses", so_badge:"Orden permanente", so_err:"Ingresa un monto positivo, una fecha y de 1 a 60 meses", toast_so_created:"Orden permanente guardada", toast_so_applied:"Donaciones de la orden permanente registradas", toast_so_cancelled:"Orden permanente cancelada",
     look_pick:"Elegir color",
     update_bar:"Hay una versión nueva", update_now:"Actualizar ahora", update_reloading:"Hay una versión nueva, actualizando…", heb_date_col:"Fecha hebrea", greg_date_col:"Fecha gregoriana",
     btn_delete_account:"Eliminar cuenta", del_title:"Eliminar la cuenta de forma permanente", del_text:"Esto elimina para siempre tu cuenta y todos los datos guardados: perfil, registros de estudio y donaciones. No se puede deshacer. La hoja de Google Sheets creada en tu Drive no se elimina; puedes borrarla tú mismo desde Drive.", del_type_email:"Para continuar, escribe tu correo electrónico", del_confirm:"Eliminar mi cuenta para siempre", del_error:"No se pudo eliminar. Inténtalo de nuevo en un momento.", del_done:"Cuenta eliminada",
@@ -858,7 +890,7 @@ function isHebrewLeapYear(y){ if(y==null) return false; return ((7*y+1) % 19) < 
 
 function defaultData(){
   return {profileSetupDone:false, name:'', hebYear:'', leapYear:isHebrewLeapYear(getHebrewYearNumber()), lang:'he',
-          studyGoalHours:0, charityGoal:0, currency:'₪', enabledCurrencies:['₪','$'], rates:{'$':3.6}, studyEntries:[], charityEntries:[],
+          studyGoalHours:0, charityGoal:0, currency:'₪', enabledCurrencies:['₪','$'], rates:{'$':3.6}, studyEntries:[], charityEntries:[], standing:[],
           driveSync:false, driveFileId:null, driveFileUrl:null,
           timer:{running:false, startedAt:null, accumulatedSec:0}};
 }
@@ -899,6 +931,16 @@ async function loadUserData(){
 
 let data = defaultData();
 
+function hebYearLabel(y){ return data.lang==='he' ? hebrewNumeral(y%1000) : String(y); }
+function hebYearDisplay(){ return data.hebYearNum ? hebYearLabel(data.hebYearNum) : (data.hebYear || ''); }
+function buildYearSelect(selected){
+  const sel = document.getElementById('pYear'); if(!sel) return;
+  const cur = getHebrewYearNumber();
+  const years = [cur, cur+1, cur-1, cur-2];
+  if(selected && !years.includes(selected)) years.push(selected);
+  sel.innerHTML = years.map(y=>`<option value="${y}">${data.lang==='he' ? hebYearLabel(y)+' ('+y+')' : y}${y===cur ? ' · '+t('year_current') : ''}</option>`).join('');
+  sel.value = String(years.includes(selected) ? selected : cur);
+}
 function getMonths(){ return data.leapYear ? LEAP_MONTHS : REG_MONTHS; }
 
 function fmtHM(totalMin){
@@ -1057,6 +1099,8 @@ function rebuildEntryCurrency(){
   const prev = sel.value, en = enabledCur();
   sel.innerHTML = en.map(c=>`<option value="${c}">${c}</option>`).join('');
   sel.value = en.includes(prev) ? prev : goalCur();
+  const so = document.getElementById('soCurrency');
+  if(so){ const pv = so.value; so.innerHTML = en.map(c=>`<option value="${c}">${c}</option>`).join(''); so.value = en.includes(pv) ? pv : goalCur(); }
 }
 function setEntryCurrency(c){
   const sel = document.getElementById('entryCharityCurrency');
@@ -1255,7 +1299,7 @@ function showProfileView(){
     document.getElementById('profileForm').style.display = 'none';
     document.getElementById('profileSummary').style.display = 'block';
     document.getElementById('sumName').textContent = data.name ? `${t('hello_prefix')}${data.name}` : t('default_name');
-    const bits = []; if(data.hebYear) bits.push(data.hebYear);
+    const bits = []; const yl = hebYearDisplay(); if(yl) bits.push(yl);
     bits.push(data.leapYear ? t('leap_year_text') : t('regular_year'));
     document.getElementById('sumYear').textContent = bits.join(' · ');
     document.getElementById('sumStudy').textContent = `${t('study_goal_summary')}${data.studyGoalHours} ${data.lang==='he'?'שעות':(data.lang==='es'?'horas':'hours')}`;
@@ -1277,6 +1321,7 @@ function applyLanguage(){
   document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active', b.dataset.lang===data.lang));
   buildMonthSelects();
   renderCurrencyUI();
+  buildYearSelect(+((document.getElementById('pYear')||{}).value) || data.hebYearNum || getHebrewYearNumber());
   showProfileView();
   renderHebDate();
   render();
@@ -1333,7 +1378,7 @@ function render(){
     ? `<ul class="dlist">${donations.map(({d,i})=>{
         const cur = d.currency||goalCur();
         const conv = cur!==goalCur() ? `<small>≈ ${fmtMoney(entryInGoal(d))}${goalCur()}</small>` : '';
-        return `<li class="ditem${(animateAll || d.ts===flashTs) ? ' new' : ''}"><div class="dmain"><div class="damt">${fmtMoney(d.amount)}${cur}${conv}</div><div class="dwho">${escHtml(d.recipient)||'—'}</div><div class="dmeta">${monthLabel(d.month)} · ${whenText(d)}</div></div><div class="dact"><button type="button" class="icon-btn" data-edit="${i}" aria-label="${t('btn_edit')}" title="${t('btn_edit')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M14.5 7.5l3 3"/></svg></button><button type="button" class="icon-btn danger" data-del="${i}" aria-label="${t('btn_delete')}" title="${t('btn_delete')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10 11v5M14 11v5"/></svg></button></div></li>`;
+        return `<li class="ditem${(animateAll || d.ts===flashTs) ? ' new' : ''}"><div class="dmain"><div class="damt">${fmtMoney(d.amount)}${cur}${conv}</div><div class="dwho">${escHtml(d.recipient)||'—'}${d.standingId ? `<span class="chip">${t('so_badge')}</span>` : ''}</div><div class="dmeta">${monthLabel(d.month)} · ${whenText(d)}</div></div><div class="dact"><button type="button" class="icon-btn" data-edit="${i}" aria-label="${t('btn_edit')}" title="${t('btn_edit')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M14.5 7.5l3 3"/></svg></button><button type="button" class="icon-btn danger" data-del="${i}" aria-label="${t('btn_delete')}" title="${t('btn_delete')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10 11v5M14 11v5"/></svg></button></div></li>`;
       }).join('')}</ul>`
     : `<p class="empty">${t('empty_donations')}</p>`;
   const sflt = (document.getElementById('studyFilter')||{}).value || 'all';
@@ -1347,6 +1392,7 @@ function render(){
   flashStudyTs = null; animateAllStudy = false;
   flashTs = null; animateAll = false;
   renderDayLines();
+  if(typeof renderStanding === 'function') renderStanding();
   renderMetrics();
   renderAvatar();
 }
@@ -1361,7 +1407,8 @@ document.querySelectorAll('.lang-btn').forEach(btn=>{
 
 document.getElementById('saveProfile').addEventListener('click', ()=>{
   data.name = document.getElementById('pName').value;
-  data.hebYear = document.getElementById('pYear').value;
+  data.hebYearNum = +document.getElementById('pYear').value || getHebrewYearNumber();
+  data.hebYear = hebYearLabel(data.hebYearNum);
   data.leapYear = document.getElementById('pLeap').checked;
   data.studyGoalHours = +document.getElementById('pStudyH').value || 0;
   data.charityGoal = +document.getElementById('pCharity').value || 0;
@@ -1375,7 +1422,7 @@ document.getElementById('saveProfile').addEventListener('click', ()=>{
 });
 document.getElementById('editProfile').addEventListener('click', ()=>{
   document.getElementById('pName').value = data.name||'';
-  document.getElementById('pYear').value = data.hebYear||'';
+  buildYearSelect(data.hebYearNum || getHebrewYearNumber());
   document.getElementById('pLeap').checked = !!data.leapYear;
   document.getElementById('pStudyH').value = data.studyGoalHours||'';
   document.getElementById('pCharity').value = data.charityGoal||'';
@@ -1799,9 +1846,12 @@ function initAppUI(){
   render();
   updateTimerDisplay();
   if(data.look){ look = Object.assign({}, look, data.look); lookHSV = null; } else { data.look = Object.assign({}, look); }
+  if(!Array.isArray(data.standing)) data.standing = [];
+  buildYearSelect(data.hebYearNum || getHebrewYearNumber());
   applyLook();
   render();
   renderAvatar();
+  processStanding(false);
 }
 
 document.getElementById('fetchRateBtn').addEventListener('click', async ()=>{
@@ -1969,7 +2019,7 @@ function renderMetrics(){
   document.getElementById('tdCharity').textContent = fmtMoney(dc.amt) + cur;
   document.getElementById('tdCharitySub').textContent = `${dc.n} ${t('day_donations')}`;
   document.getElementById('mMonthTitle').textContent = `${t('metrics_month')} · ${monthLabel(cm)}`;
-  document.getElementById('mYearTitle').textContent = `${t('metrics_year')}${data.hebYear ? ' · '+data.hebYear : ''}`;
+  document.getElementById('mYearTitle').textContent = `${t('metrics_year')}${hebYearDisplay() ? ' · '+hebYearDisplay() : ''}`;
   const ring = (pfx, kind, actual, goal, color, fmtA, fmtG)=>{
     setPie(document.getElementById(pfx+kind+'Pie'), document.getElementById(pfx+kind+'Pct'), pct(actual,goal), color);
     document.getElementById(pfx+kind+'Sub').textContent = goal ? `${fmtA(actual)}${t('out_of')}${fmtG(goal)}` : t('metrics_no_goal');
@@ -2035,12 +2085,111 @@ function a11yRefresh(){ applyA11y(); if(document.body.classList.contains('in-app
   });
 })();
 
+document.getElementById('pYear').addEventListener('change', e=>{ document.getElementById('pLeap').checked = isHebrewLeapYear(+e.target.value); });
 document.getElementById('colorToggle').addEventListener('click', ()=>{
   const panel = document.getElementById('colorPanel'), btn = document.getElementById('colorToggle');
   panel.hidden = !panel.hidden;
   btn.setAttribute('aria-expanded', panel.hidden ? 'false' : 'true');
   if(!panel.hidden){ syncLookControls(); try{ panel.scrollIntoView({block:'nearest', behavior:'smooth'}); }catch(_){} }
 });
+
+// ---- Standing orders (recurring donations) ----
+function hebMonthOrder(y){ return [7,8,9,10,11,12].concat(isHebrewLeapYear(y) ? [13] : [], [1,2,3,4,5,6]); }
+function hebNextMonth(y,m){ const o = hebMonthOrder(y), i = o.indexOf(m); return i < o.length-1 ? {y, m:o[i+1]} : {y:y+1, m:7}; }
+function hebToGreg(y,m,d){
+  let rd = hebEpoch() + hebNewYear(y);
+  for(const mo of hebMonthOrder(y)){ if(mo === m) break; rd += hebMonthLen(y, mo); }
+  rd += d - 1;
+  const dt = new Date(Date.UTC(1970,0,1) + (rd - 719163)*86400000);
+  return new Date(dt.getUTCFullYear(), dt.getUTCMonth(), dt.getUTCDate(), 12);
+}
+function standingDates(firstStr, n){
+  const h0 = hebFromGreg(parseDateStr(firstStr)), out = [firstStr];
+  let y = h0.y, m = h0.m;
+  for(let k = 1; k < n; k++){
+    const nx = hebNextMonth(y, m); y = nx.y; m = nx.m;
+    out.push(localDateStr(hebToGreg(y, m, Math.min(h0.d, hebMonthLen(y, m)))));
+  }
+  return out;
+}
+function processStanding(silent){
+  if(!Array.isArray(data.standing)) return 0;
+  const today = todayStr(); let created = 0;
+  for(const o of data.standing){
+    if(!o.active) continue;
+    while(o.next < o.dates.length && o.dates[o.next] <= today){
+      const ds = o.dates[o.next], st = stampFor(ds, null);
+      data.charityEntries.push({month:hebMonthOfDate(parseDateStr(ds)), amount:o.amount, currency:o.currency, recipient:o.recipient, ts:st.ts, date:ds, backdated:st.backdated, standingId:o.id});
+      o.next++; created++;
+    }
+    if(o.next >= o.dates.length){ o.active = false; o.completed = true; }
+  }
+  if(created){
+    save();
+    if(document.body.classList.contains('in-app')) render();
+    if(!silent) toast(`${t('toast_so_applied')}: ${created}`);
+    syncToDrive();
+  }
+  return created;
+}
+const SO_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>';
+function renderStanding(){
+  const box = document.getElementById('soList'); if(!box) return;
+  const list = Array.isArray(data.standing) ? data.standing : [];
+  box.innerHTML = list.length ? `<ul class="dlist">${list.slice().reverse().map(o=>{
+    const n = o.dates.length, done = o.next, pct = Math.round(done/n*100);
+    let status;
+    if(o.completed) status = t('so_done'); else if(o.cancelled) status = t('so_cancelled');
+    else status = `${t('so_next')}: ${hebDateText(parseDateStr(o.dates[o.next]))}`;
+    return `<li class="ditem"><div class="dmain"><div class="damt">${fmtMoney(o.amount)}${o.currency}<small>${t('so_per_month')} · ${n} ${t('so_months_unit')}</small></div><div class="dwho">${escHtml(o.recipient)||'—'}</div><div class="dmeta">${done}/${n} · ${status}</div><div class="mbar" style="margin-top:6px;max-width:220px;"><i class="c" style="width:${pct}%"></i></div></div>${o.active ? `<div class="dact"><button type="button" class="icon-btn danger" data-so-cancel="${o.id}" aria-label="${t('so_cancel_order')}" title="${t('so_cancel_order')}">${SO_X}</button></div>` : ''}</li>`;
+  }).join('')}</ul>` : `<p class="empty">${t('so_none')}</p>`;
+  updateSoPreview();
+}
+function soValues(){
+  const amount = +document.getElementById('soAmount').value || 0, n = Math.round(+document.getElementById('soMonths').value || 0);
+  const date = document.getElementById('soDate').value;
+  return {amount, n, date, currency:document.getElementById('soCurrency').value || goalCur(), recipient:document.getElementById('soRecipient').value.trim()};
+}
+function updateSoPreview(){
+  const heb = document.getElementById('soHeb'), prev = document.getElementById('soPreview');
+  if(!heb || !prev) return;
+  const v = soValues();
+  heb.textContent = v.date ? hebDateText(parseDateStr(v.date)) : '';
+  if(!v.date || v.n < 1 || v.n > 60){ prev.textContent = ''; return; }
+  const ds = standingDates(v.date, v.n);
+  prev.textContent = `${t('so_will_record')} ${v.n} ${t('metrics_donations')} · ${hebDateText(parseDateStr(ds[0]))} → ${hebDateText(parseDateStr(ds[ds.length-1]))}` + (v.amount ? ` · ${t('filter_total')}: ${fmtMoney(v.amount*v.n)}${v.currency}` : '');
+}
+(function(){
+  const form = document.getElementById('soForm'), tog = document.getElementById('soToggle');
+  tog.addEventListener('click', ()=>{
+    form.hidden = !form.hidden; tog.setAttribute('aria-expanded', form.hidden ? 'false' : 'true');
+    if(!form.hidden){ const d = document.getElementById('soDate'); if(!d.value) d.value = todayStr(); updateSoPreview(); }
+  });
+  document.getElementById('soCancelForm').addEventListener('click', ()=>{ form.hidden = true; tog.setAttribute('aria-expanded','false'); });
+  ['soAmount','soCurrency','soRecipient','soDate','soMonths'].forEach(id=>{
+    const el = document.getElementById(id); el.addEventListener('input', updateSoPreview); el.addEventListener('change', updateSoPreview);
+  });
+  document.getElementById('soSave').addEventListener('click', ()=>{
+    const v = soValues(), err = document.getElementById('soError'); err.textContent = '';
+    if(!(v.amount > 0) || !v.date || v.n < 1 || v.n > 60){ err.textContent = t('so_err'); return; }
+    if(!Array.isArray(data.standing)) data.standing = [];
+    const id = 'so' + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+    data.standing.push({id, amount:v.amount, currency:v.currency, recipient:v.recipient, dates:standingDates(v.date, v.n), next:0, active:true, createdAt:Date.now()});
+    save();
+    document.getElementById('soAmount').value = ''; document.getElementById('soRecipient').value = '';
+    form.hidden = true; tog.setAttribute('aria-expanded','false');
+    const applied = processStanding(true);
+    renderStanding();
+    toast(`${t('toast_so_created')}${applied ? ' · ' + applied + ' ' + t('metrics_donations') : ''}`);
+  });
+  document.getElementById('soList').addEventListener('click', e=>{
+    const b = e.target.closest('[data-so-cancel]'); if(!b) return;
+    const o = (data.standing||[]).find(x=>x.id === b.dataset.soCancel); if(!o) return;
+    if(!confirm(t('so_confirm_cancel'))) return;
+    o.active = false; o.cancelled = true; save(); renderStanding(); toast(t('toast_so_cancelled'), 'trash'); 
+  });
+})();
+setInterval(()=>{ if(document.body.classList.contains('in-app')) processStanding(false); }, 60000);
 
 // ---- Delete account ----
 (function(){
@@ -2082,7 +2231,7 @@ document.getElementById('colorToggle').addEventListener('click', ()=>{
     if(ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) && ae.type !== 'checkbox' && ae.type !== 'button' && ae.value) return false;
     if(!document.getElementById('a11yPanel').hidden || !document.getElementById('delDialog').hidden) return false;
     if(editingStudyIdx != null || editingCharityIdx != null || gsSyncing) return false;
-    return !['entryStudyH','entryStudyM','entryCharityAmount','entryRecipient','pName','pYear','pStudyH','pCharity'].some(id=>{ const el = document.getElementById(id); return el && el.value; });
+    return !['entryStudyH','entryStudyM','entryCharityAmount','entryRecipient','pName','pStudyH','pCharity'].some(id=>{ const el = document.getElementById(id); return el && el.value; });
   }
   function doReload(v){
     try{ sessionStorage.setItem('pledge-reload-for', v); }catch(_){}
