@@ -149,6 +149,10 @@
 
   .a11y-fab{position:fixed; inset-inline-end:14px; bottom:18px; width:52px; height:52px; min-height:52px; padding:0; border-radius:50%; display:grid; place-items:center; background:var(--ink); color:var(--on-ink); z-index:30; box-shadow:0 6px 18px rgba(11,27,58,.3);}
   .a11y-fab:hover{background:var(--brand-2);}
+  .a11y-fab{transition:transform .3s cubic-bezier(.22,1,.36,1), opacity .2s, background-color .2s;}
+  html[dir="rtl"]{--hs:-1;}
+  .a11y-fab.docked{transform:translateX(calc(var(--hs,1) * 46px)); opacity:.92;}
+  .a11y-fab.docked.peek{transform:none; opacity:1;}
   .a11y-fab svg{width:30px; height:30px;}
   body.in-app .a11y-fab{bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom,0px));}
   .a11y-backdrop{position:fixed; inset:0; background:rgba(11,27,58,.45); z-index:40;}
@@ -162,6 +166,16 @@
   #soForm{margin-top:14px;}
   #soForm[hidden]{display:none;}
   .chip{display:inline-block; margin-inline-start:8px; padding:2px 10px; border-radius:999px; background:var(--brand-tint); color:var(--brand-2); font-size:.75rem; font-weight:600; vertical-align:middle;}
+  .year-banner{background:var(--brand-tint); border:1.5px solid var(--brand); border-radius:16px; padding:14px 16px; margin-bottom:16px;}
+  .year-banner[hidden]{display:none;}
+  .year-banner p{margin:0 0 10px; font-weight:600; font-size:.9375rem;}
+  .year-card{background:var(--surface-2); border-radius:16px; padding:14px; margin-bottom:10px;}
+  .year-card.active{outline:2px solid var(--brand);}
+  .yc-top{display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px; font-size:1.05rem;}
+  .yc-top small{color:var(--ink-dim);}
+  .yc-top .chip{margin-inline-start:0;}
+  .yc-line{font-size:.9375rem; color:var(--ink-2); margin-bottom:2px;}
+  .yc-open{margin-top:10px; min-height:44px;}
   .danger-btn{color:var(--danger);}
   .danger-fill{background:var(--danger); color:var(--on-ink);}
   .danger-fill:hover{background:var(--danger); filter:brightness(.92);}
@@ -303,6 +317,11 @@
     <p class="hebdate" id="hebDate" dir="auto">—</p>
   </header>
 
+  <div class="year-banner" id="yearBanner" hidden>
+    <p id="yearBannerText"></p>
+    <div class="btnrow"><button type="button" id="yearBannerAction"></button><button type="button" class="secondary" id="yearBannerDismiss" data-i18n="banner_later">אחר כך</button></div>
+  </div>
+
   <!-- ==== PROFILE PAGE ==== -->
   <div class="page active" id="page-profile">
     <section id="identity" class="sec-hero">
@@ -335,6 +354,13 @@
           <p class="m-stats" id="mStats"></p>
         </div>
       </div>
+    </section>
+
+    <section id="yearsSection">
+      <h2 data-i18n="years_title">השנים שלי</h2>
+      <p class="hint" data-i18n="years_hint">כל שנה עברית נשמרת בנפרד, עם התחייבות, רישומים וגיליון Google משלה. אפשר לעבור בין השנים ולצפות בנתונים של שנים קודמות.</p>
+      <ul class="dlist" id="yearsList"></ul>
+      <button type="button" id="yearCreateBtn" style="width:100%; margin-top:6px;"></button>
     </section>
 
     <section id="profile">
@@ -660,6 +686,7 @@
   <div class="checkrow"><input type="checkbox" id="a11yBold"><label for="a11yBold" data-i18n="a11y_bold">טקסט מודגש</label></div>
   <div class="checkrow"><input type="checkbox" id="a11ySpacing"><label for="a11ySpacing" data-i18n="a11y_spacing">מרווחי טקסט נוחים לקריאה</label></div>
   <div class="checkrow"><input type="checkbox" id="a11yTargets"><label for="a11yTargets" data-i18n="a11y_targets">כפתורים ושדות גדולים</label></div>
+  <div class="checkrow"><input type="checkbox" id="a11yHideFab"><label for="a11yHideFab" data-i18n="a11y_hidefab">הסתר את כפתור הנגישות (יוצג כלשונית בצד, לחיצה מקפיצה אותו)</label></div>
   <div class="btnrow" style="margin-top:8px;">
     <button type="button" class="secondary" id="a11yReset" data-i18n="a11y_reset">איפוס הגדרות נגישות</button>
     <button type="button" id="a11yDone" data-i18n="a11y_close">סגירה</button>
@@ -673,7 +700,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let currentUserId = null;
 
-const BUILD_ID = '20261219154855';
+const BUILD_ID = '20261220191932';
 const KEY = 'pledge-data-v7';
 const REG_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר","ניסן","אייר","סיוון","תמוז","אב","אלול"];
 const LEAP_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר א'","אדר ב'","ניסן","אייר","סיוון","תמוז","אב","אלול"];
@@ -718,6 +745,7 @@ const I18N = {
     drive_sync_error:"שגיאה בסנכרון לדרייב", drive_unavailable:"Google Drive אינו זמין כרגע", drive_open_link:"פתח את הקובץ בדרייב",
     gs_connect:"התחבר / חבר מחדש ל-Google",
     gs_recreate:"צור גיליון חדש", gs_recreate_confirm:"ליצור גיליון חדש בדרייב? הגיליון הישן יישאר בדרייב שלך ולא יתעדכן יותר.", gs_open:"פתח את הגיליון", gs_not_configured:"כדי לסנכרן ל-Google Sheets צריך להתחבר עם Google", gs_need_reconnect:"צריך לחבר מחדש — לחץ על 'התחבר / חבר מחדש ל-Google'", btn_save_edit:"שמור שינוי", btn_cancel:"ביטול", btn_delete:"מחק",
+    years_title:"השנים שלי", years_hint:"כל שנה עברית נשמרת בנפרד, עם התחייבות, רישומים וגיליון Google משלה. אפשר לעבור בין השנים ולצפות בנתונים של שנים קודמות.", year_active:"פעילה", year_open:"פתח", year_create:"צור התחייבות לשנת", year_none_next:"שנה חדשה אפשר ליצור רק עד השנה העברית הבאה", year_confirm:"ליצור התחייבות חדשה, עם רישומים וקובץ Google חדשים, לשנת", banner_past:"אתה צופה בשנה קודמת:", banner_back:"חזרה לשנת", banner_new_year:"התחילה שנה עברית חדשה", banner_new_year_text:"אפשר ליצור התחייבות חדשה עם רישומים וקובץ חדשים. נתוני השנה הקודמת יישארו זמינים לצפייה.", banner_later:"אחר כך", toast_year_created:"נוצרה שנה חדשה", toast_year_opened:"נפתחה השנה", a11y_hidefab:"הסתר את כפתור הנגישות (יוצג כלשונית בצד, לחיצה מקפיצה אותו)",
     year_current:"השנה הנוכחית",
     so_title:"הוראות קבע", so_hint:"תרומה חוזרת שנרשמת אוטומטית באותו יום בכל חודש עברי, למספר החודשים שתבחר.", so_new:"הוראת קבע חדשה", so_first_date:"תאריך התרומה הראשונה", so_months:"מספר חודשים", so_will_record:"יירשמו", so_save:"שמור הוראת קבע", so_none:"עדיין אין הוראות קבע", so_next:"הבאה", so_cancel_order:"בטל הוראת קבע", so_cancelled:"בוטלה", so_done:"הושלמה", so_confirm_cancel:"לבטל את הוראת הקבע? תרומות שכבר נרשמו יישארו, והבאות לא יירשמו.", so_per_month:"לחודש", so_months_unit:"חודשים", so_badge:"הוראת קבע", so_err:"נא להזין סכום חיובי, תאריך ומספר חודשים בין 1 ל-60", toast_so_created:"הוראת הקבע נשמרה", toast_so_applied:"נרשמו תרומות מהוראת קבע", toast_so_cancelled:"הוראת הקבע בוטלה",
     look_pick:"בחירת צבע",
@@ -779,6 +807,7 @@ const I18N = {
     drive_sync_error:"Drive sync error", drive_unavailable:"Google Drive isn't available right now", drive_open_link:"Open the file in Drive",
     gs_connect:"Connect / reconnect Google",
     gs_recreate:"Create a new spreadsheet", gs_recreate_confirm:"Create a new spreadsheet in Drive? The old one stays in your Drive and will no longer be updated.", gs_open:"Open the spreadsheet", gs_not_configured:"To sync to Google Sheets, sign in with Google", gs_need_reconnect:"Please reconnect — press 'Connect / reconnect Google'", btn_save_edit:"Save changes", btn_cancel:"Cancel", btn_delete:"Delete",
+    years_title:"My years", years_hint:"Each Hebrew year is kept separately, with its own commitment, entries and Google Sheet. You can switch between years and view data from previous years.", year_active:"Active", year_open:"Open", year_create:"Create commitment for", year_none_next:"You can create a new year only up to the next Hebrew year", year_confirm:"Create a new commitment, with new entries and a new Google file, for", banner_past:"You are viewing a previous year:", banner_back:"Back to", banner_new_year:"A new Hebrew year has started", banner_new_year_text:"You can create a new commitment with fresh entries and a new file. Last year's data stays available to view.", banner_later:"Later", toast_year_created:"New year created", toast_year_opened:"Opened year", a11y_hidefab:"Hide the accessibility button (shown as a side tab; tap to pop it out)",
     year_current:"current year",
     so_title:"Standing orders", so_hint:"A recurring donation recorded automatically on the same day of each Hebrew month, for the number of months you choose.", so_new:"New standing order", so_first_date:"First donation date", so_months:"Number of months", so_will_record:"Will record", so_save:"Save standing order", so_none:"No standing orders yet", so_next:"Next", so_cancel_order:"Cancel standing order", so_cancelled:"Cancelled", so_done:"Completed", so_confirm_cancel:"Cancel this standing order? Donations already recorded stay; future ones won't be recorded.", so_per_month:"per month", so_months_unit:"months", so_badge:"Standing order", so_err:"Enter a positive amount, a date, and 1 to 60 months", toast_so_created:"Standing order saved", toast_so_applied:"Standing-order donations recorded", toast_so_cancelled:"Standing order cancelled",
     look_pick:"Choose a color",
@@ -840,6 +869,7 @@ const I18N = {
     drive_sync_error:"Error de sincronización con Drive", drive_unavailable:"Google Drive no está disponible ahora", drive_open_link:"Abrir el archivo en Drive",
     gs_connect:"Conectar / reconectar Google",
     gs_recreate:"Crear una hoja nueva", gs_recreate_confirm:"¿Crear una hoja nueva en Drive? La anterior se queda en tu Drive y ya no se actualizará.", gs_open:"Abrir la hoja", gs_not_configured:"Para sincronizar con Google Sheets, inicia sesión con Google", gs_need_reconnect:"Reconecta — pulsa 'Conectar / reconectar Google'", btn_save_edit:"Guardar cambios", btn_cancel:"Cancelar", btn_delete:"Eliminar",
+    years_title:"Mis años", years_hint:"Cada año hebreo se guarda por separado, con su propio compromiso, registros y hoja de Google. Puedes cambiar de año y ver los datos de años anteriores.", year_active:"Activo", year_open:"Abrir", year_create:"Crear compromiso para", year_none_next:"Solo puedes crear un año nuevo hasta el próximo año hebreo", year_confirm:"¿Crear un compromiso nuevo, con registros y un archivo de Google nuevos, para", banner_past:"Estás viendo un año anterior:", banner_back:"Volver a", banner_new_year:"Comenzó un nuevo año hebreo", banner_new_year_text:"Puedes crear un compromiso nuevo con registros y un archivo nuevos. Los datos del año anterior siguen disponibles para consultar.", banner_later:"Más tarde", toast_year_created:"Año nuevo creado", toast_year_opened:"Año abierto", a11y_hidefab:"Ocultar el botón de accesibilidad (pestaña lateral; tócala para mostrarlo)",
     year_current:"año actual",
     so_title:"Órdenes permanentes", so_hint:"Una donación recurrente que se registra automáticamente el mismo día de cada mes hebreo, durante los meses que elijas.", so_new:"Nueva orden permanente", so_first_date:"Fecha de la primera donación", so_months:"Número de meses", so_will_record:"Se registrarán", so_save:"Guardar orden permanente", so_none:"Aún no hay órdenes permanentes", so_next:"Siguiente", so_cancel_order:"Cancelar orden permanente", so_cancelled:"Cancelada", so_done:"Completada", so_confirm_cancel:"¿Cancelar esta orden permanente? Las donaciones ya registradas se quedan; las futuras no se registrarán.", so_per_month:"al mes", so_months_unit:"meses", so_badge:"Orden permanente", so_err:"Ingresa un monto positivo, una fecha y de 1 a 60 meses", toast_so_created:"Orden permanente guardada", toast_so_applied:"Donaciones de la orden permanente registradas", toast_so_cancelled:"Orden permanente cancelada",
     look_pick:"Elegir color",
@@ -890,7 +920,7 @@ function isHebrewLeapYear(y){ if(y==null) return false; return ((7*y+1) % 19) < 
 
 function defaultData(){
   return {profileSetupDone:false, name:'', hebYear:'', leapYear:isHebrewLeapYear(getHebrewYearNumber()), lang:'he',
-          studyGoalHours:0, charityGoal:0, currency:'₪', enabledCurrencies:['₪','$'], rates:{'$':3.6}, studyEntries:[], charityEntries:[], standing:[],
+          studyGoalHours:0, charityGoal:0, currency:'₪', enabledCurrencies:['₪','$'], rates:{'$':3.6}, studyEntries:[], charityEntries:[], standing:[], years:{},
           driveSync:false, driveFileId:null, driveFileUrl:null,
           timer:{running:false, startedAt:null, accumulatedSec:0}};
 }
@@ -940,6 +970,7 @@ function buildYearSelect(selected){
   if(selected && !years.includes(selected)) years.push(selected);
   sel.innerHTML = years.map(y=>`<option value="${y}">${data.lang==='he' ? hebYearLabel(y)+' ('+y+')' : y}${y===cur ? ' · '+t('year_current') : ''}</option>`).join('');
   sel.value = String(years.includes(selected) ? selected : cur);
+  sel.disabled = Object.keys(data.years||{}).length > 0 || (data.studyEntries||[]).length > 0 || (data.charityEntries||[]).length > 0;
 }
 function getMonths(){ return data.leapYear ? LEAP_MONTHS : REG_MONTHS; }
 
@@ -985,8 +1016,8 @@ function hebMonthNameActual(h){
   if(h.m === 12) return isHebrewLeapYear(h.y) ? "אדר א'" : 'אדר';
   return {7:'תשרי',8:'חשוון',9:'כסלו',10:'טבת',11:'שבט',13:"אדר ב'",1:'ניסן',2:'אייר',3:'סיוון',4:'תמוז',5:'אב',6:'אלול'}[h.m];
 }
-function planMonthKey(h){
-  const name = hebMonthNameActual(h), months = getMonths();
+function planMonthKey(h, leap){
+  const name = hebMonthNameActual(h), months = (leap === undefined) ? getMonths() : (leap ? LEAP_MONTHS : REG_MONTHS);
   if(months.includes(name)) return name;
   if(name === "אדר א'" || name === "אדר ב'") return 'אדר';
   if(name === 'אדר') return "אדר א'";
@@ -1393,6 +1424,7 @@ function render(){
   flashTs = null; animateAll = false;
   renderDayLines();
   if(typeof renderStanding === 'function') renderStanding();
+  if(typeof renderYears === 'function'){ renderYears(); renderYearBanner(); }
   renderMetrics();
   renderAvatar();
 }
@@ -1493,7 +1525,7 @@ async function gFetch(tok, url, method, body){
 async function createSpreadsheet(tok){
   const titles = [t('nav_study'), t('nav_charity')];
   const r = await gFetch(tok, 'https://sheets.googleapis.com/v4/spreadsheets', 'POST', {
-    properties:{title:'Pledge Data'}, sheets: titles.map(n=>({properties:{title:n}}))
+    properties:{title:'Pledge Data ' + activeY()}, sheets: titles.map(n=>({properties:{title:n}}))
   });
   data.sheetId = r.spreadsheetId; data.sheetUrl = r.spreadsheetUrl; data.sheetTitles = titles;
   data.sheetIds = (r.sheets||[]).map(x=>x.properties.sheetId); data.sheetFormatV = 0;
@@ -1846,7 +1878,7 @@ function initAppUI(){
   render();
   updateTimerDisplay();
   if(data.look){ look = Object.assign({}, look, data.look); lookHSV = null; } else { data.look = Object.assign({}, look); }
-  if(!Array.isArray(data.standing)) data.standing = [];
+  ensureYears();
   buildYearSelect(data.hebYearNum || getHebrewYearNumber());
   applyLook();
   render();
@@ -1890,7 +1922,7 @@ function pad2(n){ return String(n).padStart(2,'0'); }
 function localDateStr(x){ const d = (x instanceof Date) ? x : new Date(x); return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`; }
 function todayStr(){ return localDateStr(new Date()); }
 function parseDateStr(s){ const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d, 12, 0, 0); }
-function hebMonthOfDate(dt){ return planMonthKey(hebFromGreg(dt)); }
+function hebMonthOfDate(dt, leap){ return planMonthKey(hebFromGreg(dt), leap); }
 function hebDateText(dt){
   const h = hebFromGreg(dt);
   const name = hebMonthNameActual(h);
@@ -2012,6 +2044,9 @@ function renderMetrics(){
   const sY = data.studyEntries.reduce((a,e)=>a+(+e.studyMin||0),0), cY = data.charityEntries.reduce((a,e)=>a+entryInGoal(e),0);
   const sGY = goalMin*months.length, cGY = cg*months.length;
   const pct = (a,g)=> g ? a/g*100 : 0;
+  const pastYear = activeY() !== getHebrewYearNumber();
+  document.getElementById('mTodayTitle').parentElement.hidden = pastYear;
+  document.getElementById('mMonthTitle').parentElement.hidden = pastYear;
   const td = todayStr(), ds = dayStudy(td), dc = dayCharity(td);
   document.getElementById('mTodayTitle').textContent = `${t('metrics_today')} · ${hebDateText(new Date())}`;
   document.getElementById('tdStudy').textContent = fmtHM(ds.min);
@@ -2035,7 +2070,7 @@ function renderMetrics(){
 // ---- Accessibility ----
 const A11Y_KEY = 'pledge-a11y';
 const A11Y_SIZES = [100, 112, 125, 140, 160];
-let a11y = {size:0, contrast:false, cb:false, nomotion:false, bold:false, spacing:false, targets:false};
+let a11y = {size:0, contrast:false, cb:false, nomotion:false, bold:false, spacing:false, targets:false, hideFab:false};
 try{ Object.assign(a11y, JSON.parse(localStorage.getItem(A11Y_KEY) || '{}')); }catch(_){}
 try{ const L = localStorage.getItem('pledge-lang'); if(L && I18N[L]) data.lang = L; }catch(_){}
 function applyA11y(){
@@ -2047,8 +2082,10 @@ function applyA11y(){
   h.classList.toggle('a11y-spacing', !!a11y.spacing);
   h.classList.toggle('a11y-targets', !!a11y.targets);
   h.classList.toggle('a11y-nomotion', !!a11y.nomotion);
-  const map = {a11yContrast:'contrast', a11yCb:'cb', a11yMotion:'nomotion', a11yBold:'bold', a11ySpacing:'spacing', a11yTargets:'targets'};
+  const map = {a11yContrast:'contrast', a11yCb:'cb', a11yMotion:'nomotion', a11yBold:'bold', a11ySpacing:'spacing', a11yTargets:'targets', a11yHideFab:'hideFab'};
   Object.keys(map).forEach(id=>{ const el = document.getElementById(id); if(el) el.checked = !!a11y[map[id]]; });
+  const fabEl = document.getElementById('a11yFab');
+  fabEl.classList.toggle('docked', !!a11y.hideFab); if(!a11y.hideFab) fabEl.classList.remove('peek');
   document.getElementById('a11ySizeLabel').textContent = A11Y_SIZES[a11y.size] + '%';
   document.getElementById('a11ySmaller').disabled = a11y.size === 0;
   document.getElementById('a11yLarger').disabled = a11y.size === A11Y_SIZES.length-1;
@@ -2060,7 +2097,13 @@ function a11yRefresh(){ applyA11y(); if(document.body.classList.contains('in-app
   const fab = document.getElementById('a11yFab'), panel = document.getElementById('a11yPanel'), back = document.getElementById('a11yBackdrop');
   function openPanel(){ panel.hidden = false; back.hidden = false; fab.setAttribute('aria-expanded','true'); document.getElementById('a11yClose').focus(); }
   function closePanel(){ panel.hidden = true; back.hidden = true; fab.setAttribute('aria-expanded','false'); fab.focus(); }
-  fab.addEventListener('click', openPanel);
+  let peekTimer = null;
+  function peek(){ fab.classList.add('peek'); clearTimeout(peekTimer); peekTimer = setTimeout(()=>fab.classList.remove('peek'), 4000); }
+  fab.addEventListener('click', ()=>{
+    if(fab.classList.contains('docked') && !fab.classList.contains('peek')){ peek(); return; }
+    openPanel();
+  });
+  fab.addEventListener('focus', ()=>{ if(fab.classList.contains('docked')) peek(); });
   back.addEventListener('click', closePanel);
   document.getElementById('a11yClose').addEventListener('click', closePanel);
   document.getElementById('a11yDone').addEventListener('click', closePanel);
@@ -2077,11 +2120,11 @@ function a11yRefresh(){ applyA11y(); if(document.body.classList.contains('in-app
   });
   document.getElementById('a11ySmaller').addEventListener('click', ()=>{ a11y.size--; a11yRefresh(); });
   document.getElementById('a11yLarger').addEventListener('click', ()=>{ a11y.size++; a11yRefresh(); });
-  [['a11yContrast','contrast'],['a11yCb','cb'],['a11yMotion','nomotion'],['a11yBold','bold'],['a11ySpacing','spacing'],['a11yTargets','targets']].forEach(([id,key])=>{
+  [['a11yContrast','contrast'],['a11yCb','cb'],['a11yMotion','nomotion'],['a11yBold','bold'],['a11ySpacing','spacing'],['a11yTargets','targets'],['a11yHideFab','hideFab']].forEach(([id,key])=>{
     document.getElementById(id).addEventListener('change', (e)=>{ a11y[key] = e.target.checked; a11yRefresh(); });
   });
   document.getElementById('a11yReset').addEventListener('click', ()=>{
-    a11y = {size:0, contrast:false, cb:false, nomotion:false, bold:false, spacing:false, targets:false}; a11yRefresh();
+    a11y = {size:0, contrast:false, cb:false, nomotion:false, bold:false, spacing:false, targets:false, hideFab:false}; a11yRefresh();
   });
 })();
 
@@ -2113,16 +2156,20 @@ function standingDates(firstStr, n){
   return out;
 }
 function processStanding(silent){
-  if(!Array.isArray(data.standing)) return 0;
   const today = todayStr(); let created = 0;
-  for(const o of data.standing){
-    if(!o.active) continue;
-    while(o.next < o.dates.length && o.dates[o.next] <= today){
-      const ds = o.dates[o.next], st = stampFor(ds, null);
-      data.charityEntries.push({month:hebMonthOfDate(parseDateStr(ds)), amount:o.amount, currency:o.currency, recipient:o.recipient, ts:st.ts, date:ds, backdated:st.backdated, standingId:o.id});
-      o.next++; created++;
+  const containers = [data].concat(Object.values(data.years || {}));
+  for(const c of containers){
+    if(!Array.isArray(c.standing)) continue;
+    if(!Array.isArray(c.charityEntries)) c.charityEntries = [];
+    for(const o of c.standing){
+      if(!o.active) continue;
+      while(o.next < o.dates.length && o.dates[o.next] <= today){
+        const ds = o.dates[o.next], st = stampFor(ds, null);
+        c.charityEntries.push({month:hebMonthOfDate(parseDateStr(ds), !!c.leapYear), amount:o.amount, currency:o.currency, recipient:o.recipient, ts:st.ts, date:ds, backdated:st.backdated, standingId:o.id});
+        o.next++; created++;
+      }
+      if(o.next >= o.dates.length){ o.active = false; o.completed = true; }
     }
-    if(o.next >= o.dates.length){ o.active = false; o.completed = true; }
   }
   if(created){
     save();
@@ -2190,6 +2237,112 @@ function updateSoPreview(){
   });
 })();
 setInterval(()=>{ if(document.body.classList.contains('in-app')) processStanding(false); }, 60000);
+
+// ---- Multiple Hebrew years under one account ----
+const YEAR_FIELDS = ['hebYearNum','hebYear','leapYear','studyGoalHours','charityGoal','currency','profileSetupDone','studyEntries','charityEntries','standing','sheetId','sheetUrl','sheetIds','sheetTitles','sheetFormatV'];
+function activeY(){ return data.hebYearNum || getHebrewYearNumber(); }
+function normalizeYear(){
+  ['studyEntries','charityEntries','standing'].forEach(k=>{ if(!Array.isArray(data[k])) data[k] = []; });
+  if(typeof data.leapYear !== 'boolean') data.leapYear = isHebrewLeapYear(activeY());
+  if(!data.hebYear && data.hebYearNum) data.hebYear = hebYearLabel(data.hebYearNum);
+}
+function ensureYears(){
+  if(!data.years || typeof data.years !== 'object') data.years = {};
+  if(!data.hebYearNum) data.hebYearNum = getHebrewYearNumber();
+  normalizeYear();
+}
+function allYearNums(){ return [activeY()].concat(Object.keys(data.years||{}).map(Number)).sort((a,b)=>b-a); }
+function latestYear(){ return allYearNums()[0]; }
+function yearContainer(y){ return y === activeY() ? data : (data.years||{})[y]; }
+function stashActive(){ if(!data.years) data.years = {}; const o = {}; YEAR_FIELDS.forEach(k=>{ o[k] = data[k]; }); o.hebYearNum = activeY(); data.years[activeY()] = o; }
+function loadYearInto(y){ const o = data.years[y]; YEAR_FIELDS.forEach(k=>{ data[k] = o[k]; }); delete data.years[y]; normalizeYear(); }
+function convAmt(amount, from, to){ const a = +amount || 0; if(from === to || !CUR_BY_SYM[from] || !CUR_BY_SYM[to]) return a; return a * ilsPer(from) / ilsPer(to); }
+function yearSummary(y){
+  const c = yearContainer(y) || {}, months = c.leapYear ? 13 : 12, cur = c.currency || '₪';
+  return {
+    sMin:(c.studyEntries||[]).reduce((a,e)=>a+(+e.studyMin||0),0), sGoal:(c.studyGoalHours||0)*60*months,
+    cAmt:(c.charityEntries||[]).reduce((a,e)=>a+convAmt(e.amount, e.currency||cur, cur),0), cGoal:(c.charityGoal||0)*months, cur
+  };
+}
+function afterYearChange(){
+  setStudyEditMode(false); setCharityEditMode(false); clearStudyForm(); clearCharityForm();
+  ['studyFilter','donationFilter'].forEach(id=>{ const el = document.getElementById(id); if(el) el.value = 'all'; });
+  buildMonthSelects(); renderCurrencyUI(); buildYearSelect(data.hebYearNum);
+  document.getElementById('pLeap').checked = !!data.leapYear;
+  if(!data.profileSetupDone){
+    document.getElementById('pName').value = data.name || '';
+    document.getElementById('pStudyH').value = data.studyGoalHours || '';
+    document.getElementById('pCharity').value = data.charityGoal || '';
+  }
+  showProfileView(); renderGsLink(); setDriveStatus(data.sheetId ? t('drive_synced') : '');
+  refreshEntryDates(); render();
+}
+function switchYear(y){
+  if(!data.years || y === activeY() || !data.years[y]) return false;
+  stashActive(); loadYearInto(y); save(); afterYearChange(); return true;
+}
+function createYear(y){
+  if(!data.years) data.years = {};
+  if(y === activeY() || data.years[y]) return false;
+  const src = yearContainer(latestYear());
+  const base = {hebYearNum:y, hebYear:hebYearLabel(y), leapYear:isHebrewLeapYear(y), studyGoalHours:src.studyGoalHours||0, charityGoal:src.charityGoal||0, currency:src.currency||'₪',
+    profileSetupDone:false, studyEntries:[], charityEntries:[], standing:[], sheetId:null, sheetUrl:null, sheetIds:null, sheetTitles:null, sheetFormatV:0};
+  stashActive(); data.years[y] = base; loadYearInto(y); save(); afterYearChange(); return true;
+}
+function startNewYear(y){
+  if(!confirm(`${t('year_confirm')} ${hebYearLabel(y)} (${y})?`)) return;
+  if(!createYear(y)) return;
+  document.querySelectorAll('.navbtn')[0].click();
+  toast(`${t('toast_year_created')}: ${hebYearLabel(y)}`);
+  syncToDrive();
+}
+function renderYears(){
+  const box = document.getElementById('yearsList'); if(!box) return;
+  const actual = getHebrewYearNumber(), pct = (a,g)=>g ? Math.round(a/g*100)+'%' : '—';
+  box.innerHTML = allYearNums().map(y=>{
+    const s = yearSummary(y), active = y === activeY();
+    return `<li class="year-card${active ? ' active' : ''}"><div class="yc-top"><b>${hebYearLabel(y)}</b><small>(${y})</small>${active ? `<span class="chip">${t('year_active')}</span>` : ''}${y===actual ? `<span class="chip">${t('year_current')}</span>` : ''}</div>`
+      + `<div class="yc-line">${t('metrics_study')}: ${fmtHM(s.sMin)}${s.sGoal ? `${t('out_of')}${fmtHM(s.sGoal)} · ${pct(s.sMin,s.sGoal)}` : ''}</div>`
+      + `<div class="yc-line">${t('metrics_charity')}: ${fmtMoney(s.cAmt)}${s.cur}${s.cGoal ? `${t('out_of')}${fmtMoney(s.cGoal)}${s.cur} · ${pct(s.cAmt,s.cGoal)}` : ''}</div>`
+      + (active ? '' : `<button type="button" class="secondary yc-open" data-year-open="${y}">${t('year_open')}</button>`) + `</li>`;
+  }).join('');
+  const target = latestYear() + 1, btn = document.getElementById('yearCreateBtn'), can = target <= actual + 1;
+  btn.disabled = !can;
+  btn.textContent = can ? `${t('year_create')} ${hebYearLabel(target)} (${target})` : t('year_none_next');
+}
+let yearBannerMode = null;
+function renderYearBanner(){
+  const el = document.getElementById('yearBanner'); if(!el) return;
+  if(!document.body.classList.contains('in-app')){ el.hidden = true; return; }
+  const act = activeY(), latest = latestYear(), actual = getHebrewYearNumber();
+  let dismissed = null; try{ dismissed = sessionStorage.getItem('pledge-year-banner'); }catch(_){}
+  const text = document.getElementById('yearBannerText'), btn = document.getElementById('yearBannerAction'), later = document.getElementById('yearBannerDismiss');
+  if(act < latest){
+    yearBannerMode = 'past';
+    text.textContent = `${t('banner_past')} ${hebYearLabel(act)} (${act})`;
+    btn.textContent = `${t('banner_back')} ${hebYearLabel(latest)} (${latest})`;
+    later.hidden = true; el.hidden = false;
+  } else if(latest < actual && dismissed !== String(actual)){
+    yearBannerMode = 'new';
+    text.textContent = `${t('banner_new_year')} · ${hebYearLabel(actual)} (${actual}). ${t('banner_new_year_text')}`;
+    btn.textContent = `${t('year_create')} ${hebYearLabel(actual)}`;
+    later.hidden = false; el.hidden = false;
+  } else { yearBannerMode = null; el.hidden = true; }
+}
+document.getElementById('yearsList').addEventListener('click', e=>{
+  const b = e.target.closest('[data-year-open]'); if(!b) return;
+  const y = +b.dataset.yearOpen;
+  if(switchYear(y)) toast(`${t('toast_year_opened')}: ${hebYearLabel(y)}`);
+});
+document.getElementById('yearCreateBtn').addEventListener('click', ()=>startNewYear(latestYear()+1));
+document.getElementById('yearBannerAction').addEventListener('click', ()=>{
+  if(yearBannerMode === 'past'){ const y = latestYear(); if(switchYear(y)) toast(`${t('toast_year_opened')}: ${hebYearLabel(y)}`); }
+  else if(yearBannerMode === 'new') startNewYear(getHebrewYearNumber());
+});
+document.getElementById('yearBannerDismiss').addEventListener('click', ()=>{
+  try{ sessionStorage.setItem('pledge-year-banner', String(getHebrewYearNumber())); }catch(_){}
+  document.getElementById('yearBanner').hidden = true;
+});
 
 // ---- Delete account ----
 (function(){
