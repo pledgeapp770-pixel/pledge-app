@@ -326,7 +326,26 @@ button{min-height:52px;border-radius:14px;font-weight:700}
 .navbtn.active{color:#123C8C}
 .navbtn.active .ni{background:#123C8C;color:#fff;box-shadow:0 6px 16px rgba(18,60,140,.35)}
 </style>
-</head>
+<style>
+/* Dark mode fix for redesign */
+html.dark body,html.dark .wrap{background:#0D1322}
+html.dark .app-header{background:rgba(21,29,51,.97);border-bottom-color:#E3A93A}
+html.dark .app-title h1{color:#F2F5FC}
+html.dark .app-title h1 .brand-name{color:#8FB2FF}
+html.dark .app-title .hebdate{color:#A9B7D4}
+html.dark .app-header .logo{background:#1E2A4A}
+html.dark section{background:#151D33;border-color:#263355;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+html.dark h2{color:#F2F5FC}
+html.dark input,html.dark select{background:#0F1730;border-color:#2C3C66;color:#F2F5FC}
+html.dark input:focus,html.dark select:focus{background:#131E3A;border-color:#6FA3FF}
+html.dark #charityEntry label,html.dark #studyEntry label{color:#C4D0EA}
+html.dark .metric-card{background:linear-gradient(160deg,#182442,#121C36);border-color:#2C3C66}
+html.dark .sidenav{background:rgba(18,26,46,.98);border-top-color:#263355}
+html.dark .navbtn{color:#A9B7D4}
+html.dark .navbtn.active{color:#F2F5FC}
+html.dark .navbtn.active .ni{background:#2F6BFF;color:#fff}
+html.dark .auth-card{background:#151D33;border-color:#263355}
+</style></head>
 <body>
 <div id="authGate" class="auth-wrap">
   <div class="auth-card">
@@ -743,7 +762,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let currentUserId = null;
 
-const BUILD_ID = '20261221202300';
+const BUILD_ID = '20261221202400';
 const KEY = 'pledge-data-v7';
 const REG_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר","ניסן","אייר","סיוון","תמוז","אב","אלול"];
 const LEAP_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר א'","אדר ב'","ניסן","אייר","סיוון","תמוז","אב","אלול"];
