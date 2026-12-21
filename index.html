@@ -470,7 +470,14 @@ html[data-preset="navy-gold"],html[data-preset="premium-dark"]{--brand:#123C8C!i
 #soForm input,#soForm select{display:block;width:100%!important;min-width:0!important;box-sizing:border-box!important}
 #soDate{font-size:.95rem}
 .hebline{display:block;margin-top:6px}
-</style></head>
+</style><style id="so-months-above">
+#soForm .row:last-of-type{display:block!important}
+#soForm .field:has(#soMonths){width:45%!important;max-width:160px!important;margin-bottom:12px!important}
+#soForm .field:has(#soDate){width:100%!important}
+</style>
+<script>
+(function(){function fix(){var m=document.getElementById('soMonths'),d=document.getElementById('soDate');if(!m||!d)return false;var mf=m.closest('.field'),df=d.closest('.field');if(mf&&df&&mf.parentNode===df.parentNode){df.parentNode.insertBefore(mf,df);}return true}var n=0,t=setInterval(function(){n++;if(fix()||n>25)clearInterval(t)},500)})();
+</script></head>
 <body>
 <div id="authGate" class="auth-wrap">
   <div class="auth-card">
@@ -894,7 +901,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let currentUserId = null;
 
-const BUILD_ID = '20261221211000';
+const BUILD_ID = '20261221211200';
 const KEY = 'pledge-data-v7';
 const REG_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר","ניסן","אייר","סיוון","תמוז","אב","אלול"];
 const LEAP_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר א'","אדר ב'","ניסן","אייר","סיוון","תמוז","אב","אלול"];
