@@ -477,7 +477,14 @@ html[data-preset="navy-gold"],html[data-preset="premium-dark"]{--brand:#123C8C!i
 </style>
 <script>
 (function(){function fix(){var m=document.getElementById('soMonths'),d=document.getElementById('soDate');if(!m||!d)return false;var mf=m.closest('.field'),df=d.closest('.field');if(mf&&df&&mf.parentNode===df.parentNode){df.parentNode.insertBefore(mf,df);}return true}var n=0,t=setInterval(function(){n++;if(fix()||n>25)clearInterval(t)},500)})();
-</script></head>
+</script><style id="profile-animation">
+@keyframes pledgeExpand{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+#page-profile section{transition:padding .35s ease,margin .35s ease}
+#page-profile section:not(.collapsed)>*:not(h2){animation:pledgeExpand .35s ease both}
+#page-profile .collapse-btn{transition:transform .35s ease;display:inline-block}
+#page-profile section:not(.collapsed) .collapse-btn{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){#page-profile section:not(.collapsed)>*:not(h2){animation:none}}
+</style></head>
 <body>
 <div id="authGate" class="auth-wrap">
   <div class="auth-card">
@@ -901,7 +908,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let currentUserId = null;
 
-const BUILD_ID = '20261221211200';
+const BUILD_ID = '20261221211300';
 const KEY = 'pledge-data-v7';
 const REG_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר","ניסן","אייר","סיוון","תמוז","אב","אלול"];
 const LEAP_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר א'","אדר ב'","ניסן","אייר","סיוון","תמוז","אב","אלול"];
