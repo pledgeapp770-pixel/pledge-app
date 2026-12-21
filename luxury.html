@@ -367,6 +367,25 @@ html[data-preset="premium-dark"] body,html[data-preset="premium-dark"] .wrap{bac
 html.dark body{background:#0D1322}
 html.dark .sidenav{border-color:#263355}
 </style>
+
+<style id="pledge-ux">
+.wrap{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+.page.active{animation:pageIn .35s cubic-bezier(.22,1,.36,1) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+button{transition:transform .15s ease,box-shadow .2s ease,background .2s ease}
+button:active{transform:scale(.97)}
+section{transition:box-shadow .25s ease}
+.ditem{border-radius:16px;padding-inline:10px}
+.ditem:active{background:rgba(18,60,140,.06)}
+html.dark .ditem:active{background:rgba(255,255,255,.06)}
+.hero-greeting{margin:4px 2px 14px}
+.hero-greeting .hello{font-size:1.5rem;font-weight:800;color:#0B1B3A;line-height:1.2}
+.hero-greeting .sub{color:#5A6B86;font-weight:600;margin-top:2px}
+html.dark .hero-greeting .hello{color:#F2F5FC}
+html.dark .hero-greeting .sub{color:#A9B7D4}
+:focus-visible{outline:3px solid rgba(201,138,20,.55);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.page.active{animation:none}button{transition:none}}
+</style>
 </head>
 <body>
 <div id="authGate" class="auth-wrap">
@@ -2630,6 +2649,23 @@ applyA11y();
  }
  var iv=setInterval(function(){if(document.getElementById('lookSection')){build();if(document.querySelector('.theme-picker'))clearInterval(iv);}},600);
  setTimeout(function(){clearInterval(iv);build();},15000);
+})();
+</script>
+
+<script>
+(function(){
+ function greet(){
+  var profile=document.getElementById('page-profile');
+  if(!profile||document.querySelector('.hero-greeting'))return;
+  var h=new Date().getHours();
+  var hello=h<12?'בוקר טוב':(h<18?'צהריים טובים':'ערב טוב');
+  var name='';try{name=(data&&data.name)||'';}catch(e){}
+  var el=document.createElement('div');el.className='hero-greeting';
+  el.innerHTML='<div class="hello">'+hello+(name?', '+name:'')+'</div><div class="sub">ההתחייבות שלך ללימוד ולצדקה, במקום אחד</div>';
+  profile.insertBefore(el,profile.firstChild);
+ }
+ var iv=setInterval(function(){greet();if(document.querySelector('.hero-greeting'))clearInterval(iv);},600);
+ setTimeout(function(){clearInterval(iv);greet();},15000);
 })();
 </script>
 </body>
