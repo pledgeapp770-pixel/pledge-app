@@ -917,7 +917,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let currentUserId = null;
 
-const BUILD_ID = '20261221213100';
+const BUILD_ID = '20261221213400';
 const KEY = 'pledge-data-v7';
 const REG_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר","ניסן","אייר","סיוון","תמוז","אב","אלול"];
 const LEAP_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר א'","אדר ב'","ניסן","אייר","סיוון","תמוז","אב","אלול"];
@@ -2797,9 +2797,6 @@ applyA11y();
  var iv=setInterval(setup,700); setTimeout(function(){clearInterval(iv);setup();},15000);
 })();
 </script><script>
-(function(){function animateProfile(){var page=document.getElementById('page-profile');if(!page||page.hidden||getComputedStyle(page).display==='none')return;var items=page.querySelectorAll(':scope > section, :scope > .hero-greeting, :scope > .quick-actions');items.forEach(function(el,i){el.animate([{opacity:0,transform:'translateY(70px)'},{opacity:1,transform:'none'}],{duration:650,delay:i*120,easing:'ease-out',fill:'both'});});}
-document.addEventListener('click',function(e){var b=e.target.closest('.navbtn');if(b)setTimeout(animateProfile,60);},true);
-var page=document.getElementById('page-profile');if(page){new MutationObserver(function(){animateProfile()}).observe(page,{attributes:true,attributeFilter:['hidden','class','style']});}
-setTimeout(animateProfile,800);})();
+document.addEventListener('click',function(e){var b=e.target.closest('.navbtn');if(!b||b.dataset.page!=='profile')return;setTimeout(function(){var page=document.getElementById('page-profile');if(!page||!page.classList.contains('active'))return;page.querySelectorAll(':scope > section').forEach(function(el,i){el.getAnimations().forEach(function(a){a.cancel()});el.animate([{opacity:0,transform:'translateY(60px)'},{opacity:1,transform:'none'}],{duration:600,delay:i*100,easing:'ease-out',fill:'backwards'});});},80);},true);
 </script></body>
 </html>
