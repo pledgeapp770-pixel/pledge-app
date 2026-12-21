@@ -345,6 +345,125 @@ html.dark .navbtn{color:#A9B7D4}
 html.dark .navbtn.active{color:#F2F5FC}
 html.dark .navbtn.active .ni{background:#2F6BFF;color:#fff}
 html.dark .auth-card{background:#151D33;border-color:#263355}
+</style>
+<style id="pledge-luxury">
+/* Luxury layer */
+body{background:linear-gradient(180deg,#F7F3EA,#EDF1F8 320px)}
+.wrap{background:transparent}
+.app-header{background:rgba(255,255,255,.92);border-bottom:1px solid #E7DCC3;box-shadow:0 10px 30px rgba(11,27,58,.07)}
+section{border-radius:24px;border-color:#E9E2D2}
+.quick-actions button{border-radius:20px;min-height:72px;background:linear-gradient(135deg,#0B2A66,#123C8C);box-shadow:0 14px 30px rgba(11,42,102,.28)}
+.quick-actions button:last-child{background:linear-gradient(135deg,#B97F10,#D9A62E);box-shadow:0 14px 30px rgba(185,127,16,.30)}
+.metric-card{border-radius:20px}
+.sidenav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border-radius:26px;border:1px solid #E7DCC3;box-shadow:0 18px 44px rgba(11,27,58,.18);padding:8px}
+.theme-picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;margin:14px 0}
+.theme-card{min-height:86px;border-radius:18px;border:2px solid transparent;color:#fff;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+.theme-card[aria-pressed="true"]{border-color:#C98A14;box-shadow:0 0 0 3px rgba(201,138,20,.25)}
+.theme-card small{font-weight:600;opacity:.85}
+html[data-preset="cream"] body{background:linear-gradient(180deg,#FBF6EC,#F3EAD8 340px)}
+html[data-preset="emerald"] .quick-actions button{background:linear-gradient(135deg,#063B2E,#0B5C46)}
+html[data-preset="bordeaux"] .quick-actions button{background:linear-gradient(135deg,#4A0E1C,#7A1E33)}
+html[data-preset="premium-dark"] body,html[data-preset="premium-dark"] .wrap{background:#0B0F1A}
+html.dark body{background:#0D1322}
+html.dark .sidenav{border-color:#263355}
+</style>
+
+<style id="pledge-ux">
+.wrap{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+.page.active{animation:pageIn .35s cubic-bezier(.22,1,.36,1) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+button{transition:transform .15s ease,box-shadow .2s ease,background .2s ease}
+button:active{transform:scale(.97)}
+section{transition:box-shadow .25s ease}
+.ditem{border-radius:16px;padding-inline:10px}
+.ditem:active{background:rgba(18,60,140,.06)}
+html.dark .ditem:active{background:rgba(255,255,255,.06)}
+.hero-greeting{margin:4px 2px 14px}
+.hero-greeting .hello{font-size:1.5rem;font-weight:800;color:#0B1B3A;line-height:1.2}
+.hero-greeting .sub{color:#5A6B86;font-weight:600;margin-top:2px}
+html.dark .hero-greeting .hello{color:#F2F5FC}
+html.dark .hero-greeting .sub{color:#A9B7D4}
+:focus-visible{outline:3px solid rgba(201,138,20,.55);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.page.active{animation:none}button{transition:none}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700;800&family=Suez+One&display=swap" rel="stylesheet"><style id="pledge-fonts">
+body{font-family:'Assistant',system-ui,sans-serif}
+h1,h2,.hero-greeting .hello,.app-title h1{font-family:'Frank Ruhl Libre',serif;letter-spacing:0}
+.hero-greeting .hello{font-size:1.9rem;font-weight:900}
+h2{font-size:1.25rem;font-weight:700}
+.timer-display,.metric-card{font-variant-numeric:tabular-nums}
+button,.navbtn{font-family:'Assistant',system-ui,sans-serif}
+</style><style id="pledge-distinctive">
+body{background:radial-gradient(120% 70% at 50% -10%,#FFF8E8 0,#F7EED6 38%,#F1E4C4 100%)}
+html.dark body{background:radial-gradient(120% 70% at 50% -10%,#1B2A52 0,#0B1329 55%,#060B1C 100%)}
+.hero-greeting{background:linear-gradient(160deg,#132E6B,#0B1B3A 70%);border:1px solid #C9A227;border-radius:120px 120px 28px 28px;padding:34px 22px 22px;text-align:center;box-shadow:0 18px 40px rgba(11,27,58,.35),inset 0 0 0 6px rgba(201,162,39,.12);margin-bottom:18px}
+.hero-greeting .hello{color:#F6E7BC;font-size:2.1rem}
+.hero-greeting .sub{color:#D9C98F}
+section{border-radius:28px 28px 20px 20px;border-top:3px solid #C9A227}
+h2{display:flex;align-items:center;gap:10px}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#C9A227,transparent)}
+.quick-actions button{border-radius:22px;font-size:1.05rem;padding:16px 10px}
+.navbtn.active{border-radius:18px 18px 10px 10px}
+</style><style id="so-symmetric">
+#soForm .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#soForm .field{max-width:none!important;margin-bottom:12px}
+#soForm .field input,#soForm .field select{width:100%;height:52px;box-sizing:border-box}
+#soForm .btnrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#soForm .btnrow button{width:100%}
+</style><style id="greeting-plain">
+.hero-greeting{background:none;border:none;border-radius:0;padding:0;text-align:start;box-shadow:none;margin:4px 2px 14px}
+.hero-greeting .hello{color:#0B1B3A;font-size:1.9rem}
+.hero-greeting .sub{color:#5A6B86}
+html.dark .hero-greeting .hello{color:#F2F5FC}
+html.dark .hero-greeting .sub{color:#A9B7D4}
+</style><style id="profile-collapsible">
+#page-profile section.collapsed>*:not(h2){display:none!important}
+#page-profile section>h2{cursor:pointer}
+#page-profile .collapse-btn{margin-inline-start:auto;background:none;border:none;font-size:1.1rem;color:#8A6414;cursor:pointer;padding:6px}
+</style><style id="drive-straight">
+#driveSync .btnrow{margin-bottom:12px}
+#driveSyncStatus{display:block;clear:both;text-align:center;margin:12px 0 0;line-height:1.4;position:static}
+#gsOpenLink{display:flex;align-items:center;justify-content:center}
+</style><style id="mail-chooser">
+.mail-contact{display:flex;align-items:center;justify-content:center;width:100%;padding:14px;border-radius:16px;background:linear-gradient(160deg,#132E6B,#0B1B3A);color:#F6E7BC;text-decoration:none;font-weight:800}
+</style><style id="faq-style">
+.faq details{border-bottom:1px solid rgba(201,162,39,.35);padding:12px 2px}
+.faq summary{cursor:pointer;font-weight:800}
+.faq details p{margin:8px 0 4px;line-height:1.6}
+</style><style id="logo-clear">
+.app-header .logo{width:52px;height:52px;background-color:#C9A227;filter:drop-shadow(0 2px 6px rgba(201,162,39,.45))}
+html.dark .app-header .logo{background-color:#E3C565}
+.auth-card .logo{background-color:#C9A227}
+</style><style id="theme-all-colors">
+.timer-display{background:var(--brand-2,#0B2A66)!important;color:#fff!important}
+.quick-actions button{background:linear-gradient(135deg,var(--brand),var(--brand-2))!important;color:#fff!important}
+.navbtn.active{background:var(--brand)!important;color:#fff!important}
+section{border-top-color:var(--gold,#C9A227)}
+h2::after{background:linear-gradient(90deg,var(--gold,#C9A227),transparent)}
+.app-header .logo,.auth-card .logo{background-color:var(--gold,#C9A227)}
+html[data-preset="emerald"]{--gold:#C9A227}
+html[data-preset="bordeaux"]{--gold:#D4AF37}
+html[data-preset="cream"]{--gold:#8A6414}
+.mail-contact{background:linear-gradient(160deg,var(--brand),var(--brand-2))}
+</style><style id="preset-force">
+html[data-preset="emerald"]{--brand:#0B5C46!important;--brand-2:#063B2E!important;--brand-tint:#E0F0E9!important;--gold:#C9A227!important}
+html[data-preset="bordeaux"]{--brand:#7A1E33!important;--brand-2:#4A0E1C!important;--brand-tint:#F6E3E8!important;--gold:#D4AF37!important}
+html[data-preset="cream"]{--brand:#8A6414!important;--brand-2:#5C430C!important;--brand-tint:#F3EAD8!important}
+html[data-preset="navy-gold"],html[data-preset="premium-dark"]{--brand:#123C8C!important;--brand-2:#0B2A66!important;--brand-tint:#E8EEFB!important}
+</style><style id="nav-no-bubble">
+.navbtn{background:transparent!important;border-radius:12px!important;box-shadow:none!important}
+.navbtn.active{background:transparent!important;color:var(--brand)!important}
+.navbtn.active .ni{background:transparent!important;color:var(--brand)!important}
+.navbtn .ni{background:transparent!important}
+</style><style id="categories-compact">
+#page-profile section.collapsed{padding:10px 16px!important;margin-bottom:10px!important;min-height:0!important}
+#page-profile section.collapsed>h2{margin:0!important;font-size:1.05rem;line-height:1.3}
+#page-profile section{margin-bottom:12px}
+</style><style id="so-fields-fix">
+#soForm .row{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important}
+#soForm .row>*{min-width:0!important;width:auto!important;max-width:none!important;margin:0!important}
+#soForm input,#soForm select{width:100%!important;box-sizing:border-box;height:52px}
+#soRecipient{grid-column:1/-1}
 </style></head>
 <body>
 <div id="authGate" class="auth-wrap">
@@ -662,9 +781,11 @@ html.dark .auth-card{background:#151D33;border-color:#263355}
   <div class="page" id="page-about">
     <section>
       <h2 data-i18n="about_title">מה זה פלעדזש?</h2>
-      <p data-i18n="about_p1">פלעדזש היא אפליקציה אישית למעקב אחרי התחייבות שנתית ללימוד תורה ולנתינת צדקה.</p>
-      <p data-i18n="about_p2">בתחילת השנה העברית קובעים יעד חודשי קבוע, ולאורך השנה מתעדכנים בזמן אמת — עם טיימר לימוד ורישום נתינות — כדי לדעת תמיד בדיוק איפה עומדים ביחס להתחייבות.</p>
-      <p data-i18n="about_p3">כל הנתונים נשמרים באופן פרטי בדפדפן שלך בלבד, ולא נשלחים לשום שרת.</p>
+      <p>כבר בשנת תשי״ד עורר הרבי עסקני ציבור על כוחה של התחייבות לצדקה: כשיהודי מתחייב, הקב״ה נותן לו את הכוח לעמוד בה.</p>
+      <p>בשבת מברכים חודש תשרי תשמ״ג הסביר הרבי שזו שבת מיוחדת, שבה הקב״ה עצמו מברך את החודש, ובכוחו מתברכת השנה כולה. מכאן למד הוראה למעשה: יהודי יקבל על עצמו, בהתחייבות מוחלטת ובכתב דווקא, לתת לצדקה סכום מסוים על חשבון מה שירוויח בשנה הבאה. הכתב הופך את ההחלטה ממחשבה ודיבור למעשה בפועל.</p>
+      <p>עוד הוסיף הרבי שגם אם הסכום גדול מכפי היכולת הנראית כעת, ההתחייבות פותחת צינורות חדשים בפרנסה. בלשונו: כשיהודי מקבל החלטה טובה לתת צדקה בסכום גדול, גם אם אינו רואה כיצד יקיים אותה, למעלה נפסקת עבורו מיד פרנסה בהרחבה, כך שיוכל למלא את החלטתו בפועל ממש.</p>
+      <p>הוראה זו שייכת לכל אחד ואחת מישראל, אנשים, נשים ואף ילדים קטנים. בערב ראש השנה הוסיף הרבי שההתחייבות תהיה בלי נדר: הן כדי שיוכל להוסיף מעבר לה, והן אם חלילה לא יצליח לקיימה.</p>
+      <p>הזמן המיוחד לכך הוא שבת מברכים חודש תשרי, כהכנה לכל השנה, וראוי לכתוב זאת במוצאי שבת או ביום ראשון בבוקר, לפני ראש השנה. אפליקציית פלעדזש עוזרת לעקוב אחרי ההתחייבות לאורך השנה, בלימוד ובצדקה.</p>
     </section>
   </div>
 
@@ -673,13 +794,18 @@ html.dark .auth-card{background:#151D33;border-color:#263355}
     <section>
       <h2 data-i18n="support_title">תמיכה</h2>
       <p class="hint" data-i18n="support_hint">יש שאלה, באג, או רעיון לשיפור? נשמח לשמוע</p>
-      <div class="btnrow"><a href="mailto:support@pledge-app.example" style="text-decoration:none;"><button data-i18n="support_contact">צור קשר במייל</button></a></div>
+      <div class="btnrow"><a class="mail-contact" href="mailto:pledgeapp770@gmail.com?subject=Pledge%20Support" data-i18n="support_contact">צור קשר במייל</a></div>
     </section>
     <section class="faq">
       <h2 data-i18n="faq_title">שאלות נפוצות</h2>
-      <p><strong data-i18n="faq_q1">האם הנתונים שלי נשמרים באינטרנט?</strong><span data-i18n="faq_a1">לא. כל הנתונים נשמרים רק בדפדפן, במכשיר שלך בלבד.</span></p>
-      <p><strong data-i18n="faq_q2">מה קורה בשנה מעוברת?</strong><span data-i18n="faq_a2">מסמנים זאת בעמוד הפרופיל, והאפליקציה מוסיפה אוטומטית אדר א' ואדר ב'.</span></p>
-      <p><strong data-i18n="faq_q3">איך משנים שפה?</strong><span data-i18n="faq_a3">בעמוד הפרופיל, למעלה, אפשר לבחור עברית, אנגלית או ספרדית בכל רגע.</span></p>
+      <details><summary>איך מתחילים?</summary><p>בפרופיל קובעים שנה עברית, שעות לימוד חודשיות וסכום צדקה חודשי. משם הכול מתעדכן אוטומטית.</p></details>
+      <details><summary>איך רושמים לימוד?</summary><p>בעמוד לימוד מפעילים את השעון, או מוסיפים ידנית תאריך, שעות ודקות.</p></details>
+      <details><summary>איך רושמים צדקה?</summary><p>בעמוד צדקה מזינים תאריך, סכום, מטבע ולמי ניתן, ולוחצים שמור.</p></details>
+      <details><summary>מהי הוראת קבע?</summary><p>תרומה חוזרת שנרשמת אוטומטית באותו יום בכל חודש עברי, למספר החודשים שבחרת. אפשר לבטל בכל רגע; תרומות שכבר נרשמו נשארות.</p></details>
+      <details><summary>הנתונים שלי פרטיים?</summary><p>כן. הנתונים נשמרים בחשבון האישי שלך, ורק אתה רואה אותם. אפשר גם לסנכרן לגיליון Google Sheets בדרייב שלך.</p></details>
+      <details><summary>איך מסנכרנים ל־Google Sheets?</summary><p>בפרופיל פותחים סנכרון ל־Google Sheets, מתחברים לגוגל ומאשרים. הגיליון יתעדכן אוטומטית אחרי כל שינוי.</p></details>
+      <details><summary>מה קורה בשנה מעוברת?</summary><p>מסמנים שנה מעוברת בפרופיל, והאפליקציה מוסיפה אדר א׳ ואדר ב׳.</p></details>
+      <details><summary>איך משנים ערכת נושא או שפה?</summary><p>בפרופיל, במדור מראה, בוחרים ערכת נושא ומצב בהיר או כהה. הבחירה נשמרת בחשבון ועוברת בין מכשירים. שפה משנים בפרופיל.</p></details>
     </section>
   </div>
 </div>
@@ -762,7 +888,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let currentUserId = null;
 
-const BUILD_ID = '20261221202400';
+const BUILD_ID = '20261221210800';
 const KEY = 'pledge-data-v7';
 const REG_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר","ניסן","אייר","סיוון","תמוז","אב","אלול"];
 const LEAP_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר א'","אדר ב'","ניסן","אייר","סיוון","תמוז","אב","אלול"];
@@ -2581,5 +2707,65 @@ applyA11y();
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addQuick);else addQuick();
 })();
 </script>
-</body>
+
+<script>
+(function(){
+ var themes=[
+  {id:'navy-gold',name:'כחול לילה וזהב',sub:'יוקרתי קלאסי',color:'#123C8C',mode:'light',bg:'linear-gradient(135deg,#0B2A66,#123C8C)'},
+  {id:'cream',name:'שמנת וזהב',sub:'חם ורגוע',color:'#8A6414',mode:'light',bg:'linear-gradient(135deg,#C9A24B,#E8D5A8)'},
+  {id:'premium-dark',name:'כהה פרימיום',sub:'שחור וזהב',color:'#123C8C',mode:'dark',bg:'linear-gradient(135deg,#05070D,#1B2440)'},
+  {id:'emerald',name:'ירוק עמוק',sub:'מכובד',color:'#0B5C46',mode:'light',bg:'linear-gradient(135deg,#063B2E,#0B5C46)'},
+  {id:'bordeaux',name:'בורדו וזהב',sub:'עשיר וחגיגי',color:'#7A1E33',mode:'light',bg:'linear-gradient(135deg,#4A0E1C,#7A1E33)'}
+ ];
+ function applyPreset(id){document.documentElement.dataset.preset=id||'navy-gold';
+  document.querySelectorAll('.theme-card').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.theme===id?'true':'false')});}
+ function build(){
+  var sec=document.getElementById('lookSection'); if(!sec||document.querySelector('.theme-picker'))return;
+  var title=document.createElement('h3');title.textContent='ערכת נושא';title.style.margin='18px 0 4px';
+  var hint=document.createElement('p');hint.className='hint';hint.textContent='הבחירה נשמרת בחשבון שלך ועוברת איתך בין מכשירים.';
+  var picker=document.createElement('div');picker.className='theme-picker';
+  themes.forEach(function(th){var b=document.createElement('button');b.type='button';b.className='theme-card';b.dataset.theme=th.id;b.style.background=th.bg;
+   b.innerHTML='<span>'+th.name+'</span><small>'+th.sub+'</small>';
+   b.addEventListener('click',function(){try{look.theme=th.id;look.color=th.color;look.mode=th.mode;lookHSV=null;lookChanged(true);}catch(e){}applyPreset(th.id);});
+   picker.appendChild(b);});
+  sec.appendChild(title);sec.appendChild(hint);sec.appendChild(picker);
+  var current='navy-gold';try{current=(data&&data.look&&data.look.theme)||look.theme||current;}catch(e){}
+  applyPreset(current);
+ }
+ var iv=setInterval(function(){if(document.getElementById('lookSection')){build();if(document.querySelector('.theme-picker'))clearInterval(iv);}},600);
+ setTimeout(function(){clearInterval(iv);build();},15000);
+})();
+</script>
+
+<script>
+(function(){
+ function greet(){
+  var profile=document.getElementById('page-profile');
+  if(!profile||document.querySelector('.hero-greeting'))return;
+  var h=new Date().getHours();
+  var hello=h<12?'בוקר טוב':(h<18?'צהריים טובים':'ערב טוב');
+  var name='';try{name=(data&&data.name)||'';}catch(e){}
+  var el=document.createElement('div');el.className='hero-greeting';
+  el.innerHTML='<div class="hello">'+hello+(name?', '+name:'')+'</div><div class="sub">ההתחייבות שלך ללימוד ולצדקה, במקום אחד</div>';
+  profile.insertBefore(el,profile.firstChild);
+ }
+ var iv=setInterval(function(){greet();if(document.querySelector('.hero-greeting'))clearInterval(iv);},600);
+ setTimeout(function(){clearInterval(iv);greet();},15000);
+})();
+</script>
+<script>
+(function(){
+ function setup(){
+  document.querySelectorAll('#page-profile section').forEach(function(sec){
+   if(sec.dataset.collapsible)return;
+   var h=sec.querySelector(':scope > h2'); if(!h)return;
+   sec.dataset.collapsible='1'; sec.classList.add('collapsed');
+   var b=document.createElement('button');b.type='button';b.className='collapse-btn';b.textContent='▾';b.setAttribute('aria-label','פתח או סגור');b.setAttribute('aria-expanded','false');
+   h.appendChild(b);
+   h.addEventListener('click',function(){var c=sec.classList.toggle('collapsed');b.textContent=c?'▾':'▴';b.setAttribute('aria-expanded',String(!c));});
+  });
+ }
+ var iv=setInterval(setup,700); setTimeout(function(){clearInterval(iv);setup();},15000);
+})();
+</script></body>
 </html>
