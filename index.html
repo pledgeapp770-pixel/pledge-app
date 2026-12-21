@@ -464,6 +464,12 @@ html[data-preset="navy-gold"],html[data-preset="premium-dark"]{--brand:#123C8C!i
 #soForm .row>*{min-width:0!important;width:auto!important;max-width:none!important;margin:0!important}
 #soForm input,#soForm select{width:100%!important;box-sizing:border-box;height:52px}
 #soRecipient{grid-column:1/-1}
+</style><style id="so-fields-fix2">
+#soForm .row{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px!important}
+#soForm .field{flex:none!important;min-width:0!important;max-width:none!important;width:auto!important}
+#soForm input,#soForm select{display:block;width:100%!important;min-width:0!important;box-sizing:border-box!important}
+#soDate{font-size:.95rem}
+.hebline{display:block;margin-top:6px}
 </style></head>
 <body>
 <div id="authGate" class="auth-wrap">
@@ -888,7 +894,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let currentUserId = null;
 
-const BUILD_ID = '20261221210800';
+const BUILD_ID = '20261221211000';
 const KEY = 'pledge-data-v7';
 const REG_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר","ניסן","אייר","סיוון","תמוז","אב","אלול"];
 const LEAP_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר א'","אדר ב'","ניסן","אייר","סיוון","תמוז","אב","אלול"];
