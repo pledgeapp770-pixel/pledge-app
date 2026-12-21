@@ -503,6 +503,9 @@ input[type="date"]{-webkit-appearance:none;appearance:none;max-width:100%!import
 .auth-card p{text-align:center}
 .auth-card label{text-align:start}
 .auth-card input{height:54px}
+</style><style id="auth-big">
+#authGate h1,#authGate h2,.auth-card h1,.auth-card h2{font-size:2.2rem!important;text-align:center!important;margin:14px auto 6px!important;width:100%}
+#authGate p,.auth-card p{text-align:center!important}
 </style></head>
 <body>
 <div id="authGate" class="auth-wrap">
@@ -925,7 +928,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let currentUserId = null;
 
-const BUILD_ID = '20261221214000';
+const BUILD_ID = '20261221214400';
 const KEY = 'pledge-data-v7';
 const REG_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר","ניסן","אייר","סיוון","תמוז","אב","אלול"];
 const LEAP_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר א'","אדר ב'","ניסן","אייר","סיוון","תמוז","אב","אלול"];
