@@ -930,7 +930,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let currentUserId = null;
 
-const BUILD_ID = '20261221212300';
+const BUILD_ID = '20261221212400';
 const KEY = 'pledge-data-v7';
 const REG_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר","ניסן","אייר","סיוון","תמוז","אב","אלול"];
 const LEAP_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר א'","אדר ב'","ניסן","אייר","סיוון","תמוז","אב","אלול"];
@@ -2811,5 +2811,7 @@ applyA11y();
 })();
 </script><script>
 document.addEventListener('click',function(e){var h=e.target.closest('#page-profile section>h2');if(!h)return;var sec=h.parentElement;setTimeout(function(){if(sec.classList.contains('collapsed'))return;Array.prototype.forEach.call(sec.children,function(el,i){if(el===h)return;el.animate([{opacity:0,transform:'translateY(-16px)'},{opacity:1,transform:'none'}],{duration:450,delay:i*70,easing:'ease-out',fill:'both'});});},30);},true);
+</script><script>
+document.addEventListener('click',function(e){var h=e.target.closest('#page-profile section>h2');if(!h)return;var sec=h.parentElement;var from=sec.offsetHeight;requestAnimationFrame(function(){var to=sec.scrollHeight;sec.style.overflow='hidden';var a=sec.animate([{height:from+'px'},{height:to+'px'}],{duration:500,easing:'ease-in-out'});a.onfinish=function(){sec.style.overflow=''};});},true);
 </script></body>
 </html>
