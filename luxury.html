@@ -416,6 +416,10 @@ h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#C9A227,
 .hero-greeting .sub{color:#5A6B86}
 html.dark .hero-greeting .hello{color:#F2F5FC}
 html.dark .hero-greeting .sub{color:#A9B7D4}
+</style><style id="profile-collapsible">
+#page-profile section.collapsed>*:not(h2){display:none!important}
+#page-profile section>h2{cursor:pointer}
+#page-profile .collapse-btn{margin-inline-start:auto;background:none;border:none;font-size:1.1rem;color:#8A6414;cursor:pointer;padding:6px}
 </style></head>
 <body>
 <div id="authGate" class="auth-wrap">
@@ -2698,5 +2702,19 @@ applyA11y();
  setTimeout(function(){clearInterval(iv);greet();},15000);
 })();
 </script>
-</body>
+<script>
+(function(){
+ function setup(){
+  document.querySelectorAll('#page-profile section').forEach(function(sec){
+   if(sec.dataset.collapsible)return;
+   var h=sec.querySelector(':scope > h2'); if(!h)return;
+   sec.dataset.collapsible='1'; sec.classList.add('collapsed');
+   var b=document.createElement('button');b.type='button';b.className='collapse-btn';b.textContent='▾';b.setAttribute('aria-label','פתח או סגור');b.setAttribute('aria-expanded','false');
+   h.appendChild(b);
+   h.addEventListener('click',function(){var c=sec.classList.toggle('collapsed');b.textContent=c?'▾':'▴';b.setAttribute('aria-expanded',String(!c));});
+  });
+ }
+ var iv=setInterval(setup,700); setTimeout(function(){clearInterval(iv);setup();},15000);
+})();
+</script></body>
 </html>
