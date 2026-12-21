@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B2A66">
+<title>Pledge | עיצוב חדש לבדיקה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4F6FA; --surface:#FFFFFF; --surface-2:#EEF2F9;
+    --ink:#0B1B3A; --ink-2:#3D4E6B; --ink-dim:#64748F;
+    --brand:#123C8C; --brand-deep:#0B2A66; --brand-tint:#E8EEFB;
+    --gold:#B97E0E; --gold-tint:#FBF1DC;
+    --green:#137547; --green-tint:#E3F2E9;
+    --line:#E1E7F2; --focus:#2F6BFF;
+    --radius:18px; --radius-sm:12px;
+    --shadow:0 1px 2px rgba(11,27,58,.05),0 8px 24px rgba(11,27,58,.06);
+    --nav-h:72px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Heebo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:var(--bg); color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:8px}
+  .app{max-width:480px;margin:0 auto;min-height:100dvh;background:var(--bg);position:relative}
+  @media(min-width:560px){.app{box-shadow:0 0 0 1px var(--line),0 24px 60px rgba(11,27,58,.12)}}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);
+    border-bottom:1px solid var(--line);
+    padding:calc(10px + env(safe-area-inset-top)) 20px 12px;
+    display:flex;align-items:center;gap:12px;
+  }
+  .logo{
+    width:42px;height:42px;border-radius:12px;background:var(--brand-deep);
+    color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;flex:none;
+  }
+  .head-text{flex:1;min-width:0}
+  .head-text .hello{font-size:13px;color:var(--ink-dim);font-weight:500}
+  .head-text h1{font-size:19px;font-weight:800;line-height:1.2}
+  .icon-btn{
+    width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+    background:var(--surface-2);color:var(--ink-2);flex:none;position:relative;
+  }
+  .icon-btn:active{background:var(--brand-tint)}
+  .badge{
+    position:absolute;top:8px;inset-inline-start:9px;width:9px;height:9px;
+    border-radius:50%;background:#D92D20;border:2px solid #fff;
+  }
+  svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+  main{padding:18px 20px calc(var(--nav-h) + 28px + env(safe-area-inset-bottom))}
+  .preview-pill{
+    display:inline-flex;align-items:center;gap:6px;background:var(--gold-tint);
+    color:#7A5507;font-size:12.5px;font-weight:700;border-radius:999px;
+    padding:5px 12px;margin-bottom:14px;
+  }
+
+  /* Summary card */
+  .summary{
+    background:var(--brand-deep);color:#fff;border-radius:22px;
+    padding:22px 22px 20px;box-shadow:var(--shadow);
+  }
+  .summary .label{font-size:13.5px;color:#B9C8E8;font-weight:600}
+  .summary .big{font-size:34px;font-weight:800;line-height:1.15;margin:4px 0 2px}
+  .summary .sub{font-size:14px;color:#D6E0F5}
+  .progress{height:8px;border-radius:99px;background:rgba(255,255,255,.22);margin:16px 0 8px;overflow:hidden}
+  .progress>i{display:block;height:100%;border-radius:99px;background:#F2B33D;transition:width .45s ease}
+  .summary .meta{display:flex;justify-content:space-between;font-size:13px;color:#B9C8E8;font-weight:600}
+  .summary .meta b{color:#fff}
+  .segments{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:4px;
+    background:rgba(255,255,255,.14);border-radius:12px;padding:4px;margin-top:16px;
+  }
+  .segments button{
+    min-height:40px;border-radius:9px;color:#D6E0F5;font-weight:700;font-size:14px;
+  }
+  .segments button[aria-selected="true"]{background:#fff;color:var(--brand-deep)}
+
+  /* Quick actions */
+  .section-title{font-size:17px;font-weight:800;margin:26px 0 12px}
+  .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .quick button{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px 4px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;
+    font-size:13px;font-weight:700;color:var(--ink-2);min-height:88px;box-shadow:var(--shadow);
+  }
+  .quick button:active{background:var(--brand-tint)}
+  .quick .q-ic{
+    width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+    background:var(--brand-tint);color:var(--brand);
+  }
+  .quick button.primary .q-ic{background:var(--brand);color:#fff}
+  .quick button.gold .q-ic{background:var(--gold-tint);color:var(--gold)}
+
+  /* List rows */
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .row{
+    display:flex;align-items:center;gap:13px;width:100%;text-align:start;
+    padding:15px 16px;min-height:72px;background:var(--surface);
+  }
+  .row + .row{border-top:1px solid var(--line)}
+  .row:active{background:var(--surface-2)}
+  .row .r-ic{
+    width:44px;height:44px;border-radius:13px;flex:none;display:grid;place-items:center;
+    background:var(--brand-tint);color:var(--brand);
+  }
+  .row .r-ic.gold{background:var(--gold-tint);color:var(--gold)}
+  .row .r-main{flex:1;min-width:0}
+  .row .r-title{font-weight:700;font-size:15.5px}
+  .row .r-sub{font-size:13px;color:var(--ink-dim);margin-top:1px}
+  .row.done .r-title{color:var(--ink-dim);text-decoration:line-through;text-decoration-thickness:1.5px}
+  .chip{
+    flex:none;font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;
+    background:var(--surface-2);color:var(--ink-2);
+  }
+  .chip.ok{background:var(--green-tint);color:var(--green)}
+  .chip.wait{background:var(--gold-tint);color:#7A5507}
+  .check{
+    flex:none;width:28px;height:28px;border-radius:50%;border:2px solid #C4CFE2;
+    display:grid;place-items:center;color:#fff;background:#fff;
+  }
+  .check svg{width:16px;height:16px;stroke-width:2.6;opacity:0}
+  .row.done .check{background:var(--green);border-color:var(--green)}
+  .row.done .check svg{opacity:1}
+
+  .insight{
+    display:flex;gap:13px;align-items:center;background:var(--surface);
+    border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);
+  }
+  .insight .flame{
+    width:46px;height:46px;border-radius:14px;background:var(--gold-tint);
+    display:grid;place-items:center;font-size:23px;flex:none;
+  }
+  .insight b{font-size:15.5px}
+  .insight p{font-size:13.5px;color:var(--ink-dim);margin-top:1px}
+
+  /* Bottom navigation */
+  nav{
+    position:fixed;bottom:0;inset-inline:0;z-index:20;
+    background:rgba(255,255,255,.98);border-top:1px solid var(--line);
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .nav-inner{
+    max-width:480px;margin:0 auto;height:var(--nav-h);
+    display:grid;grid-template-columns:repeat(5,1fr);align-items:stretch;
+  }
+  .nav-inner button{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    font-size:12px;font-weight:700;color:var(--ink-dim);min-height:56px;
+  }
+  .nav-inner button[aria-current="page"]{color:var(--brand)}
+  .nav-inner .plus{
+    width:52px;height:52px;border-radius:50%;background:var(--brand);color:#fff;
+    display:grid;place-items:center;margin-top:-22px;align-self:center;
+    box-shadow:0 8px 20px rgba(18,60,140,.35);border:4px solid var(--bg);
+  }
+  .nav-inner .plus svg{width:26px;height:26px;stroke-width:2.4}
+  .nav-add{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;font-size:12px;font-weight:700;color:var(--ink-dim)}
+
+  /* Confirmation sheet */
+  .scrim{
+    position:fixed;inset:0;background:rgba(11,27,58,.48);z-index:40;
+    display:none;align-items:flex-end;justify-content:center;
+  }
+  .scrim.open{display:flex}
+  .sheet{
+    background:#fff;width:100%;max-width:480px;border-radius:24px 24px 0 0;
+    padding:14px 22px calc(22px + env(safe-area-inset-bottom));
+  }
+  .grab{width:44px;height:5px;border-radius:99px;background:#D6DEEC;margin:0 auto 16px}
+  .sheet h2{font-size:20px;font-weight:800}
+  .sheet p{color:var(--ink-2);font-size:14.5px;margin:6px 0 16px;line-height:1.55}
+  .amounts{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:18px}
+  .amounts button{
+    min-height:50px;border:1.5px solid var(--line);border-radius:13px;
+    font-weight:800;font-size:16px;background:#fff;
+  }
+  .amounts button[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-tint);color:var(--brand-deep)}
+  .cta{
+    width:100%;min-height:54px;border-radius:15px;background:var(--brand);
+    color:#fff;font-weight:800;font-size:16.5px;
+  }
+  .cta:active{background:var(--brand-deep)}
+  .ghost{width:100%;min-height:50px;font-weight:700;color:var(--ink-2);margin-top:6px}
+
+  .toast{
+    position:fixed;bottom:calc(var(--nav-h) + 18px + env(safe-area-inset-bottom));
+    inset-inline:20px;max-width:440px;margin:0 auto;z-index:50;
+    background:var(--ink);color:#fff;border-radius:14px;padding:14px 18px;
+    font-weight:700;font-size:14.5px;text-align:center;box-shadow:var(--shadow);
+    opacity:0;transform:translateY(8px);pointer-events:none;transition:.3s ease;
+  }
+  .toast.show{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo" aria-hidden="true">P</div>
+    <div class="head-text">
+      <div class="hello">ערב טוב</div>
+      <h1>Pledge · התחייבות ללימוד וצדקה</h1>
+    </div>
+    <button class="icon-btn" aria-label="התראות">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>
+      <span class="badge" aria-hidden="true"></span>
+    </button>
+    <button class="icon-btn" aria-label="הגדרות">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <span class="preview-pill">גרסת עיצוב חדשה לבדיקה · הקובץ הקיים לא השתנה</span>
+
+    <section class="summary" aria-label="סיכום ההתחייבויות">
+      <div class="label" id="sumLabel">ההתחייבות של היום</div>
+      <div class="big" id="sumBig">45 דקות לימוד</div>
+      <div class="sub" id="sumSub">וצדקה בסך ₪18</div>
+      <div class="progress" role="progressbar" aria-label="התקדמות" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" id="barWrap">
+        <i id="bar" style="width:50%"></i>
+      </div>
+      <div class="meta"><span>הושלמו <b id="doneCount">1 מתוך 2</b></span><span id="pct">50%</span></div>
+      <div class="segments" role="tablist" aria-label="טווח זמן">
+        <button role="tab" aria-selected="true" data-range="today">היום</button>
+        <button role="tab" aria-selected="false" data-range="week">השבוע</button>
+        <button role="tab" aria-selected="false" data-range="month">החודש</button>
+      </div>
+    </section>
+
+    <h2 class="section-title">פעולות מהירות</h2>
+    <div class="quick">
+      <button class="primary" id="qaNew">
+        <span class="q-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+        התחייבות חדשה
+      </button>
+      <button id="qaStudy">
+        <span class="q-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
+        התחל לימוד
+      </button>
+      <button class="gold" id="qaGive">
+        <span class="q-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.3A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8.5 2.7c0 6.1-8.5 11.2-8.5 11.2Z"/></svg></span>
+        תרומה
+      </button>
+      <button id="qaRemind">
+        <span class="q-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span>
+        תזכורת
+      </button>
+    </div>
+
+    <h2 class="section-title">ההתחייבויות שלי</h2>
+    <div class="card" id="list">
+      <button class="row done" aria-pressed="true">
+        <span class="r-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
+        <span class="r-main">
+          <span class="r-title">לימוד גמרא · 45 דקות</span>
+          <span class="r-sub">היום ב־06:30 · מסכת ברכות</span>
+        </span>
+        <span class="chip ok">הושלם</span>
+        <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></svg></span>
+      </button>
+      <button class="row" aria-pressed="false">
+        <span class="r-ic gold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.3A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8.5 2.7c0 6.1-8.5 11.2-8.5 11.2Z"/></svg></span>
+        <span class="r-main">
+          <span class="r-title">צדקה יומית · ₪18</span>
+          <span class="r-sub">לפני תפילת מנחה</span>
+        </span>
+        <span class="chip wait">ממתין</span>
+        <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></svg></span>
+      </button>
+      <button class="row" aria-pressed="false">
+        <span class="r-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7c2-1.6 4.5-2 7-2s5 .4 7 2v13c-2-1.6-4.5-2-7-2s-5 .4-7 2V7Z"/></svg></span>
+        <span class="r-main">
+          <span class="r-title">פרק תהילים</span>
+          <span class="r-sub">בערב · פרק כ״ג</span>
+        </span>
+        <span class="chip">מתוכנן</span>
+        <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></svg></span>
+      </button>
+    </div>
+
+    <h2 class="section-title">הרצף שלך</h2>
+    <div class="insight">
+      <div class="flame" aria-hidden="true">🔥</div>
+      <div>
+        <b>6 ימים ברצף</b>
+        <p>עוד יום אחד ותשלים שבוע מלא של התחייבויות.</p>
+      </div>
+    </div>
+  </main>
+
+  <nav aria-label="ניווט ראשי">
+    <div class="nav-inner">
+      <button aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10.5 8.5-7 8.5 7V20a1.5 1.5 0 0 1-1.5 1.5h-14A1.5 1.5 0 0 1 3.5 20V10.5Z"/><path d="M9.5 21.5v-7h5v7"/></svg>
+        בית
+      </button>
+      <button>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+        לימוד
+      </button>
+      <div class="nav-add">
+        <button class="plus" id="navPlus" aria-label="התחייבות חדשה">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        חדש
+      </div>
+      <button id="navGive">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.3A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8.5 2.7c0 6.1-8.5 11.2-8.5 11.2Z"/></svg>
+        צדקה
+      </button>
+      <button>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        עוד
+      </button>
+    </div>
+  </nav>
+</div>
+
+<div class="scrim" id="scrim" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet">
+    <div class="grab" aria-hidden="true"></div>
+    <h2 id="sheetTitle">תרומה לצדקה</h2>
+    <p>בחר סכום. לפני האישור הסופי יוצגו לך הסכום, התאריך והיעד, בלי הפתעות.</p>
+    <div class="amounts" id="amounts">
+      <button aria-pressed="false">₪10</button>
+      <button aria-pressed="true">₪18</button>
+      <button aria-pressed="false">₪36</button>
+      <button aria-pressed="false">₪50</button>
+    </div>
+    <button class="cta" id="confirmGive">אישור תרומה של ₪18</button>
+    <button class="ghost" id="cancelGive">ביטול</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  const toastEl=$("#toast"); let toastTimer;
+  function toast(msg){
+    toastEl.textContent=msg; toastEl.classList.add("show");
+    clearTimeout(toastTimer); toastTimer=setTimeout(()=>toastEl.classList.remove("show"),3200);
+  }
+
+  /* Summary ranges */
+  const ranges={
+    today:{label:"ההתחייבות של היום",big:"45 דקות לימוד",sub:"וצדקה בסך ₪18",pct:50,done:"1 מתוך 2"},
+    week:{label:"ההתחייבות של השבוע",big:"5 שעות לימוד",sub:"וצדקה בסך ₪126",pct:71,done:"10 מתוך 14"},
+    month:{label:"ההתחייבות של החודש",big:"21 שעות לימוד",sub:"וצדקה בסך ₪540",pct:83,done:"50 מתוך 60"}
+  };
+  $$(".segments button").forEach(btn=>btn.addEventListener("click",()=>{
+    $$(".segments button").forEach(b=>b.setAttribute("aria-selected",b===btn?"true":"false"));
+    const r=ranges[btn.dataset.range];
+    $("#sumLabel").textContent=r.label; $("#sumBig").textContent=r.big;
+    $("#sumSub").textContent=r.sub; $("#doneCount").textContent=r.done;
+    $("#pct").textContent=r.pct+"%"; $("#bar").style.width=r.pct+"%";
+    $("#barWrap").setAttribute("aria-valuenow",r.pct);
+  }));
+
+  /* Toggle commitments */
+  $$("#list .row").forEach(row=>row.addEventListener("click",()=>{
+    const done=row.classList.toggle("done");
+    row.setAttribute("aria-pressed",done?"true":"false");
+    const chip=row.querySelector(".chip");
+    chip.textContent=done?"הושלם":"ממתין";
+    chip.className="chip"+(done?" ok":" wait");
+    if(done) toast("כל הכבוד, ההתחייבות סומנה כהושלמה ✓");
+  }));
+
+  /* Donation sheet */
+  const scrim=$("#scrim");
+  const openSheet=()=>scrim.classList.add("open");
+  const closeSheet=()=>scrim.classList.remove("open");
+  $("#qaGive").addEventListener("click",openSheet);
+  $("#navGive").addEventListener("click",openSheet);
+  $("#cancelGive").addEventListener("click",closeSheet);
+  scrim.addEventListener("click",e=>{if(e.target===scrim)closeSheet();});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet();});
+  let amount="₪18";
+  $$("#amounts button").forEach(btn=>btn.addEventListener("click",()=>{
+    $$("#amounts button").forEach(b=>b.setAttribute("aria-pressed",b===btn?"true":"false"));
+    amount=btn.textContent.trim();
+    $("#confirmGive").textContent="אישור תרומה של "+amount;
+  }));
+  $("#confirmGive").addEventListener("click",()=>{
+    closeSheet(); toast("התרומה של "+amount+" נרשמה. תודה רבה!");
+  });
+
+  /* Quick actions */
+  const soon=msg=>()=>toast(msg);
+  $("#qaNew").addEventListener("click",soon("כאן תיפתח יצירת התחייבות חדשה"));
+  $("#navPlus").addEventListener("click",soon("כאן תיפתח יצירת התחייבות חדשה"));
+  $("#qaStudy").addEventListener("click",soon("טיימר הלימוד יתחיל כאן"));
+  $("#qaRemind").addEventListener("click",soon("כאן תוגדר תזכורת יומית"));
+</script>
+</body>
+</html>
