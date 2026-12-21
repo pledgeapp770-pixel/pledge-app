@@ -484,6 +484,12 @@ html[data-preset="navy-gold"],html[data-preset="premium-dark"]{--brand:#123C8C!i
 #page-profile .collapse-btn{transition:transform .35s ease;display:inline-block}
 #page-profile section:not(.collapsed) .collapse-btn{transform:rotate(180deg)}
 @media (prefers-reduced-motion:reduce){#page-profile section:not(.collapsed)>*:not(h2){animation:none}}
+</style><style id="so-rebuilt">
+.so-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.so-grid .field{min-width:0;max-width:none!important;margin:0!important}
+.so-grid .so-full{grid-column:1/-1}
+.so-grid .so-months{grid-column:1/-1;width:45%;max-width:160px}
+.so-grid input,.so-grid select{width:100%!important;min-width:0;box-sizing:border-box;height:52px}
 </style></head>
 <body>
 <div id="authGate" class="auth-wrap">
@@ -766,20 +772,18 @@ html[data-preset="navy-gold"],html[data-preset="premium-dark"]{--brand:#123C8C!i
       <div id="soList"></div>
       <button type="button" class="secondary so-toggle" id="soToggle" aria-expanded="false" aria-controls="soForm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="so_new">הוראת קבע חדשה</span></button>
       <div id="soForm" hidden>
-        <div class="row">
-          <div class="field"><label for="soAmount" data-i18n="label_amount">סכום</label><input type="number" id="soAmount" min="0" step="any" placeholder="0"></div>
-          <div class="field" style="max-width:90px;"><label for="soCurrency" data-i18n="label_currency">מטבע</label><select id="soCurrency"></select></div>
-        </div>
-        <div class="field" style="margin-bottom:12px;"><label for="soRecipient" data-i18n="label_recipient">למי ניתן</label><input type="text" id="soRecipient" data-i18n-ph="ph_recipient" placeholder="לדוגמה: קופת עניי העיר"></div>
-        <div class="row">
-          <div class="field"><label for="soDate" data-i18n="so_first_date">תאריך התרומה הראשונה</label><input type="date" id="soDate"><span class="hebline" id="soHeb"></span></div>
-          <div class="field" style="max-width:130px;"><label for="soMonths" data-i18n="so_months">מספר חודשים</label><input type="number" id="soMonths" min="1" max="60" value="12" inputmode="numeric"></div>
-        </div>
-        <p class="dayline" id="soPreview"></p>
-        <p class="auth-error" id="soError" role="alert"></p>
-        <div class="btnrow"><button type="button" id="soSave" data-i18n="so_save">שמור הוראת קבע</button><button type="button" class="secondary" id="soCancelForm" data-i18n="btn_cancel">ביטול</button></div>
-      </div>
-    </section>
+<div class="so-grid">
+<div class="field"><label for="soAmount" data-i18n="label_amount">סכום</label><input type="number" id="soAmount" min="0" step="any" placeholder="0"></div>
+<div class="field"><label for="soCurrency" data-i18n="label_currency">מטבע</label><select id="soCurrency"></select></div>
+<div class="field so-full"><label for="soRecipient" data-i18n="label_recipient">למי ניתן</label><input type="text" id="soRecipient" data-i18n-ph="ph_recipient" placeholder="לדוגמה: קופת עניי העיר"></div>
+<div class="field so-months"><label for="soMonths" data-i18n="so_months">מספר חודשים</label><input type="number" id="soMonths" min="1" max="60" value="12" inputmode="numeric"></div>
+<div class="field so-full"><label for="soDate" data-i18n="so_first_date">תאריך התרומה הראשונה</label><input type="date" id="soDate"><span class="hebline" id="soHeb"></span></div>
+</div>
+<p class="dayline" id="soPreview"></p>
+<p class="auth-error" id="soError" role="alert"></p>
+<div class="btnrow"><button type="button" id="soSave" data-i18n="so_save">שמור הוראת קבע</button><button type="button" class="secondary" id="soCancelForm" data-i18n="btn_cancel">ביטול</button></div>
+</div>
+</section>
 
     <section>
       <h2 data-i18n="year_charity_title">סיכום שנתי — צדקה</h2>
@@ -908,7 +912,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let currentUserId = null;
 
-const BUILD_ID = '20261221211300';
+const BUILD_ID = '20261221211500';
 const KEY = 'pledge-data-v7';
 const REG_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר","ניסן","אייר","סיוון","תמוז","אב","אלול"];
 const LEAP_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר א'","אדר ב'","ניסן","אייר","סיוון","תמוז","אב","אלול"];
