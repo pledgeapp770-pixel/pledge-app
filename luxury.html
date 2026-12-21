@@ -426,6 +426,10 @@ html.dark .hero-greeting .sub{color:#A9B7D4}
 #gsOpenLink{display:flex;align-items:center;justify-content:center}
 </style><style id="mail-chooser">
 .mail-contact{display:flex;align-items:center;justify-content:center;width:100%;padding:14px;border-radius:16px;background:linear-gradient(160deg,#132E6B,#0B1B3A);color:#F6E7BC;text-decoration:none;font-weight:800}
+</style><style id="faq-style">
+.faq details{border-bottom:1px solid rgba(201,162,39,.35);padding:12px 2px}
+.faq summary{cursor:pointer;font-weight:800}
+.faq details p{margin:8px 0 4px;line-height:1.6}
 </style></head>
 <body>
 <div id="authGate" class="auth-wrap">
@@ -758,9 +762,14 @@ html.dark .hero-greeting .sub{color:#A9B7D4}
     </section>
     <section class="faq">
       <h2 data-i18n="faq_title">שאלות נפוצות</h2>
-      <p><strong data-i18n="faq_q1">האם הנתונים שלי נשמרים באינטרנט?</strong><span data-i18n="faq_a1">לא. כל הנתונים נשמרים רק בדפדפן, במכשיר שלך בלבד.</span></p>
-      <p><strong data-i18n="faq_q2">מה קורה בשנה מעוברת?</strong><span data-i18n="faq_a2">מסמנים זאת בעמוד הפרופיל, והאפליקציה מוסיפה אוטומטית אדר א' ואדר ב'.</span></p>
-      <p><strong data-i18n="faq_q3">איך משנים שפה?</strong><span data-i18n="faq_a3">בעמוד הפרופיל, למעלה, אפשר לבחור עברית, אנגלית או ספרדית בכל רגע.</span></p>
+      <details><summary>איך מתחילים?</summary><p>בפרופיל קובעים שנה עברית, שעות לימוד חודשיות וסכום צדקה חודשי. משם הכול מתעדכן אוטומטית.</p></details>
+      <details><summary>איך רושמים לימוד?</summary><p>בעמוד לימוד מפעילים את השעון, או מוסיפים ידנית תאריך, שעות ודקות.</p></details>
+      <details><summary>איך רושמים צדקה?</summary><p>בעמוד צדקה מזינים תאריך, סכום, מטבע ולמי ניתן, ולוחצים שמור.</p></details>
+      <details><summary>מהי הוראת קבע?</summary><p>תרומה חוזרת שנרשמת אוטומטית באותו יום בכל חודש עברי, למספר החודשים שבחרת. אפשר לבטל בכל רגע; תרומות שכבר נרשמו נשארות.</p></details>
+      <details><summary>הנתונים שלי פרטיים?</summary><p>כן. הנתונים נשמרים בחשבון האישי שלך, ורק אתה רואה אותם. אפשר גם לסנכרן לגיליון Google Sheets בדרייב שלך.</p></details>
+      <details><summary>איך מסנכרנים ל־Google Sheets?</summary><p>בפרופיל פותחים סנכרון ל־Google Sheets, מתחברים לגוגל ומאשרים. הגיליון יתעדכן אוטומטית אחרי כל שינוי.</p></details>
+      <details><summary>מה קורה בשנה מעוברת?</summary><p>מסמנים שנה מעוברת בפרופיל, והאפליקציה מוסיפה אדר א׳ ואדר ב׳.</p></details>
+      <details><summary>איך משנים ערכת נושא או שפה?</summary><p>בפרופיל, במדור מראה, בוחרים ערכת נושא ומצב בהיר או כהה. הבחירה נשמרת בחשבון ועוברת בין מכשירים. שפה משנים בפרופיל.</p></details>
     </section>
   </div>
 </div>
