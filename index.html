@@ -477,14 +477,7 @@ html[data-preset="navy-gold"],html[data-preset="premium-dark"]{--brand:#123C8C!i
 </style>
 <script>
 (function(){function fix(){var m=document.getElementById('soMonths'),d=document.getElementById('soDate');if(!m||!d)return false;var mf=m.closest('.field'),df=d.closest('.field');if(mf&&df&&mf.parentNode===df.parentNode){df.parentNode.insertBefore(mf,df);}return true}var n=0,t=setInterval(function(){n++;if(fix()||n>25)clearInterval(t)},500)})();
-</script><style id="profile-animation">
-@keyframes pledgeExpand{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-#page-profile section{transition:padding .35s ease,margin .35s ease}
-#page-profile section:not(.collapsed)>*:not(h2){animation:pledgeExpand .35s ease both}
-#page-profile .collapse-btn{transition:transform .35s ease;display:inline-block}
-#page-profile section:not(.collapsed) .collapse-btn{transform:rotate(180deg)}
-@media (prefers-reduced-motion:reduce){#page-profile section:not(.collapsed)>*:not(h2){animation:none}}
-</style><style id="so-rebuilt">
+</script><style id="so-rebuilt">
 .so-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .so-grid .field{min-width:0;max-width:none!important;margin:0!important}
 .so-grid .so-full{grid-column:1/-1}
@@ -493,15 +486,6 @@ html[data-preset="navy-gold"],html[data-preset="premium-dark"]{--brand:#123C8C!i
 </style><style id="date-straight">
 input[type="date"]{-webkit-appearance:none;appearance:none;max-width:100%!important;width:100%!important;min-width:0!important;box-sizing:border-box!important;text-align:center}
 .so-grid .so-full{overflow:hidden}
-</style><style id="profile-animation-all">
-@keyframes pledgeSlide{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
-#page-profile section:not(.collapsed)>*:not(h2){animation:pledgeSlide .45s ease both}
-#page-profile section:not(.collapsed)>*:nth-child(2){animation-delay:.02s}
-#page-profile section:not(.collapsed)>*:nth-child(3){animation-delay:.07s}
-#page-profile section:not(.collapsed)>*:nth-child(4){animation-delay:.12s}
-#page-profile section:not(.collapsed)>*:nth-child(5){animation-delay:.17s}
-#page-profile section:not(.collapsed)>*:nth-child(6){animation-delay:.22s}
-#page-profile section:not(.collapsed)>*:nth-child(n+7){animation-delay:.27s}
 </style><style id="so-same-row">
 .so-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)!important}
 .so-grid>.field:nth-child(1){grid-column:1/3}
@@ -933,7 +917,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let currentUserId = null;
 
-const BUILD_ID = '20261221212900';
+const BUILD_ID = '20261221213100';
 const KEY = 'pledge-data-v7';
 const REG_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר","ניסן","אייר","סיוון","תמוז","אב","אלול"];
 const LEAP_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר א'","אדר ב'","ניסן","אייר","סיוון","תמוז","אב","אלול"];
@@ -2812,10 +2796,6 @@ applyA11y();
  }
  var iv=setInterval(setup,700); setTimeout(function(){clearInterval(iv);setup();},15000);
 })();
-</script><script>
-document.addEventListener('click',function(e){var h=e.target.closest('#page-profile section>h2');if(!h)return;var sec=h.parentElement;setTimeout(function(){if(sec.classList.contains('collapsed'))return;Array.prototype.forEach.call(sec.children,function(el,i){if(el===h)return;el.animate([{opacity:0,transform:'translateY(-16px)'},{opacity:1,transform:'none'}],{duration:450,delay:i*70,easing:'ease-out',fill:'both'});});},30);},true);
-</script><script>
-document.addEventListener('click',function(e){var h=e.target.closest('#page-profile section>h2');if(!h)return;var sec=h.parentElement;var from=sec.offsetHeight;requestAnimationFrame(function(){var to=sec.scrollHeight;sec.style.overflow='hidden';var a=sec.animate([{height:from+'px'},{height:to+'px'}],{duration:500,easing:'ease-in-out'});a.onfinish=function(){sec.style.overflow=''};});},true);
 </script><script>
 (function(){function animateProfile(){var page=document.getElementById('page-profile');if(!page||page.hidden||getComputedStyle(page).display==='none')return;var items=page.querySelectorAll(':scope > section, :scope > .hero-greeting, :scope > .quick-actions');items.forEach(function(el,i){el.animate([{opacity:0,transform:'translateY(70px)'},{opacity:1,transform:'none'}],{duration:650,delay:i*120,easing:'ease-out',fill:'both'});});}
 document.addEventListener('click',function(e){var b=e.target.closest('.navbtn');if(b)setTimeout(animateProfile,60);},true);
