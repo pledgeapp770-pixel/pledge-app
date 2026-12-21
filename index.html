@@ -508,6 +508,9 @@ input[type="date"]{-webkit-appearance:none;appearance:none;max-width:100%!import
 .so-grid>.field:nth-child(2){grid-column:3/4}
 .so-grid .so-months{grid-column:1/2!important;width:auto!important;max-width:none!important}
 .so-grid .field:has(#soDate){grid-column:2/4!important}
+</style><style id="date-align2">
+#soDate{font-size:.9rem!important;padding:0 8px!important;text-align:center!important}
+.so-grid label{white-space:nowrap}
 </style></head>
 <body>
 <div id="authGate" class="auth-wrap">
@@ -795,7 +798,7 @@ input[type="date"]{-webkit-appearance:none;appearance:none;max-width:100%!import
 <div class="field"><label for="soCurrency" data-i18n="label_currency">מטבע</label><select id="soCurrency"></select></div>
 <div class="field so-full"><label for="soRecipient" data-i18n="label_recipient">למי ניתן</label><input type="text" id="soRecipient" data-i18n-ph="ph_recipient" placeholder="לדוגמה: קופת עניי העיר"></div>
 <div class="field so-months"><label for="soMonths" data-i18n="so_months">חודשים</label><input type="number" id="soMonths" min="1" max="60" value="12" inputmode="numeric"></div>
-<div class="field so-full"><label for="soDate" data-i18n="so_first_date">תאריך התרומה הראשונה</label><input type="date" id="soDate"><span class="hebline" id="soHeb"></span></div>
+<div class="field so-full"><label for="soDate" data-i18n="so_first_date">תאריך ראשון</label><input type="date" id="soDate"><span class="hebline" id="soHeb"></span></div>
 </div>
 <p class="dayline" id="soPreview"></p>
 <p class="auth-error" id="soError" role="alert"></p>
@@ -930,7 +933,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let currentUserId = null;
 
-const BUILD_ID = '20261221212400';
+const BUILD_ID = '20261221212500';
 const KEY = 'pledge-data-v7';
 const REG_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר","ניסן","אייר","סיוון","תמוז","אב","אלול"];
 const LEAP_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר א'","אדר ב'","ניסן","אייר","סיוון","תמוז","אב","אלול"];
@@ -977,7 +980,7 @@ const I18N = {
     gs_recreate:"צור גיליון חדש", gs_recreate_confirm:"ליצור גיליון חדש בדרייב? הגיליון הישן יישאר בדרייב שלך ולא יתעדכן יותר.", gs_open:"פתח את הגיליון", gs_not_configured:"כדי לסנכרן ל-Google Sheets צריך להתחבר עם Google", gs_need_reconnect:"צריך לחבר מחדש — לחץ על 'התחבר / חבר מחדש ל-Google'", btn_save_edit:"שמור שינוי", btn_cancel:"ביטול", btn_delete:"מחק",
     years_title:"השנים שלי", years_hint:"כל שנה עברית נשמרת בנפרד, עם התחייבות, רישומים וגיליון Google משלה. אפשר לעבור בין השנים ולצפות בנתונים של שנים קודמות.", year_active:"פעילה", year_open:"פתח", year_create:"צור התחייבות לשנת", year_none_next:"שנה חדשה אפשר ליצור רק עד השנה העברית הבאה", year_confirm:"ליצור התחייבות חדשה, עם רישומים וקובץ Google חדשים, לשנת", banner_past:"אתה צופה בשנה קודמת:", banner_back:"חזרה לשנת", banner_new_year:"התחילה שנה עברית חדשה", banner_new_year_text:"אפשר ליצור התחייבות חדשה עם רישומים וקובץ חדשים. נתוני השנה הקודמת יישארו זמינים לצפייה.", banner_later:"אחר כך", toast_year_created:"נוצרה שנה חדשה", toast_year_opened:"נפתחה השנה", a11y_hidefab:"הסתר את כפתור הנגישות (יוצג כלשונית בצד, לחיצה מקפיצה אותו)",
     year_current:"השנה הנוכחית",
-    so_title:"הוראות קבע", so_hint:"תרומה חוזרת שנרשמת אוטומטית באותו יום בכל חודש עברי, למספר החודשים שתבחר.", so_new:"הוראת קבע חדשה", so_first_date:"תאריך התרומה הראשונה", so_months:"חודשים", so_will_record:"יירשמו", so_save:"שמור הוראת קבע", so_none:"עדיין אין הוראות קבע", so_next:"הבאה", so_cancel_order:"בטל הוראת קבע", so_cancelled:"בוטלה", so_done:"הושלמה", so_confirm_cancel:"לבטל את הוראת הקבע? תרומות שכבר נרשמו יישארו, והבאות לא יירשמו.", so_per_month:"לחודש", so_months_unit:"חודשים", so_badge:"הוראת קבע", so_err:"נא להזין סכום חיובי, תאריך ומספר חודשים בין 1 ל-60", toast_so_created:"הוראת הקבע נשמרה", toast_so_applied:"נרשמו תרומות מהוראת קבע", toast_so_cancelled:"הוראת הקבע בוטלה",
+    so_title:"הוראות קבע", so_hint:"תרומה חוזרת שנרשמת אוטומטית באותו יום בכל חודש עברי, למספר החודשים שתבחר.", so_new:"הוראת קבע חדשה", so_first_date:"תאריך ראשון", so_months:"חודשים", so_will_record:"יירשמו", so_save:"שמור הוראת קבע", so_none:"עדיין אין הוראות קבע", so_next:"הבאה", so_cancel_order:"בטל הוראת קבע", so_cancelled:"בוטלה", so_done:"הושלמה", so_confirm_cancel:"לבטל את הוראת הקבע? תרומות שכבר נרשמו יישארו, והבאות לא יירשמו.", so_per_month:"לחודש", so_months_unit:"חודשים", so_badge:"הוראת קבע", so_err:"נא להזין סכום חיובי, תאריך ומספר חודשים בין 1 ל-60", toast_so_created:"הוראת הקבע נשמרה", toast_so_applied:"נרשמו תרומות מהוראת קבע", toast_so_cancelled:"הוראת הקבע בוטלה",
     look_pick:"בחירת צבע",
     update_bar:"גרסה חדשה זמינה", update_now:"רענן עכשיו", update_reloading:"גרסה חדשה זמינה, מתעדכן…", heb_date_col:"תאריך עברי", greg_date_col:"תאריך לועזי",
     btn_delete_account:"מחיקת חשבון", del_title:"מחיקת חשבון לצמיתות", del_text:"הפעולה תמחק לצמיתות את החשבון שלך ואת כל הנתונים השמורים בו: פרופיל, רישומי לימוד ותרומות. אי אפשר לשחזר. גיליון Google Sheets שנוצר בדרייב שלך לא יימחק, ואפשר למחוק אותו ידנית מהדרייב.", del_type_email:"להמשך, הקלד את כתובת המייל שלך", del_confirm:"מחק את החשבון לצמיתות", del_error:"המחיקה נכשלה. נסה שוב בעוד רגע.", del_done:"החשבון נמחק",
