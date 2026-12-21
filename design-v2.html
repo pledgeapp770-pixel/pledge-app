@@ -9,197 +9,110 @@
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#F4F6FA; --surface:#FFFFFF; --surface-2:#EEF2F9;
-    --ink:#0B1B3A; --ink-2:#3D4E6B; --ink-dim:#64748F;
-    --brand:#123C8C; --brand-deep:#0B2A66; --brand-tint:#E8EEFB;
-    --gold:#B97E0E; --gold-tint:#FBF1DC;
-    --green:#137547; --green-tint:#E3F2E9;
-    --line:#E1E7F2; --focus:#2F6BFF;
-    --radius:18px; --radius-sm:12px;
-    --shadow:0 1px 2px rgba(11,27,58,.05),0 8px 24px rgba(11,27,58,.06);
-    --nav-h:72px;
+    --bg:#F4F6FA;--surface:#fff;--surface-2:#EEF2F9;--ink:#0B1B3A;--ink-2:#3D4E6B;--ink-dim:#64748F;
+    --brand:#123C8C;--brand-deep:#0B2A66;--brand-tint:#E8EEFB;--gold:#B97E0E;--gold-tint:#FBF1DC;
+    --green:#137547;--green-tint:#E3F2E9;--line:#E1E7F2;--focus:#2F6BFF;
+    --radius:18px;--shadow:0 1px 2px rgba(11,27,58,.05),0 8px 24px rgba(11,27,58,.06);--nav-h:72px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    font-family:"Heebo",system-ui,-apple-system,"Segoe UI",sans-serif;
-    background:var(--bg); color:var(--ink);
-    -webkit-font-smoothing:antialiased;
-  }
-  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
-  button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:8px}
-  .app{max-width:480px;margin:0 auto;min-height:100dvh;background:var(--bg);position:relative}
+  body{font-family:"Heebo",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+  button,input,select{font:inherit;color:inherit}
+  button{cursor:pointer;border:0;background:none}
+  button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+  .app{max-width:480px;margin:0 auto;min-height:100dvh;position:relative}
   @media(min-width:560px){.app{box-shadow:0 0 0 1px var(--line),0 24px 60px rgba(11,27,58,.12)}}
-
-  /* Header */
-  header{
-    position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);
-    border-bottom:1px solid var(--line);
-    padding:calc(10px + env(safe-area-inset-top)) 20px 12px;
-    display:flex;align-items:center;gap:12px;
-  }
-  .logo{
-    width:42px;height:42px;border-radius:12px;background:var(--brand-deep);
-    color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;flex:none;
-  }
-  .head-text{flex:1;min-width:0}
-  .head-text .hello{font-size:13px;color:var(--ink-dim);font-weight:500}
-  .head-text h1{font-size:19px;font-weight:800;line-height:1.2}
-  .icon-btn{
-    width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
-    background:var(--surface-2);color:var(--ink-2);flex:none;position:relative;
-  }
-  .icon-btn:active{background:var(--brand-tint)}
-  .badge{
-    position:absolute;top:8px;inset-inline-start:9px;width:9px;height:9px;
-    border-radius:50%;background:#D92D20;border:2px solid #fff;
-  }
   svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-
+  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);
+    padding:calc(10px + env(safe-area-inset-top)) 20px 12px;display:flex;align-items:center;gap:12px}
+  .logo{width:42px;height:42px;border-radius:12px;background:var(--brand-deep);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;flex:none}
+  .head-text{flex:1;min-width:0}.head-text .date{font-size:13px;color:var(--ink-dim);font-weight:600}
+  .head-text h1{font-size:19px;font-weight:800;line-height:1.2}
+  .icon-btn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);color:var(--ink-2);flex:none}
   main{padding:18px 20px calc(var(--nav-h) + 28px + env(safe-area-inset-bottom))}
-  .preview-pill{
-    display:inline-flex;align-items:center;gap:6px;background:var(--gold-tint);
-    color:#7A5507;font-size:12.5px;font-weight:700;border-radius:999px;
-    padding:5px 12px;margin-bottom:14px;
-  }
-
-  /* Summary card */
-  .summary{
-    background:var(--brand-deep);color:#fff;border-radius:22px;
-    padding:22px 22px 20px;box-shadow:var(--shadow);
-  }
-  .summary .label{font-size:13.5px;color:#B9C8E8;font-weight:600}
-  .summary .big{font-size:34px;font-weight:800;line-height:1.15;margin:4px 0 2px}
-  .summary .sub{font-size:14px;color:#D6E0F5}
-  .progress{height:8px;border-radius:99px;background:rgba(255,255,255,.22);margin:16px 0 8px;overflow:hidden}
-  .progress>i{display:block;height:100%;border-radius:99px;background:#F2B33D;transition:width .45s ease}
-  .summary .meta{display:flex;justify-content:space-between;font-size:13px;color:#B9C8E8;font-weight:600}
-  .summary .meta b{color:#fff}
-  .segments{
-    display:grid;grid-template-columns:repeat(3,1fr);gap:4px;
-    background:rgba(255,255,255,.14);border-radius:12px;padding:4px;margin-top:16px;
-  }
-  .segments button{
-    min-height:40px;border-radius:9px;color:#D6E0F5;font-weight:700;font-size:14px;
-  }
-  .segments button[aria-selected="true"]{background:#fff;color:var(--brand-deep)}
-
-  /* Quick actions */
-  .section-title{font-size:17px;font-weight:800;margin:26px 0 12px}
-  .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-  .quick button{
-    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-    padding:14px 4px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;
-    font-size:13px;font-weight:700;color:var(--ink-2);min-height:88px;box-shadow:var(--shadow);
-  }
-  .quick button:active{background:var(--brand-tint)}
-  .quick .q-ic{
-    width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
-    background:var(--brand-tint);color:var(--brand);
-  }
-  .quick button.primary .q-ic{background:var(--brand);color:#fff}
-  .quick button.gold .q-ic{background:var(--gold-tint);color:var(--gold)}
-
-  /* List rows */
+  .page{display:none}.page.active{display:block}
+  .preview-pill{display:inline-flex;background:var(--gold-tint);color:#7A5507;font-size:12.5px;font-weight:700;
+    border-radius:999px;padding:5px 12px;margin-bottom:14px}
+  .section-title{font-size:17px;font-weight:800;margin:26px 0 6px}
+  .section-sub{font-size:13.5px;color:var(--ink-dim);line-height:1.55;margin-bottom:12px}
   .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
-  .row{
-    display:flex;align-items:center;gap:13px;width:100%;text-align:start;
-    padding:15px 16px;min-height:72px;background:var(--surface);
-  }
-  .row + .row{border-top:1px solid var(--line)}
-  .row:active{background:var(--surface-2)}
-  .row .r-ic{
-    width:44px;height:44px;border-radius:13px;flex:none;display:grid;place-items:center;
-    background:var(--brand-tint);color:var(--brand);
-  }
-  .row .r-ic.gold{background:var(--gold-tint);color:var(--gold)}
-  .row .r-main{flex:1;min-width:0}
-  .row .r-title{font-weight:700;font-size:15.5px}
-  .row .r-sub{font-size:13px;color:var(--ink-dim);margin-top:1px}
-  .row.done .r-title{color:var(--ink-dim);text-decoration:line-through;text-decoration-thickness:1.5px}
-  .chip{
-    flex:none;font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;
-    background:var(--surface-2);color:var(--ink-2);
-  }
-  .chip.ok{background:var(--green-tint);color:var(--green)}
-  .chip.wait{background:var(--gold-tint);color:#7A5507}
-  .check{
-    flex:none;width:28px;height:28px;border-radius:50%;border:2px solid #C4CFE2;
-    display:grid;place-items:center;color:#fff;background:#fff;
-  }
-  .check svg{width:16px;height:16px;stroke-width:2.6;opacity:0}
-  .row.done .check{background:var(--green);border-color:var(--green)}
-  .row.done .check svg{opacity:1}
+  .pad{padding:18px}
 
-  .insight{
-    display:flex;gap:13px;align-items:center;background:var(--surface);
-    border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);
-  }
-  .insight .flame{
-    width:46px;height:46px;border-radius:14px;background:var(--gold-tint);
-    display:grid;place-items:center;font-size:23px;flex:none;
-  }
-  .insight b{font-size:15.5px}
-  .insight p{font-size:13.5px;color:var(--ink-dim);margin-top:1px}
+  /* Identity + metrics */
+  .identity{display:flex;align-items:center;gap:13px}
+  .avatar{width:52px;height:52px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:21px;font-weight:800;flex:none}
+  .identity .who{font-size:13px;color:var(--ink-dim);font-weight:600}
+  .identity .name{font-size:17px;font-weight:800}
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .metric{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+  .metric .m-label{font-size:13px;color:var(--ink-dim);font-weight:700;display:flex;align-items:center;gap:7px}
+  .metric .m-label .dot{width:9px;height:9px;border-radius:50%;background:var(--brand)}
+  .metric.gold .m-label .dot{background:var(--gold)}
+  .metric .m-big{font-size:25px;font-weight:800;margin:6px 0 1px}
+  .metric .m-sub{font-size:13px;color:var(--ink-dim)}
+  .pie-row{display:flex;align-items:center;gap:16px}
+  .pie{width:92px;height:92px;border-radius:50%;flex:none;display:grid;place-items:center;
+    background:conic-gradient(var(--brand) calc(var(--p)*1%),var(--surface-2) 0)}
+  .pie.gold{background:conic-gradient(var(--gold) calc(var(--p)*1%),var(--surface-2) 0)}
+  .pie i{width:66px;height:66px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:17px}
+  .pie-meta{flex:1}.pie-meta b{font-size:16px}.pie-meta p{font-size:13.5px;color:var(--ink-dim);margin-top:2px;line-height:1.5}
+  .period{font-size:13px;font-weight:800;color:var(--brand);margin:18px 2px 10px}
+  .period:first-of-type{margin-top:4px}
 
-  /* Bottom navigation */
-  nav{
-    position:fixed;bottom:0;inset-inline:0;z-index:20;
-    background:rgba(255,255,255,.98);border-top:1px solid var(--line);
-    padding-bottom:env(safe-area-inset-bottom);
-  }
-  .nav-inner{
-    max-width:480px;margin:0 auto;height:var(--nav-h);
-    display:grid;grid-template-columns:repeat(5,1fr);align-items:stretch;
-  }
-  .nav-inner button{
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-    font-size:12px;font-weight:700;color:var(--ink-dim);min-height:56px;
-  }
-  .nav-inner button[aria-current="page"]{color:var(--brand)}
-  .nav-inner .plus{
-    width:52px;height:52px;border-radius:50%;background:var(--brand);color:#fff;
-    display:grid;place-items:center;margin-top:-22px;align-self:center;
-    box-shadow:0 8px 20px rgba(18,60,140,.35);border:4px solid var(--bg);
-  }
-  .nav-inner .plus svg{width:26px;height:26px;stroke-width:2.4}
-  .nav-add{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;font-size:12px;font-weight:700;color:var(--ink-dim)}
+  /* Rows */
+  .row{display:flex;align-items:center;gap:13px;width:100%;text-align:start;padding:15px 16px;min-height:68px;background:var(--surface)}
+  .row+.row{border-top:1px solid var(--line)}
+  button.row:active{background:var(--surface-2)}
+  .r-ic{width:44px;height:44px;border-radius:13px;flex:none;display:grid;place-items:center;background:var(--brand-tint);color:var(--brand)}
+  .r-ic.gold{background:var(--gold-tint);color:var(--gold)}
+  .r-main{flex:1;min-width:0}.r-title{font-weight:700;font-size:15.5px}.r-sub{font-size:13px;color:var(--ink-dim);margin-top:1px;line-height:1.45}
+  .r-val{flex:none;font-weight:800;font-size:15px}
+  .chip{flex:none;font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;background:var(--green-tint);color:var(--green)}
+  .chev{flex:none;color:var(--ink-dim);transform:scaleX(-1)}
+  .switch{flex:none;width:52px;height:32px;border-radius:99px;background:#CBD5E6;position:relative;transition:.25s}
+  .switch::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.25s;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+  .switch[aria-checked="true"]{background:var(--brand)}
+  .switch[aria-checked="true"]::after{transform:translateX(-20px)}
 
-  /* Confirmation sheet */
-  .scrim{
-    position:fixed;inset:0;background:rgba(11,27,58,.48);z-index:40;
-    display:none;align-items:flex-end;justify-content:center;
-  }
-  .scrim.open{display:flex}
-  .sheet{
-    background:#fff;width:100%;max-width:480px;border-radius:24px 24px 0 0;
-    padding:14px 22px calc(22px + env(safe-area-inset-bottom));
-  }
-  .grab{width:44px;height:5px;border-radius:99px;background:#D6DEEC;margin:0 auto 16px}
-  .sheet h2{font-size:20px;font-weight:800}
-  .sheet p{color:var(--ink-2);font-size:14.5px;margin:6px 0 16px;line-height:1.55}
-  .amounts{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:18px}
-  .amounts button{
-    min-height:50px;border:1.5px solid var(--line);border-radius:13px;
-    font-weight:800;font-size:16px;background:#fff;
-  }
-  .amounts button[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-tint);color:var(--brand-deep)}
-  .cta{
-    width:100%;min-height:54px;border-radius:15px;background:var(--brand);
-    color:#fff;font-weight:800;font-size:16.5px;
-  }
+  .cta{width:100%;min-height:54px;border-radius:15px;background:var(--brand);color:#fff;font-weight:800;font-size:16px;margin-top:14px}
   .cta:active{background:var(--brand-deep)}
-  .ghost{width:100%;min-height:50px;font-weight:700;color:var(--ink-2);margin-top:6px}
+  .cta.secondary{background:var(--brand-tint);color:var(--brand-deep)}
+  .segments{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--surface-2);border-radius:12px;padding:4px}
+  .segments button{min-height:42px;border-radius:9px;font-weight:700;font-size:14px;color:var(--ink-2)}
+  .segments button[aria-selected="true"]{background:#fff;color:var(--brand-deep);box-shadow:0 1px 4px rgba(11,27,58,.12)}
+  .colors{display:flex;gap:12px;margin-top:16px}
+  .colors button{width:44px;height:44px;border-radius:50%;border:3px solid transparent}
+  .colors button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 3px #fff}
 
-  .toast{
-    position:fixed;bottom:calc(var(--nav-h) + 18px + env(safe-area-inset-bottom));
-    inset-inline:20px;max-width:440px;margin:0 auto;z-index:50;
-    background:var(--ink);color:#fff;border-radius:14px;padding:14px 18px;
-    font-weight:700;font-size:14.5px;text-align:center;box-shadow:var(--shadow);
-    opacity:0;transform:translateY(8px);pointer-events:none;transition:.3s ease;
-  }
+  /* Forms */
+  label.f{display:block;font-size:13.5px;font-weight:700;color:var(--ink-2);margin:14px 0 7px}
+  label.f:first-child{margin-top:0}
+  input,select{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:13px;padding:0 14px;background:#fff;font-size:16px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .timer{text-align:center;padding:24px 18px}
+  .timer .t-label{font-size:13.5px;color:var(--ink-dim);font-weight:700}
+  .timer .t-clock{font-size:52px;font-weight:800;letter-spacing:1px;font-variant-numeric:tabular-nums;margin:6px 0 4px;color:var(--brand-deep)}
+  .timer .t-sub{font-size:13.5px;color:var(--ink-dim);line-height:1.55}
+  .timer-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+  .timer-btns button{min-height:52px;border-radius:14px;font-weight:800;font-size:15.5px;background:var(--surface-2);color:var(--ink-2)}
+  .timer-btns .start{background:var(--brand);color:#fff}
+  .timer-btns .save{grid-column:1/-1;background:var(--green-tint);color:var(--green)}
+
+  details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:4px 18px}
+  details+details{margin-top:10px}
+  summary{font-weight:700;font-size:15.5px;padding:14px 0;cursor:pointer;list-style:none}
+  details p{color:var(--ink-2);font-size:14.5px;line-height:1.65;padding-bottom:16px}
+  .prose{font-size:15.5px;line-height:1.75;color:var(--ink-2)}
+  .prose b{color:var(--ink)}
+
+  nav{position:fixed;bottom:0;inset-inline:0;z-index:20;background:rgba(255,255,255,.98);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .nav-inner{max-width:480px;margin:0 auto;height:var(--nav-h);display:grid;grid-template-columns:repeat(5,1fr)}
+  .nav-inner button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;font-weight:700;color:var(--ink-dim);min-height:56px;padding:0 2px}
+  .nav-inner button[aria-current="page"]{color:var(--brand)}
+  .toast{position:fixed;bottom:calc(var(--nav-h) + 18px + env(safe-area-inset-bottom));inset-inline:20px;max-width:440px;margin:0 auto;z-index:50;
+    background:var(--ink);color:#fff;border-radius:14px;padding:14px 18px;font-weight:700;font-size:14.5px;text-align:center;
+    opacity:0;transform:translateY(8px);pointer-events:none;transition:.3s}
   .toast.show{opacity:1;transform:none}
-  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -207,200 +120,338 @@
   <header>
     <div class="logo" aria-hidden="true">P</div>
     <div class="head-text">
-      <div class="hello">ערב טוב</div>
+      <div class="date" id="hebDate">טבת תשפ״ז</div>
       <h1>Pledge · התחייבות ללימוד וצדקה</h1>
     </div>
-    <button class="icon-btn" aria-label="התראות">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>
-      <span class="badge" aria-hidden="true"></span>
-    </button>
-    <button class="icon-btn" aria-label="הגדרות">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>
+    <button class="icon-btn" aria-label="נגישות" id="a11yBtn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M4 9.5h16M12 9.5V15m0 0-3.5 6M12 15l3.5 6"/></svg>
     </button>
   </header>
 
   <main>
     <span class="preview-pill">גרסת עיצוב חדשה לבדיקה · הקובץ הקיים לא השתנה</span>
 
-    <section class="summary" aria-label="סיכום ההתחייבויות">
-      <div class="label" id="sumLabel">ההתחייבות של היום</div>
-      <div class="big" id="sumBig">45 דקות לימוד</div>
-      <div class="sub" id="sumSub">וצדקה בסך ₪18</div>
-      <div class="progress" role="progressbar" aria-label="התקדמות" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" id="barWrap">
-        <i id="bar" style="width:50%"></i>
+    <!-- ===== פרופיל ===== -->
+    <section class="page active" id="page-profile" aria-label="פרופיל">
+      <div class="card pad identity">
+        <div class="avatar" aria-hidden="true">מ</div>
+        <div>
+          <div class="who">מחובר כ</div>
+          <div class="name">Mendy</div>
+        </div>
       </div>
-      <div class="meta"><span>הושלמו <b id="doneCount">1 מתוך 2</b></span><span id="pct">50%</span></div>
-      <div class="segments" role="tablist" aria-label="טווח זמן">
-        <button role="tab" aria-selected="true" data-range="today">היום</button>
-        <button role="tab" aria-selected="false" data-range="week">השבוע</button>
-        <button role="tab" aria-selected="false" data-range="month">החודש</button>
+
+      <h2 class="section-title">המדדים שלי</h2>
+      <div class="period">היום</div>
+      <div class="metrics">
+        <div class="metric">
+          <div class="m-label"><span class="dot"></span>לימוד</div>
+          <div class="m-big">1:30</div>
+          <div class="m-sub">שעות היום</div>
+        </div>
+        <div class="metric gold">
+          <div class="m-label"><span class="dot"></span>צדקה</div>
+          <div class="m-big">₪18</div>
+          <div class="m-sub">ניתנו היום</div>
+        </div>
+      </div>
+
+      <div class="period">החודש הנוכחי</div>
+      <div class="card">
+        <div class="row">
+          <div class="pie" style="--p:62"><i>62%</i></div>
+          <div class="pie-meta"><b>לימוד החודש</b><p>12.4 מתוך 20 שעות התחייבות</p></div>
+        </div>
+        <div class="row">
+          <div class="pie gold" style="--p:75"><i>75%</i></div>
+          <div class="pie-meta"><b>צדקה החודש</b><p>₪270 מתוך ₪360 התחייבות</p></div>
+        </div>
+      </div>
+
+      <div class="period">השנה</div>
+      <div class="card">
+        <div class="row">
+          <div class="pie" style="--p:38"><i>38%</i></div>
+          <div class="pie-meta"><b>לימוד לשנה</b><p>91 מתוך 240 שעות</p></div>
+        </div>
+        <div class="row">
+          <div class="pie gold" style="--p:41"><i>41%</i></div>
+          <div class="pie-meta"><b>צדקה לשנה</b><p>₪1,770 מתוך ₪4,320</p></div>
+        </div>
+      </div>
+
+      <h2 class="section-title">השנים שלי</h2>
+      <p class="section-sub">כל שנה עברית נשמרת בנפרד, עם התחייבות, רישומים וגיליון Google משלה. אפשר לעבור בין השנים ולצפות בנתונים של שנים קודמות.</p>
+      <div class="card">
+        <button class="row">
+          <span class="r-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+          <span class="r-main"><span class="r-title">תשפ״ז</span><span class="r-sub">השנה הנוכחית</span></span>
+          <span class="chip">פעילה</span>
+        </button>
+        <button class="row">
+          <span class="r-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+          <span class="r-main"><span class="r-title">תשפ״ו</span><span class="r-sub">צפייה בנתוני השנה הקודמת</span></span>
+          <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+      <button class="cta secondary" data-soon="כאן תיפתח יצירת שנה עברית חדשה">+ שנה עברית חדשה</button>
+
+      <h2 class="section-title">הפרופיל וההתחייבות שלי</h2>
+      <p class="section-sub">נקבע פעם אחת מראש; אותה התחייבות חוזרת בכל חודש בשנה.</p>
+      <div class="card">
+        <div class="row"><span class="r-main"><span class="r-title">שנה עברית</span></span><span class="r-val">תשפ״ז</span></div>
+        <div class="row"><span class="r-main"><span class="r-title">התחייבות לימוד לחודש</span></span><span class="r-val">20 שעות</span></div>
+        <div class="row"><span class="r-main"><span class="r-title">התחייבות צדקה לחודש</span></span><span class="r-val">₪360</span></div>
+        <div class="row"><span class="r-main"><span class="r-title">מטבע ההתחייבות</span></span><span class="r-val">שקל ₪</span></div>
+        <div class="row"><span class="r-main"><span class="r-title">שפה</span></span><span class="r-val">עברית</span></div>
+      </div>
+      <button class="cta" data-soon="כאן ייפתח טופס עריכת ההתחייבות">ערוך התחייבות</button>
+
+      <h2 class="section-title">מראה האפליקציה</h2>
+      <p class="section-sub">הצבע משפיע על כל האפליקציה כולל הלוגו. הבחירה נשמרת בחשבון שלך.</p>
+      <div class="card pad">
+        <div class="segments" role="tablist" aria-label="מצב תצוגה">
+          <button role="tab" aria-selected="true">בהיר</button>
+          <button role="tab" aria-selected="false">כהה</button>
+          <button role="tab" aria-selected="false">לפי המכשיר</button>
+        </div>
+        <div class="colors" aria-label="בחירת צבע">
+          <button style="background:#123C8C" aria-pressed="true" aria-label="כחול"></button>
+          <button style="background:#137547" aria-pressed="false" aria-label="ירוק"></button>
+          <button style="background:#7C3AED" aria-pressed="false" aria-label="סגול"></button>
+          <button style="background:#B42318" aria-pressed="false" aria-label="אדום"></button>
+          <button style="background:#B97E0E" aria-pressed="false" aria-label="זהב"></button>
+        </div>
+      </div>
+
+      <h2 class="section-title">סנכרון ל־Google Sheets</h2>
+      <p class="section-sub">גיליון אחד עם שתי לשוניות (לימוד וצדקה) שנוצר בדרייב שלך ומתעדכן אוטומטית אחרי כל שינוי.</p>
+      <div class="card">
+        <div class="row">
+          <span class="r-main"><span class="r-title">עדכון אוטומטי של הגיליון</span><span class="r-sub">בדרייב שלי</span></span>
+          <button class="switch" role="switch" aria-checked="true" aria-label="עדכון אוטומטי של הגיליון"></button>
+        </div>
+        <button class="row" data-soon="כאן ייפתח הגיליון בדרייב">
+          <span class="r-main"><span class="r-title">פתח את הגיליון</span></span>
+          <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
       </div>
     </section>
 
-    <h2 class="section-title">פעולות מהירות</h2>
-    <div class="quick">
-      <button class="primary" id="qaNew">
-        <span class="q-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
-        התחייבות חדשה
-      </button>
-      <button id="qaStudy">
-        <span class="q-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
-        התחל לימוד
-      </button>
-      <button class="gold" id="qaGive">
-        <span class="q-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.3A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8.5 2.7c0 6.1-8.5 11.2-8.5 11.2Z"/></svg></span>
-        תרומה
-      </button>
-      <button id="qaRemind">
-        <span class="q-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span>
-        תזכורת
-      </button>
-    </div>
+    <!-- ===== לימוד ===== -->
+    <section class="page" id="page-study" aria-label="לימוד">
+      <div class="period">החודש הנוכחי</div>
+      <div class="card"><div class="row">
+        <div class="pie" style="--p:62"><i>62%</i></div>
+        <div class="pie-meta"><b>לימוד החודש</b><p>12.4 מתוך 20 שעות התחייבות חודשית</p></div>
+      </div></div>
 
-    <h2 class="section-title">ההתחייבויות שלי</h2>
-    <div class="card" id="list">
-      <button class="row done" aria-pressed="true">
-        <span class="r-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
-        <span class="r-main">
-          <span class="r-title">לימוד גמרא · 45 דקות</span>
-          <span class="r-sub">היום ב־06:30 · מסכת ברכות</span>
-        </span>
-        <span class="chip ok">הושלם</span>
-        <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></svg></span>
-      </button>
-      <button class="row" aria-pressed="false">
-        <span class="r-ic gold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.3A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8.5 2.7c0 6.1-8.5 11.2-8.5 11.2Z"/></svg></span>
-        <span class="r-main">
-          <span class="r-title">צדקה יומית · ₪18</span>
-          <span class="r-sub">לפני תפילת מנחה</span>
-        </span>
-        <span class="chip wait">ממתין</span>
-        <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></svg></span>
-      </button>
-      <button class="row" aria-pressed="false">
-        <span class="r-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7c2-1.6 4.5-2 7-2s5 .4 7 2v13c-2-1.6-4.5-2-7-2s-5 .4-7 2V7Z"/></svg></span>
-        <span class="r-main">
-          <span class="r-title">פרק תהילים</span>
-          <span class="r-sub">בערב · פרק כ״ג</span>
-        </span>
-        <span class="chip">מתוכנן</span>
-        <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></svg></span>
-      </button>
-    </div>
-
-    <h2 class="section-title">הרצף שלך</h2>
-    <div class="insight">
-      <div class="flame" aria-hidden="true">🔥</div>
-      <div>
-        <b>6 ימים ברצף</b>
-        <p>עוד יום אחד ותשלים שבוע מלא של התחייבויות.</p>
+      <h2 class="section-title">טיימר לימוד</h2>
+      <p class="section-sub">מתעדכן ישירות תוך כדי הלימוד — לוחצים התחל, ובסיום שומרים לרישום.</p>
+      <div class="card timer">
+        <div class="t-label">זמן הלימוד הנוכחי</div>
+        <div class="t-clock" id="clock">00:00:00</div>
+        <div class="t-sub">השמירה מתבצעת לחודש שנבחר למטה</div>
+        <div class="timer-btns">
+          <button class="start" id="tStart">התחל</button>
+          <button id="tPause">עצור זמנית</button>
+          <button id="tReset">איפוס</button>
+          <button id="tSave" class="save">שמור לרישום</button>
+        </div>
       </div>
-    </div>
+
+      <h2 class="section-title">עדכון לימוד בפועל</h2>
+      <div class="card pad">
+        <label class="f" for="studyDate">תאריך</label>
+        <input type="date" id="studyDate">
+        <div class="grid2">
+          <div><label class="f" for="studyH">שעות</label><input type="number" id="studyH" min="0" inputmode="numeric" placeholder="1"></div>
+          <div><label class="f" for="studyM">דקות</label><input type="number" id="studyM" min="0" max="59" inputmode="numeric" placeholder="30"></div>
+        </div>
+        <button class="cta" id="addStudy">הוסף רישום</button>
+      </div>
+
+      <h2 class="section-title">רשימת לימוד</h2>
+      <div class="card" id="studyList">
+        <div class="row"><span class="r-main"><span class="r-title">היום</span><span class="r-sub">טבת תשפ״ז</span></span><span class="r-val">1:30</span></div>
+        <div class="row"><span class="r-main"><span class="r-title">אתמול</span><span class="r-sub">טבת תשפ״ז</span></span><span class="r-val">2:00</span></div>
+        <div class="row"><span class="r-main"><span class="r-title">יום ראשון</span><span class="r-sub">טבת תשפ״ז</span></span><span class="r-val">0:45</span></div>
+      </div>
+
+      <h2 class="section-title">סיכום שנתי — לימוד</h2>
+      <div class="card"><div class="row">
+        <div class="pie" style="--p:38"><i>38%</i></div>
+        <div class="pie-meta"><b>לימוד לשנה</b><p>91 מתוך 240 שעות בתשפ״ז</p></div>
+      </div></div>
+    </section>
+
+    <!-- ===== צדקה ===== -->
+    <section class="page" id="page-charity" aria-label="צדקה">
+      <div class="period">החודש הנוכחי</div>
+      <div class="card"><div class="row">
+        <div class="pie gold" style="--p:75"><i>75%</i></div>
+        <div class="pie-meta"><b>צדקה החודש</b><p>₪270 מתוך ₪360 התחייבות חודשית</p></div>
+      </div></div>
+
+      <h2 class="section-title">עדכון צדקה בפועל</h2>
+      <div class="card pad">
+        <label class="f" for="chDate">תאריך</label>
+        <input type="date" id="chDate">
+        <div class="grid2">
+          <div><label class="f" for="chAmount">סכום</label><input type="number" id="chAmount" min="0" inputmode="decimal" placeholder="18"></div>
+          <div><label class="f" for="chCur">מטבע</label>
+            <select id="chCur"><option>₪ שקל</option><option>$ דולר</option><option>€ אירו</option></select></div>
+        </div>
+        <label class="f" for="chTo">למי ניתן</label>
+        <input type="text" id="chTo" placeholder="שם העמותה או המקבל">
+        <button class="cta" id="addCharity">הוסף רישום</button>
+      </div>
+
+      <h2 class="section-title">הוראות קבע</h2>
+      <p class="section-sub">תרומה חוזרת שנרשמת אוטומטית באותו יום בכל חודש עברי, למספר החודשים שתבחר.</p>
+      <div class="card">
+        <div class="row">
+          <span class="r-ic gold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4"/></svg></span>
+          <span class="r-main"><span class="r-title">₪50 בכל ראש חודש</span><span class="r-sub">נותרו 8 חודשים</span></span>
+          <span class="chip">פעילה</span>
+        </div>
+      </div>
+      <button class="cta secondary" data-soon="כאן תיפתח הוראת קבע חדשה">+ הוראת קבע חדשה</button>
+
+      <h2 class="section-title">רשימת נתינות</h2>
+      <div class="card" id="charityList">
+        <div class="row"><span class="r-main"><span class="r-title">היום</span><span class="r-sub">קופת העיר</span></span><span class="r-val">₪18</span></div>
+        <div class="row"><span class="r-main"><span class="r-title">אתמול</span><span class="r-sub">הוראת קבע</span></span><span class="r-val">₪50</span></div>
+        <div class="row"><span class="r-main"><span class="r-title">יום ראשון</span><span class="r-sub">בית הכנסת</span></span><span class="r-val">₪36</span></div>
+      </div>
+
+      <h2 class="section-title">סיכום שנתי — צדקה</h2>
+      <div class="card"><div class="row">
+        <div class="pie gold" style="--p:41"><i>41%</i></div>
+        <div class="pie-meta"><b>צדקה לשנה</b><p>₪1,770 מתוך ₪4,320 בתשפ״ז</p></div>
+      </div></div>
+    </section>
+
+    <!-- ===== מהו פלעדזש ===== -->
+    <section class="page" id="page-about" aria-label="מהו פלעדזש">
+      <h2 class="section-title">מה זה פלעדזש?</h2>
+      <div class="card pad prose">
+        <p><b>פלעדזש</b> היא אפליקציה אישית למעקב אחרי התחייבות שנתית ללימוד תורה ולנתינת צדקה.</p>
+        <p style="margin-top:12px">קובעים התחייבות חודשית קבועה לשנה העברית, רושמים את הלימוד והנתינות בפועל, ורואים בכל רגע איפה עומדים — היום, החודש והשנה.</p>
+        <p style="margin-top:12px">כל הנתונים נשמרים באופן פרטי בדפדפן שלך בלבד, ולא נשלחים לשום שרת.</p>
+      </div>
+    </section>
+
+    <!-- ===== תמיכה ===== -->
+    <section class="page" id="page-support" aria-label="תמיכה">
+      <h2 class="section-title">תמיכה</h2>
+      <p class="section-sub">יש שאלה, באג, או רעיון לשיפור? נשמח לשמוע.</p>
+      <button class="cta" data-soon="כאן ייפתח המייל ליצירת קשר">צור קשר במייל</button>
+
+      <h2 class="section-title">שאלות נפוצות</h2>
+      <details>
+        <summary>האם הנתונים שלי נשמרים באינטרנט?</summary>
+        <p>לא. כל הנתונים נשמרים רק בדפדפן, במכשיר שלך בלבד.</p>
+      </details>
+      <details>
+        <summary>מה קורה בשנה מעוברת?</summary>
+        <p>מסמנים זאת בעמוד הפרופיל, והאפליקציה מוסיפה אוטומטית אדר א׳ ואדר ב׳.</p>
+      </details>
+      <details>
+        <summary>איך משנים שפה?</summary>
+        <p>בעמוד הפרופיל, למעלה, אפשר לבחור עברית, אנגלית או ספרדית בכל רגע.</p>
+      </details>
+    </section>
   </main>
 
   <nav aria-label="ניווט ראשי">
     <div class="nav-inner">
-      <button aria-current="page">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10.5 8.5-7 8.5 7V20a1.5 1.5 0 0 1-1.5 1.5h-14A1.5 1.5 0 0 1 3.5 20V10.5Z"/><path d="M9.5 21.5v-7h5v7"/></svg>
-        בית
+      <button data-page="profile" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg>פרופיל
       </button>
-      <button>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
-        לימוד
+      <button data-page="study">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>לימוד
       </button>
-      <div class="nav-add">
-        <button class="plus" id="navPlus" aria-label="התחייבות חדשה">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-        </button>
-        חדש
-      </div>
-      <button id="navGive">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.3A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8.5 2.7c0 6.1-8.5 11.2-8.5 11.2Z"/></svg>
-        צדקה
+      <button data-page="charity">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.3A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8.5 2.7c0 6.1-8.5 11.2-8.5 11.2Z"/></svg>צדקה
       </button>
-      <button>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        עוד
+      <button data-page="about">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.2"/></svg>מהו פלעדזש
+      </button>
+      <button data-page="support">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="2.8" y="13" width="4.4" height="6.5" rx="2"/><rect x="16.8" y="13" width="4.4" height="6.5" rx="2"/><path d="M19 19.5a3 3 0 0 1-3 2.5h-3"/></svg>תמיכה
       </button>
     </div>
   </nav>
-</div>
-
-<div class="scrim" id="scrim" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-  <div class="sheet">
-    <div class="grab" aria-hidden="true"></div>
-    <h2 id="sheetTitle">תרומה לצדקה</h2>
-    <p>בחר סכום. לפני האישור הסופי יוצגו לך הסכום, התאריך והיעד, בלי הפתעות.</p>
-    <div class="amounts" id="amounts">
-      <button aria-pressed="false">₪10</button>
-      <button aria-pressed="true">₪18</button>
-      <button aria-pressed="false">₪36</button>
-      <button aria-pressed="false">₪50</button>
-    </div>
-    <button class="cta" id="confirmGive">אישור תרומה של ₪18</button>
-    <button class="ghost" id="cancelGive">ביטול</button>
-  </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
   const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-  const toastEl=$("#toast"); let toastTimer;
+  let toastTimer;
   function toast(msg){
-    toastEl.textContent=msg; toastEl.classList.add("show");
-    clearTimeout(toastTimer); toastTimer=setTimeout(()=>toastEl.classList.remove("show"),3200);
+    const el=$("#toast"); el.textContent=msg; el.classList.add("show");
+    clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove("show"),3200);
   }
-
-  /* Summary ranges */
-  const ranges={
-    today:{label:"ההתחייבות של היום",big:"45 דקות לימוד",sub:"וצדקה בסך ₪18",pct:50,done:"1 מתוך 2"},
-    week:{label:"ההתחייבות של השבוע",big:"5 שעות לימוד",sub:"וצדקה בסך ₪126",pct:71,done:"10 מתוך 14"},
-    month:{label:"ההתחייבות של החודש",big:"21 שעות לימוד",sub:"וצדקה בסך ₪540",pct:83,done:"50 מתוך 60"}
-  };
-  $$(".segments button").forEach(btn=>btn.addEventListener("click",()=>{
-    $$(".segments button").forEach(b=>b.setAttribute("aria-selected",b===btn?"true":"false"));
-    const r=ranges[btn.dataset.range];
-    $("#sumLabel").textContent=r.label; $("#sumBig").textContent=r.big;
-    $("#sumSub").textContent=r.sub; $("#doneCount").textContent=r.done;
-    $("#pct").textContent=r.pct+"%"; $("#bar").style.width=r.pct+"%";
-    $("#barWrap").setAttribute("aria-valuenow",r.pct);
+  /* Navigation between the app's real pages */
+  $$("nav button[data-page]").forEach(btn=>btn.addEventListener("click",()=>{
+    $$("nav button[data-page]").forEach(b=>b.removeAttribute("aria-current"));
+    btn.setAttribute("aria-current","page");
+    $$(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+btn.dataset.page));
+    window.scrollTo({top:0});
+  }));
+  $$("[data-soon]").forEach(b=>b.addEventListener("click",()=>toast(b.dataset.soon)));
+  $("#a11yBtn").addEventListener("click",()=>toast("כאן ייפתחו הגדרות הנגישות"));
+  $$(".segments button").forEach(b=>b.addEventListener("click",()=>{
+    $$(".segments button").forEach(x=>x.setAttribute("aria-selected",x===b?"true":"false"));
+  }));
+  $$(".colors button").forEach(b=>b.addEventListener("click",()=>{
+    $$(".colors button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+  }));
+  $$(".switch").forEach(sw=>sw.addEventListener("click",()=>{
+    sw.setAttribute("aria-checked",sw.getAttribute("aria-checked")!=="true"?"true":"false");
   }));
 
-  /* Toggle commitments */
-  $$("#list .row").forEach(row=>row.addEventListener("click",()=>{
-    const done=row.classList.toggle("done");
-    row.setAttribute("aria-pressed",done?"true":"false");
-    const chip=row.querySelector(".chip");
-    chip.textContent=done?"הושלם":"ממתין";
-    chip.className="chip"+(done?" ok":" wait");
-    if(done) toast("כל הכבוד, ההתחייבות סומנה כהושלמה ✓");
-  }));
-
-  /* Donation sheet */
-  const scrim=$("#scrim");
-  const openSheet=()=>scrim.classList.add("open");
-  const closeSheet=()=>scrim.classList.remove("open");
-  $("#qaGive").addEventListener("click",openSheet);
-  $("#navGive").addEventListener("click",openSheet);
-  $("#cancelGive").addEventListener("click",closeSheet);
-  scrim.addEventListener("click",e=>{if(e.target===scrim)closeSheet();});
-  document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet();});
-  let amount="₪18";
-  $$("#amounts button").forEach(btn=>btn.addEventListener("click",()=>{
-    $$("#amounts button").forEach(b=>b.setAttribute("aria-pressed",b===btn?"true":"false"));
-    amount=btn.textContent.trim();
-    $("#confirmGive").textContent="אישור תרומה של "+amount;
-  }));
-  $("#confirmGive").addEventListener("click",()=>{
-    closeSheet(); toast("התרומה של "+amount+" נרשמה. תודה רבה!");
+  /* Study timer */
+  let secs=0, timer=null;
+  const clock=$("#clock");
+  const fmt=s=>[s/3600,s/60%60,s%60].map(v=>String(Math.floor(v)).padStart(2,"0")).join(":");
+  $("#tStart").addEventListener("click",()=>{
+    if(timer) return;
+    timer=setInterval(()=>{secs++;clock.textContent=fmt(secs);},1000);
+    toast("הטיימר התחיל. לימוד פורה!");
+  });
+  $("#tPause").addEventListener("click",()=>{clearInterval(timer);timer=null;});
+  $("#tReset").addEventListener("click",()=>{clearInterval(timer);timer=null;secs=0;clock.textContent=fmt(0);});
+  $("#tSave").addEventListener("click",()=>{
+    if(!secs){toast("אין עדיין זמן לימוד לשמור");return;}
+    toast("נשמר לרישום: "+fmt(secs)+" שעות לימוד ✓");
+    clearInterval(timer);timer=null;secs=0;clock.textContent=fmt(0);
   });
 
-  /* Quick actions */
-  const soon=msg=>()=>toast(msg);
-  $("#qaNew").addEventListener("click",soon("כאן תיפתח יצירת התחייבות חדשה"));
-  $("#navPlus").addEventListener("click",soon("כאן תיפתח יצירת התחייבות חדשה"));
-  $("#qaStudy").addEventListener("click",soon("טיימר הלימוד יתחיל כאן"));
-  $("#qaRemind").addEventListener("click",soon("כאן תוגדר תזכורת יומית"));
+  /* Manual entries (preview only) */
+  function addRow(listId,title,sub,val){
+    const row=document.createElement("div"); row.className="row";
+    row.innerHTML='<span class="r-main"><span class="r-title"></span><span class="r-sub"></span></span><span class="r-val"></span>';
+    row.querySelector(".r-title").textContent=title;
+    row.querySelector(".r-sub").textContent=sub;
+    row.querySelector(".r-val").textContent=val;
+    document.getElementById(listId).prepend(row);
+  }
+  $("#addStudy").addEventListener("click",()=>{
+    const h=+$("#studyH").value||0, m=+$("#studyM").value||0;
+    if(!h&&!m){toast("נא למלא שעות או דקות");return;}
+    addRow("studyList","היום","טבת תשפ״ז",h+":"+String(m).padStart(2,"0"));
+    toast("רישום הלימוד נוסף ✓");
+  });
+  $("#addCharity").addEventListener("click",()=>{
+    const amt=$("#chAmount").value;
+    if(!amt){toast("נא למלא סכום");return;}
+    addRow("charityList","היום",$("#chTo").value||"צדקה","₪"+amt);
+    toast("רישום הצדקה נוסף ✓");
+  });
+  const today=new Date().toISOString().slice(0,10);
+  $("#studyDate").value=today; $("#chDate").value=today;
 </script>
 </body>
 </html>
