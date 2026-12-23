@@ -949,7 +949,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let currentUserId = null;
 
-const BUILD_ID = '20261223203500';
+const BUILD_ID = '20261223203600';
 const KEY = 'pledge-data-v7';
 const REG_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר","ניסן","אייר","סיוון","תמוז","אב","אלול"];
 const LEAP_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר א'","אדר ב'","ניסן","אייר","סיוון","תמוז","אב","אלול"];
@@ -2857,7 +2857,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('.navbtn');
 #identity .avatar{flex:0 0 auto}
 #identity .id-text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:3px;text-align:start}
 #identity .id-name{margin:0;line-height:1.25;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#identity .id-mail{margin:0;line-height:1.35;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#identity .id-mail{margin:0;line-height:1.35;text-align:start;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;word-break:break-word;font-size:.82rem}
 #identity .identity-arrow{flex:0 0 36px;width:36px;height:36px;min-height:36px;padding:0;margin:0;border-radius:50%;border:1.5px solid var(--gold,#C9A227);background:transparent;color:var(--gold,#C9A227);display:grid;place-items:center;align-self:center;cursor:pointer;box-shadow:none;transition:transform .25s ease,background .2s ease}
 #identity .identity-arrow:hover,#identity .identity-arrow:active{background:rgba(201,162,39,.12);box-shadow:none}
 #identity .identity-arrow svg{width:16px;height:16px;display:block}
