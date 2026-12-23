@@ -161,6 +161,8 @@
   .update-bar{position:fixed; left:12px; right:12px; bottom:calc(var(--nav-h) + 12px + env(safe-area-inset-bottom,0px)); max-width:520px; margin:0 auto; z-index:55; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 12px 10px 16px; border-radius:16px; background:var(--ink); color:var(--bg); box-shadow:0 10px 30px rgba(0,0,0,.28); font-weight:600;}
   .update-bar[hidden]{display:none;}
   .update-bar button{min-height:40px; padding:0 16px; background:var(--bg); color:var(--ink);}
+  .update-actions{display:flex; gap:8px; flex:0 0 auto;}
+  .update-bar #updateLater{background:transparent; color:var(--bg); border:1px solid currentColor; box-shadow:none;}
   .so-toggle{display:flex; align-items:center; justify-content:center; gap:10px; width:100%; margin-top:8px;}
   .so-toggle svg{width:20px; height:20px;}
   #soForm{margin-top:14px;}
@@ -907,7 +909,7 @@ html.dark #studyTimer #timerStart.timer-btn-main{background:linear-gradient(160d
     <button type="button" class="secondary" id="delCancel" data-i18n="btn_cancel">ביטול</button>
   </div>
 </div>
-<div class="update-bar" id="updateBar" role="status" hidden><span id="updateBarText" data-i18n="update_bar">גרסה חדשה זמינה</span><button type="button" id="updateNow" data-i18n="update_now">רענן עכשיו</button></div>
+<div class="update-bar" id="updateBar" role="status" hidden><span id="updateBarText" data-i18n="update_bar">יש עדכון חדש, לעדכן?</span><span class="update-actions"><button type="button" id="updateNow" data-i18n="update_now">עדכן עכשיו</button><button type="button" id="updateLater" data-i18n="update_later">אחר כך</button></span></div>
 <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="false"></div>
 <button type="button" class="a11y-fab" id="a11yFab" aria-haspopup="dialog" aria-expanded="false" aria-controls="a11yPanel" data-i18n-aria="a11y_open" aria-label="נגישות">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="7.4" r="1.1" fill="currentColor"/><path d="M7 10.4l5 .9 5-.9M12 11.3V15m0 0l-2.4 3.6M12 15l2.4 3.6"/></svg>
@@ -947,7 +949,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let currentUserId = null;
 
-const BUILD_ID = '20261223203400';
+const BUILD_ID = '20261223203500';
 const KEY = 'pledge-data-v7';
 const REG_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר","ניסן","אייר","סיוון","תמוז","אב","אלול"];
 const LEAP_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר א'","אדר ב'","ניסן","אייר","סיוון","תמוז","אב","אלול"];
@@ -996,7 +998,7 @@ const I18N = {
     year_current:"השנה הנוכחית",
     so_title:"הוראות קבע", so_hint:"תרומה חוזרת שנרשמת אוטומטית באותו יום בכל חודש עברי, למספר החודשים שתבחר.", so_new:"הוראת קבע חדשה", so_first_date:"תאריך ראשון", so_months:"חודשים", so_will_record:"יירשמו", so_save:"שמור הוראת קבע", so_none:"עדיין אין הוראות קבע", so_next:"הבאה", so_cancel_order:"בטל הוראת קבע", so_cancelled:"בוטלה", so_done:"הושלמה", so_confirm_cancel:"לבטל את הוראת הקבע? תרומות שכבר נרשמו יישארו, והבאות לא יירשמו.", so_per_month:"לחודש", so_months_unit:"חודשים", so_badge:"הוראת קבע", so_err:"נא להזין סכום חיובי, תאריך ומספר חודשים בין 1 ל-60", toast_so_created:"הוראת הקבע נשמרה", toast_so_applied:"נרשמו תרומות מהוראת קבע", toast_so_cancelled:"הוראת הקבע בוטלה",
     look_pick:"בחירת צבע",
-    update_bar:"גרסה חדשה זמינה", update_now:"רענן עכשיו", update_reloading:"גרסה חדשה זמינה, מתעדכן…", heb_date_col:"תאריך עברי", greg_date_col:"תאריך לועזי",
+    update_bar:"יש עדכון חדש, לעדכן?", update_now:"עדכן עכשיו", update_later:"אחר כך", update_reloading:"גרסה חדשה זמינה, מתעדכן…", heb_date_col:"תאריך עברי", greg_date_col:"תאריך לועזי",
     btn_delete_account:"מחיקת חשבון", del_title:"מחיקת חשבון לצמיתות", del_text:"הפעולה תמחק לצמיתות את החשבון שלך ואת כל הנתונים השמורים בו: פרופיל, רישומי לימוד ותרומות. אי אפשר לשחזר. גיליון Google Sheets שנוצר בדרייב שלך לא יימחק, ואפשר למחוק אותו ידנית מהדרייב.", del_type_email:"להמשך, הקלד את כתובת המייל שלך", del_confirm:"מחק את החשבון לצמיתות", del_error:"המחיקה נכשלה. נסה שוב בעוד רגע.", del_done:"החשבון נמחק",
     day_total:"סה״כ ליום זה", day_entries:"רישומים", day_donations:"תרומות", day_none_study:"עוד לא נרשם לימוד ביום הזה", day_none_charity:"עוד לא נרשמה צדקה ביום הזה", metrics_today:"היום",
     label_date:"תאריך", date_prev:"יום קודם", date_next:"יום הבא", date_today:"היום", study_list_title:"רשימת לימוד", empty_study:"עדיין אין רישומי לימוד", toast_study_updated:"הלימוד עודכן", toast_study_deleted:"הלימוד נמחק", confirm_delete_study:"למחוק את רישום הלימוד הזה?",
@@ -1058,7 +1060,7 @@ const I18N = {
     year_current:"current year",
     so_title:"Standing orders", so_hint:"A recurring donation recorded automatically on the same day of each Hebrew month, for the number of months you choose.", so_new:"New standing order", so_first_date:"First donation date", so_months:"Number of months", so_will_record:"Will record", so_save:"Save standing order", so_none:"No standing orders yet", so_next:"Next", so_cancel_order:"Cancel standing order", so_cancelled:"Cancelled", so_done:"Completed", so_confirm_cancel:"Cancel this standing order? Donations already recorded stay; future ones won't be recorded.", so_per_month:"per month", so_months_unit:"months", so_badge:"Standing order", so_err:"Enter a positive amount, a date, and 1 to 60 months", toast_so_created:"Standing order saved", toast_so_applied:"Standing-order donations recorded", toast_so_cancelled:"Standing order cancelled",
     look_pick:"Choose a color",
-    update_bar:"A new version is available", update_now:"Refresh now", update_reloading:"New version available, updating…", heb_date_col:"Hebrew date", greg_date_col:"Gregorian date",
+    update_bar:"A new update is available, update?", update_now:"Update now", update_later:"Later", update_reloading:"New version available, updating…", heb_date_col:"Hebrew date", greg_date_col:"Gregorian date",
     btn_delete_account:"Delete account", del_title:"Delete account permanently", del_text:"This permanently deletes your account and all data saved in it: profile, study entries and donations. It can't be undone. The Google Sheets file created in your Drive is not deleted; you can remove it from Drive yourself.", del_type_email:"To continue, type your email address", del_confirm:"Delete my account permanently", del_error:"Deletion failed. Please try again in a moment.", del_done:"Account deleted",
     day_total:"Total for this day", day_entries:"entries", day_donations:"donations", day_none_study:"No study logged for this day yet", day_none_charity:"No charity logged for this day yet", metrics_today:"Today",
     label_date:"Date", date_prev:"Previous day", date_next:"Next day", date_today:"Today", study_list_title:"Study list", empty_study:"No study entries yet", toast_study_updated:"Study updated", toast_study_deleted:"Study deleted", confirm_delete_study:"Delete this study entry?",
@@ -1120,7 +1122,7 @@ const I18N = {
     year_current:"año actual",
     so_title:"Órdenes permanentes", so_hint:"Una donación recurrente que se registra automáticamente el mismo día de cada mes hebreo, durante los meses que elijas.", so_new:"Nueva orden permanente", so_first_date:"Fecha de la primera donación", so_months:"Número de meses", so_will_record:"Se registrarán", so_save:"Guardar orden permanente", so_none:"Aún no hay órdenes permanentes", so_next:"Siguiente", so_cancel_order:"Cancelar orden permanente", so_cancelled:"Cancelada", so_done:"Completada", so_confirm_cancel:"¿Cancelar esta orden permanente? Las donaciones ya registradas se quedan; las futuras no se registrarán.", so_per_month:"al mes", so_months_unit:"meses", so_badge:"Orden permanente", so_err:"Ingresa un monto positivo, una fecha y de 1 a 60 meses", toast_so_created:"Orden permanente guardada", toast_so_applied:"Donaciones de la orden permanente registradas", toast_so_cancelled:"Orden permanente cancelada",
     look_pick:"Elegir color",
-    update_bar:"Hay una versión nueva", update_now:"Actualizar ahora", update_reloading:"Hay una versión nueva, actualizando…", heb_date_col:"Fecha hebrea", greg_date_col:"Fecha gregoriana",
+    update_bar:"Hay una actualización nueva, ¿actualizar?", update_now:"Actualizar ahora", update_later:"Más tarde", update_reloading:"Hay una versión nueva, actualizando…", heb_date_col:"Fecha hebrea", greg_date_col:"Fecha gregoriana",
     btn_delete_account:"Eliminar cuenta", del_title:"Eliminar la cuenta de forma permanente", del_text:"Esto elimina para siempre tu cuenta y todos los datos guardados: perfil, registros de estudio y donaciones. No se puede deshacer. La hoja de Google Sheets creada en tu Drive no se elimina; puedes borrarla tú mismo desde Drive.", del_type_email:"Para continuar, escribe tu correo electrónico", del_confirm:"Eliminar mi cuenta para siempre", del_error:"No se pudo eliminar. Inténtalo de nuevo en un momento.", del_done:"Cuenta eliminada",
     day_total:"Total de este día", day_entries:"registros", day_donations:"donaciones", day_none_study:"Aún no hay estudio registrado este día", day_none_charity:"Aún no hay caridad registrada este día", metrics_today:"Hoy",
     label_date:"Fecha", date_prev:"Día anterior", date_next:"Día siguiente", date_today:"Hoy", study_list_title:"Lista de estudio", empty_study:"Todavía no hay registros de estudio", toast_study_updated:"Estudio actualizado", toast_study_deleted:"Estudio eliminado", confirm_delete_study:"¿Eliminar este registro de estudio?",
@@ -2655,13 +2657,12 @@ document.getElementById('yearBannerDismiss').addEventListener('click', ()=>{
     const fn = window.__pledgeReload || (u=>location.replace(u));
     fn(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   }
+  let dismissed = null;
   function onNewVersion(v){
     let done = null; try{ done = sessionStorage.getItem('pledge-reload-for'); }catch(_){}
-    if(done === v || pending) return;
+    if(done === v || dismissed === v) return;
     pending = v;
-    if(canReloadNow()){ toast(t('update_reloading')); setTimeout(()=>doReload(v), 2500); return; }
     document.getElementById('updateBar').hidden = false;
-    const wait = setInterval(()=>{ if(canReloadNow()){ clearInterval(wait); toast(t('update_reloading')); setTimeout(()=>doReload(v), 2500); } }, 10000);
   }
   async function checkForUpdate(){
     if(!BUILD_ID || BUILD_ID.indexOf('__') === 0) return;
@@ -2673,6 +2674,7 @@ document.getElementById('yearBannerDismiss').addEventListener('click', ()=>{
     }catch(_){}
   }
   document.getElementById('updateNow').addEventListener('click', ()=>{ if(pending) doReload(pending); });
+  document.getElementById('updateLater').addEventListener('click', ()=>{ dismissed = pending; document.getElementById('updateBar').hidden = true; });
   document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) checkForUpdate(); });
   window.addEventListener('online', checkForUpdate);
   setInterval(checkForUpdate, 5*60*1000);
