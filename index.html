@@ -947,7 +947,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let currentUserId = null;
 
-const BUILD_ID = '20261223202700';
+const BUILD_ID = '20261223202900';
 const KEY = 'pledge-data-v7';
 const REG_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר","ניסן","אייר","סיוון","תמוז","אב","אלול"];
 const LEAP_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר א'","אדר ב'","ניסן","אייר","סיוון","תמוז","אב","אלול"];
@@ -2849,9 +2849,15 @@ applyA11y();
 document.addEventListener('click',function(e){var b=e.target.closest('.navbtn');if(!b||b.dataset.page!=='profile')return;setTimeout(function(){var page=document.getElementById('page-profile');if(!page||!page.classList.contains('active'))return;page.querySelectorAll(':scope > .hero-greeting, :scope > .quick-actions, :scope > section').forEach(function(el,i){el.getAnimations().forEach(function(a){a.cancel()});el.animate([{opacity:0,transform:'translateY(60px)'},{opacity:1,transform:'none'}],{duration:600,delay:i*100,easing:'ease-out',fill:'backwards'});});},80);},true);
 </script>
 <style id="profile-inside-identity">
-#identity .id-row{cursor:pointer;-webkit-tap-highlight-color:transparent}
-#identity .id-text{flex:1;min-width:0}
-#identity .identity-arrow{flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:1px solid var(--gold,#C9A227);background:transparent;color:var(--gold,#C9A227);font-size:1.15rem;line-height:1;display:grid;place-items:center;cursor:pointer;transition:transform .25s ease}
+#identity{padding:18px}
+#identity .id-row{display:flex;align-items:center;gap:14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#identity .avatar{flex:0 0 auto}
+#identity .id-text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:3px;text-align:start}
+#identity .id-name{margin:0;line-height:1.25;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#identity .id-mail{margin:0;line-height:1.35;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#identity .identity-arrow{flex:0 0 36px;width:36px;height:36px;min-height:36px;padding:0;margin:0;border-radius:50%;border:1.5px solid var(--gold,#C9A227);background:transparent;color:var(--gold,#C9A227);display:grid;place-items:center;align-self:center;cursor:pointer;box-shadow:none;transition:transform .25s ease,background .2s ease}
+#identity .identity-arrow:hover,#identity .identity-arrow:active{background:rgba(201,162,39,.12);box-shadow:none}
+#identity .identity-arrow svg{width:16px;height:16px;display:block}
 #identity.identity-open .identity-arrow{transform:rotate(180deg)}
 #profileCats{margin-top:14px;padding-top:4px;border-top:1px solid rgba(201,162,39,.35)}
 #profileCats[hidden]{display:none!important}
@@ -2871,7 +2877,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('.navbtn');
   cats.forEach(function(sec){wrap.appendChild(sec)});
   identity.appendChild(wrap);
   var row=identity.querySelector('.id-row');if(!row)return;
-  var arrow=document.createElement('button');arrow.type='button';arrow.className='identity-arrow';arrow.textContent='▾';
+  var arrow=document.createElement('button');arrow.type='button';arrow.className='identity-arrow';arrow.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>';
   arrow.setAttribute('aria-label','פתח או סגור את הפרופיל וההתחייבות שלי');arrow.setAttribute('aria-expanded','false');arrow.setAttribute('aria-controls','profileCats');
   row.appendChild(arrow);
   row.setAttribute('role','button');row.setAttribute('tabindex','0');row.setAttribute('aria-expanded','false');row.setAttribute('aria-controls','profileCats');
