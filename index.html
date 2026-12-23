@@ -947,7 +947,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let currentUserId = null;
 
-const BUILD_ID = '20261223202500';
+const BUILD_ID = '20261223202700';
 const KEY = 'pledge-data-v7';
 const REG_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר","ניסן","אייר","סיוון","תמוז","אב","אלול"];
 const LEAP_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר א'","אדר ב'","ניסן","אייר","סיוון","תמוז","אב","אלול"];
@@ -2864,7 +2864,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('.navbtn');
  function setup(){
   var identity=document.getElementById('identity');
   if(!identity||document.getElementById('profileCats'))return;
-  var ids=['metricsSection','yearsSection','profile','lookSection','driveSync'];
+  var ids=['profile'];
   var cats=ids.map(function(id){return document.getElementById(id)}).filter(Boolean);
   if(cats.length!==ids.length)return;
   var wrap=document.createElement('div');wrap.id='profileCats';wrap.hidden=true;
@@ -2872,7 +2872,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('.navbtn');
   identity.appendChild(wrap);
   var row=identity.querySelector('.id-row');if(!row)return;
   var arrow=document.createElement('button');arrow.type='button';arrow.className='identity-arrow';arrow.textContent='▾';
-  arrow.setAttribute('aria-label','פתח או סגור את קטגוריות הפרופיל');arrow.setAttribute('aria-expanded','false');arrow.setAttribute('aria-controls','profileCats');
+  arrow.setAttribute('aria-label','פתח או סגור את הפרופיל וההתחייבות שלי');arrow.setAttribute('aria-expanded','false');arrow.setAttribute('aria-controls','profileCats');
   row.appendChild(arrow);
   row.setAttribute('role','button');row.setAttribute('tabindex','0');row.setAttribute('aria-expanded','false');row.setAttribute('aria-controls','profileCats');
   function toggle(){
@@ -2881,6 +2881,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('.navbtn');
    identity.classList.toggle('identity-open',open);
    arrow.setAttribute('aria-expanded',String(open));
    row.setAttribute('aria-expanded',String(open));
+   if(open){var ps=document.getElementById('profile');if(ps){ps.classList.remove('collapsed');var pb=ps.querySelector('.collapse-btn');if(pb){pb.textContent='▴';pb.setAttribute('aria-expanded','true');}}}
    if(open&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
     wrap.querySelectorAll(':scope > section').forEach(function(el,i){
      el.getAnimations().forEach(function(a){a.cancel()});
