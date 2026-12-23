@@ -956,7 +956,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let currentUserId = null;
 
-const BUILD_ID = '20261223205000';
+const BUILD_ID = '20261223205400';
 const KEY = 'pledge-data-v7';
 const REG_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר","ניסן","אייר","סיוון","תמוז","אב","אלול"];
 const LEAP_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר א'","אדר ב'","ניסן","אייר","סיוון","תמוז","אב","אלול"];
@@ -2855,9 +2855,23 @@ applyA11y();
  }
  var iv=setInterval(setup,700); setTimeout(function(){clearInterval(iv);setup();},15000);
 })();
-</script><script>
-document.addEventListener('click',function(e){var b=e.target.closest('.navbtn');if(!b||b.dataset.page!=='profile')return;setTimeout(function(){var page=document.getElementById('page-profile');if(!page||!page.classList.contains('active'))return;page.querySelectorAll(':scope > .hero-greeting, :scope > .quick-actions, :scope > section').forEach(function(el,i){el.getAnimations().forEach(function(a){a.cancel()});el.animate([{opacity:0,transform:'translateY(60px)'},{opacity:1,transform:'none'}],{duration:600,delay:i*100,easing:'ease-out',fill:'backwards'});});},80);},true);
-</script>
+</script><style id="profile-rise-smooth">
+/* Single CSS entrance for Profile: no pageIn/secIn/JS double-trigger, no visible jump before animation starts */
+#page-profile.active{animation:none!important}
+#page-profile.active > .hero-greeting,
+#page-profile.active > .quick-actions,
+#page-profile.active > section{animation:profileRise .55s cubic-bezier(.22,1,.36,1) both;will-change:transform,opacity}
+#page-profile.active > .hero-greeting{animation-delay:0s}
+#page-profile.active > .quick-actions{animation-delay:.07s}
+#page-profile.active > section:nth-child(3){animation-delay:.14s}
+#page-profile.active > section:nth-child(4){animation-delay:.21s}
+#page-profile.active > section:nth-child(5){animation-delay:.28s}
+#page-profile.active > section:nth-child(6){animation-delay:.35s}
+#page-profile.active > section:nth-child(7){animation-delay:.42s}
+#page-profile.active > section:nth-child(8){animation-delay:.49s}
+@keyframes profileRise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){#page-profile.active > .hero-greeting,#page-profile.active > .quick-actions,#page-profile.active > section{animation:none!important}}
+</style>
 <style id="profile-inside-identity">
 #identity{padding:18px}
 #identity .id-row{display:flex;align-items:center;gap:14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -2904,7 +2918,7 @@ html.a11y-contrast #profileCats>section{border:none!important;box-shadow:none!im
    if(open&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
     wrap.querySelectorAll(':scope > section').forEach(function(el,i){
      el.getAnimations().forEach(function(a){a.cancel()});
-     el.animate([{opacity:0,transform:'translateY(36px)'},{opacity:1,transform:'none'}],{duration:500,delay:i*80,easing:'ease-out',fill:'backwards'});
+     el.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:500,delay:i*80,easing:'ease-out',fill:'backwards'});
     });
    }
   }
