@@ -516,8 +516,10 @@ input[type="date"]{-webkit-appearance:none;appearance:none;max-width:100%!import
 #studyTimer .timer-btn svg{display:block}
 #studyTimer .timer-btn:active:not(:disabled){transform:scale(.93)}
 #studyTimer .timer-btn:focus-visible{outline:3px solid var(--gold,#C9A227);outline-offset:3px}
+#studyTimer .timer-btn:not(:disabled){background:linear-gradient(160deg,var(--brand),var(--brand-2));border-color:var(--gold,#C9A227);color:#fff;box-shadow:0 10px 26px rgba(11,27,58,.28)}
 #studyTimer .timer-btn:disabled{opacity:.32;box-shadow:none;cursor:default}
 html.dark #studyTimer .timer-btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+html.dark #studyTimer .timer-btn:not(:disabled){background:linear-gradient(160deg,var(--brand),var(--brand-2));border-color:var(--gold,#C9A227);color:#fff}
 html.dark #studyTimer #timerStart.timer-btn-main{background:linear-gradient(160deg,var(--brand),var(--brand-2));border-color:var(--gold,#C9A227)}
 @media (prefers-reduced-motion:reduce){#studyTimer .timer-btn{transition:none}}
 </style></head>
@@ -942,7 +944,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let currentUserId = null;
 
-const BUILD_ID = '20261223164000';
+const BUILD_ID = '20261223165300';
 const KEY = 'pledge-data-v7';
 const REG_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר","ניסן","אייר","סיוון","תמוז","אב","אלול"];
 const LEAP_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר א'","אדר ב'","ניסן","אייר","סיוון","תמוז","אב","אלול"];
