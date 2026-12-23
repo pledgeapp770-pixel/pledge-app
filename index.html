@@ -360,10 +360,10 @@ section{border-radius:24px;border-color:#E9E2D2}
 .theme-card{min-height:86px;border-radius:18px;border:2px solid transparent;color:#fff;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer}
 .theme-card[aria-pressed="true"]{border-color:#C98A14;box-shadow:0 0 0 3px rgba(201,138,20,.25)}
 .theme-card small{font-weight:600;opacity:.85}
-html[data-preset="cream"] body{background:linear-gradient(180deg,#FBF6EC,#F3EAD8 340px)}
+html:not(.dark)[data-preset="cream"] body{background:linear-gradient(180deg,#FBF6EC,#F3EAD8 340px)}
 html[data-preset="emerald"] .quick-actions button{background:linear-gradient(135deg,#063B2E,#0B5C46)}
 html[data-preset="bordeaux"] .quick-actions button{background:linear-gradient(135deg,#4A0E1C,#7A1E33)}
-html[data-preset="premium-dark"] body,html[data-preset="premium-dark"] .wrap{background:#0B0F1A}
+html.dark[data-preset="premium-dark"] body,html.dark[data-preset="premium-dark"] .wrap{background:#0B0F1A}
 html.dark body{background:#0D1322}
 html.dark .sidenav{border-color:#263355}
 </style>
@@ -435,8 +435,8 @@ html.dark .hero-greeting .sub{color:#A9B7D4}
 html.dark .app-header .logo{background-color:#E3C565}
 .auth-card .logo{background-color:#C9A227}
 </style><style id="theme-all-colors">
-.timer-display{background:var(--brand-2,#0B2A66)!important;color:#fff!important}
-.quick-actions button{background:linear-gradient(135deg,var(--brand),var(--brand-2))!important;color:#fff!important}
+.timer-display{background:var(--brand-2,#0B2A66)!important;color:var(--on-brand,#fff)!important}
+.quick-actions button{background:linear-gradient(135deg,var(--brand),var(--brand-2))!important;color:var(--on-brand,#fff)!important}
 .navbtn.active{background:var(--brand)!important;color:#fff!important}
 section{border-top-color:var(--gold,#C9A227)}
 h2::after{background:linear-gradient(90deg,var(--gold,#C9A227),transparent)}
@@ -512,14 +512,14 @@ input[type="date"]{-webkit-appearance:none;appearance:none;max-width:100%!import
 </style><style id="timer-symbols">
 #studyTimer .timer-controls{display:flex;align-items:center;justify-content:center;gap:22px;padding:6px 0 2px}
 #studyTimer .timer-btn{flex:0 0 auto;width:68px;height:68px;min-height:68px;padding:0;border-radius:50%;border:2px solid var(--brand-tint,#E8EEFB);background:var(--surface,#fff);color:var(--brand);font-size:1.7rem;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(11,27,58,.12);transition:transform .15s ease,box-shadow .15s ease,opacity .15s ease,background .15s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-#studyTimer #timerStart.timer-btn-main{grid-column:auto;width:88px;height:88px;min-height:88px;font-size:2.2rem;background:linear-gradient(160deg,var(--brand),var(--brand-2));border-color:var(--gold,#C9A227);color:#fff;box-shadow:0 10px 26px rgba(11,27,58,.28)}
+#studyTimer #timerStart.timer-btn-main{grid-column:auto;width:88px;height:88px;min-height:88px;font-size:2.2rem;background:linear-gradient(160deg,var(--brand),var(--brand-2));border-color:var(--gold,#C9A227);color:var(--on-brand,#fff);box-shadow:0 10px 26px rgba(11,27,58,.28)}
 #studyTimer .timer-btn svg{display:block}
 #studyTimer .timer-btn:active:not(:disabled){transform:scale(.93)}
 #studyTimer .timer-btn:focus-visible{outline:3px solid var(--gold,#C9A227);outline-offset:3px}
-#studyTimer .timer-btn:not(:disabled){background:linear-gradient(160deg,var(--brand),var(--brand-2));border-color:var(--gold,#C9A227);color:#fff;box-shadow:0 10px 26px rgba(11,27,58,.28)}
+#studyTimer .timer-btn:not(:disabled){background:linear-gradient(160deg,var(--brand),var(--brand-2));border-color:var(--gold,#C9A227);color:var(--on-brand,#fff);box-shadow:0 10px 26px rgba(11,27,58,.28)}
 #studyTimer .timer-btn:disabled{opacity:.32;box-shadow:none;cursor:default}
 html.dark #studyTimer .timer-btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
-html.dark #studyTimer .timer-btn:not(:disabled){background:linear-gradient(160deg,var(--brand),var(--brand-2));border-color:var(--gold,#C9A227);color:#fff}
+html.dark #studyTimer .timer-btn:not(:disabled){background:linear-gradient(160deg,var(--brand),var(--brand-2));border-color:var(--gold,#C9A227);color:var(--on-brand,#fff)}
 html.dark #studyTimer #timerStart.timer-btn-main{background:linear-gradient(160deg,var(--brand),var(--brand-2));border-color:var(--gold,#C9A227)}
 @media (prefers-reduced-motion:reduce){#studyTimer .timer-btn{transition:none}}
 .quick-actions button{display:flex;align-items:center;justify-content:center;gap:10px}
@@ -947,7 +947,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let currentUserId = null;
 
-const BUILD_ID = '20261223193700';
+const BUILD_ID = '20261223194100';
 const KEY = 'pledge-data-v7';
 const REG_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר","ניסן","אייר","סיוון","תמוז","אב","אלול"];
 const LEAP_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר א'","אדר ב'","ניסן","אייר","סיוון","תמוז","אב","אלול"];
@@ -1455,11 +1455,13 @@ function applyLook(){
   const cbOn = (typeof a11y !== 'undefined') && a11y.cb, hcOn = (typeof a11y !== 'undefined') && a11y.contrast;
   const dark = isDarkNow();
   const pal = buildPalette(cbOn ? '#005A9C' : look.color, dark, hcOn, cbOn);
+  const presetGold = {'navy-gold':'#123C8C|#C98A14','premium-dark':'#123C8C|#E3A93A','cream':'#8A6414|#8A6414','emerald':'#0B5C46|#C9A227','bordeaux':'#7A1E33|#D4AF37'}[look.theme];
+  if(presetGold && !cbOn && presetGold.split('|')[0].toLowerCase() === String(look.color).toLowerCase()) pal.accent = presetGold.split('|')[1];
   const r = document.documentElement.style;
   const map = {'--bg':pal.bg, '--surface':pal.surface, '--surface-2':pal.s2, '--surface-3':pal.s3, '--ink':pal.ink, '--ink-2':pal.ink2, '--ink-dim':pal.inkDim,
     '--line':pal.line, '--brand':pal.brand, '--brand-2':pal.brand2, '--brand-tint':pal.tint, '--tint-hover':pal.tintHover, '--gold':pal.accent,
     '--on-brand':pal.onBrand, '--on-ink':pal.onInk, '--nav-bg':pal.navBg, '--timer-bg':pal.timerBg, '--timer-fg':pal.timerFg, '--danger':pal.danger, '--shadow':pal.shadow};
-  Object.keys(map).forEach(k=>r.setProperty(k, map[k]));
+  Object.keys(map).forEach(k=>r.setProperty(k, map[k], 'important'));
   document.documentElement.classList.toggle('dark', dark);
   const meta = document.querySelector('meta[name="theme-color"]'); if(meta) meta.setAttribute('content', pal.bg);
   GOLD = pal.brand; TEAL = pal.accent;
@@ -1489,15 +1491,22 @@ function lookChanged(persist){
   applyLook();
   if(document.body.classList.contains('in-app')) render();
 }
+function markCustomColor(){
+  look.theme = 'custom';
+  document.documentElement.dataset.preset = 'custom';
+  document.querySelectorAll('.theme-card').forEach(b=>b.setAttribute('aria-pressed','false'));
+}
 function setColorFromHSV(h,s,v,persist){
   lookHSV = {h:((h%360)+360)%360, s:Math.max(0,Math.min(1,s)), v:Math.max(.25,Math.min(1,v))};
   look.color = rgb2hex(...hsv2rgb(lookHSV.h, lookHSV.s, lookHSV.v));
+  markCustomColor();
   lookChanged(persist);
 }
 function setColorFromHex(hex, persist){
   if(!/^#?[0-9a-f]{6}$/i.test(hex)) return false;
   look.color = (hex[0]==='#' ? hex : '#'+hex).toLowerCase();
   lookHSV = rgb2hsv(...hex2rgb(look.color));
+  markCustomColor();
   lookChanged(persist);
   return true;
 }
@@ -2797,6 +2806,8 @@ applyA11y();
    picker.appendChild(b);});
   sec.appendChild(title);sec.appendChild(hint);sec.appendChild(picker);
   var current='navy-gold';try{current=(data&&data.look&&data.look.theme)||look.theme||current;}catch(e){}
+  var match=themes.filter(function(t){return t.id===current;})[0];
+  if(!match || String(look.color).toLowerCase()!==match.color.toLowerCase()) current='custom';
   applyPreset(current);
  }
  var iv=setInterval(function(){if(document.getElementById('lookSection')){build();if(document.querySelector('.theme-picker'))clearInterval(iv);}},600);
