@@ -947,7 +947,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let currentUserId = null;
 
-const BUILD_ID = '20261223203000';
+const BUILD_ID = '20261223203400';
 const KEY = 'pledge-data-v7';
 const REG_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר","ניסן","אייר","סיוון","תמוז","אב","אלול"];
 const LEAP_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר א'","אדר ב'","ניסן","אייר","סיוון","תמוז","אב","אלול"];
@@ -2835,6 +2835,7 @@ applyA11y();
 (function(){
  function setup(){
   document.querySelectorAll('#page-profile section').forEach(function(sec){
+   if(sec.id==='profile')return;
    if(sec.dataset.collapsible)return;
    var h=sec.querySelector(':scope > h2'); if(!h)return;
    sec.dataset.collapsible='1'; sec.classList.add('collapsed');
@@ -2863,6 +2864,8 @@ document.addEventListener('click',function(e){var b=e.target.closest('.navbtn');
 #profileCats[hidden]{display:none!important}
 #profileCats>section{background:transparent!important;border:none!important;border-top:none!important;border-radius:0!important;box-shadow:none!important;margin:0!important;padding:0!important;min-height:0!important}
 #profileCats>section>h2{margin:0 0 6px!important;padding:0!important}
+#profileCats>section .collapse-btn{display:none!important}
+#profileCats>section>h2{cursor:default!important}
 html.a11y-contrast #profileCats>section{border:none!important;box-shadow:none!important}
 @media (prefers-reduced-motion:reduce){#identity .identity-arrow{transition:none}}
 </style>
@@ -2875,7 +2878,7 @@ html.a11y-contrast #profileCats>section{border:none!important;box-shadow:none!im
   var cats=ids.map(function(id){return document.getElementById(id)}).filter(Boolean);
   if(cats.length!==ids.length)return;
   var wrap=document.createElement('div');wrap.id='profileCats';wrap.hidden=true;
-  cats.forEach(function(sec){wrap.appendChild(sec)});
+  cats.forEach(function(sec){sec.classList.remove('collapsed');delete sec.dataset.collapsible;var cb=sec.querySelector('.collapse-btn');if(cb)cb.remove();wrap.appendChild(sec)});
   identity.appendChild(wrap);
   var row=identity.querySelector('.id-row');if(!row)return;
   var arrow=document.createElement('button');arrow.type='button';arrow.className='identity-arrow';arrow.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>';
@@ -2888,7 +2891,7 @@ html.a11y-contrast #profileCats>section{border:none!important;box-shadow:none!im
    identity.classList.toggle('identity-open',open);
    arrow.setAttribute('aria-expanded',String(open));
    row.setAttribute('aria-expanded',String(open));
-   if(open){var ps=document.getElementById('profile');if(ps){ps.classList.remove('collapsed');var pb=ps.querySelector('.collapse-btn');if(pb){pb.textContent='▴';pb.setAttribute('aria-expanded','true');}}}
+   if(open){var ps=document.getElementById('profile');if(ps){ps.classList.remove('collapsed');var pb=ps.querySelector('.collapse-btn');if(pb)pb.remove();}}
    if(open&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
     wrap.querySelectorAll(':scope > section').forEach(function(el,i){
      el.getAnimations().forEach(function(a){a.cancel()});
