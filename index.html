@@ -522,6 +522,9 @@ html.dark #studyTimer .timer-btn{background:rgba(255,255,255,.08);border-color:r
 html.dark #studyTimer .timer-btn:not(:disabled){background:linear-gradient(160deg,var(--brand),var(--brand-2));border-color:var(--gold,#C9A227);color:#fff}
 html.dark #studyTimer #timerStart.timer-btn-main{background:linear-gradient(160deg,var(--brand),var(--brand-2));border-color:var(--gold,#C9A227)}
 @media (prefers-reduced-motion:reduce){#studyTimer .timer-btn{transition:none}}
+.quick-actions button{display:flex;align-items:center;justify-content:center;gap:10px}
+.quick-actions button svg{flex:0 0 auto;display:block}
+.quick-actions button span{line-height:1.15}
 </style></head>
 <body>
 <div id="authGate" class="auth-wrap">
@@ -944,7 +947,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let currentUserId = null;
 
-const BUILD_ID = '20261223165300';
+const BUILD_ID = '20261223193700';
 const KEY = 'pledge-data-v7';
 const REG_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר","ניסן","אייר","סיוון","תמוז","אב","אלול"];
 const LEAP_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר א'","אדר ב'","ניסן","אייר","סיוון","תמוז","אב","אלול"];
@@ -2764,7 +2767,7 @@ applyA11y();
   var profile=document.getElementById('page-profile');
   if(!profile||document.querySelector('.quick-actions'))return;
   var bar=document.createElement('div');bar.className='quick-actions';
-  bar.innerHTML='<button type="button" data-go="study">▶ התחל לימוד</button><button type="button" data-go="charity">+ רשום צדקה</button>';
+  bar.innerHTML='<button type="button" data-go="study"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.6-4.8-2-8-1.4v13.2c3.2-.6 6-.2 8 1.4 2-1.6 4.8-2 8-1.4V4.6c-3.2-.6-6-.2-8 1.4z" fill="currentColor" fill-opacity=".18"/><path d="M12 6v13.2"/></svg><span>התחל לימוד</span></button><button type="button" data-go="charity"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.6" r="2.6" fill="currentColor" fill-opacity=".3"/><path d="M8.2 8.2h7.6"/><rect x="4.5" y="9.5" width="15" height="11" rx="1.8" fill="currentColor" fill-opacity=".18"/><path d="M9.5 13.2h5"/><path d="M12 15.8v1.8"/></svg><span>רשום צדקה</span></button>';
   profile.insertBefore(bar,profile.firstChild);
   bar.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(!b)return;var nav=document.querySelector('.navbtn[data-page="'+b.dataset.go+'"]');if(nav)nav.click();});
  }
