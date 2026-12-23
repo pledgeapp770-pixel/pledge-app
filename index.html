@@ -947,7 +947,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let currentUserId = null;
 
-const BUILD_ID = '20261223194100';
+const BUILD_ID = '20261223202500';
 const KEY = 'pledge-data-v7';
 const REG_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר","ניסן","אייר","סיוון","תמוז","אב","אלול"];
 const LEAP_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר א'","אדר ב'","ניסן","אייר","סיוון","תמוז","אב","אלול"];
@@ -2846,6 +2846,53 @@ applyA11y();
  var iv=setInterval(setup,700); setTimeout(function(){clearInterval(iv);setup();},15000);
 })();
 </script><script>
-document.addEventListener('click',function(e){var b=e.target.closest('.navbtn');if(!b||b.dataset.page!=='profile')return;setTimeout(function(){var page=document.getElementById('page-profile');if(!page||!page.classList.contains('active'))return;page.querySelectorAll(':scope > section').forEach(function(el,i){el.getAnimations().forEach(function(a){a.cancel()});el.animate([{opacity:0,transform:'translateY(60px)'},{opacity:1,transform:'none'}],{duration:600,delay:i*100,easing:'ease-out',fill:'backwards'});});},80);},true);
-</script></body>
+document.addEventListener('click',function(e){var b=e.target.closest('.navbtn');if(!b||b.dataset.page!=='profile')return;setTimeout(function(){var page=document.getElementById('page-profile');if(!page||!page.classList.contains('active'))return;page.querySelectorAll(':scope > .hero-greeting, :scope > .quick-actions, :scope > section').forEach(function(el,i){el.getAnimations().forEach(function(a){a.cancel()});el.animate([{opacity:0,transform:'translateY(60px)'},{opacity:1,transform:'none'}],{duration:600,delay:i*100,easing:'ease-out',fill:'backwards'});});},80);},true);
+</script>
+<style id="profile-inside-identity">
+#identity .id-row{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#identity .id-text{flex:1;min-width:0}
+#identity .identity-arrow{flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:1px solid var(--gold,#C9A227);background:transparent;color:var(--gold,#C9A227);font-size:1.15rem;line-height:1;display:grid;place-items:center;cursor:pointer;transition:transform .25s ease}
+#identity.identity-open .identity-arrow{transform:rotate(180deg)}
+#profileCats{margin-top:14px;padding-top:4px;border-top:1px solid rgba(201,162,39,.35)}
+#profileCats[hidden]{display:none!important}
+#profileCats>section{margin:10px 0 0!important}
+#profileCats>section:last-child{margin-bottom:2px!important}
+@media (prefers-reduced-motion:reduce){#identity .identity-arrow{transition:none}}
+</style>
+<script>
+(function(){
+ function setup(){
+  var identity=document.getElementById('identity');
+  if(!identity||document.getElementById('profileCats'))return;
+  var ids=['metricsSection','yearsSection','profile','lookSection','driveSync'];
+  var cats=ids.map(function(id){return document.getElementById(id)}).filter(Boolean);
+  if(cats.length!==ids.length)return;
+  var wrap=document.createElement('div');wrap.id='profileCats';wrap.hidden=true;
+  cats.forEach(function(sec){wrap.appendChild(sec)});
+  identity.appendChild(wrap);
+  var row=identity.querySelector('.id-row');if(!row)return;
+  var arrow=document.createElement('button');arrow.type='button';arrow.className='identity-arrow';arrow.textContent='▾';
+  arrow.setAttribute('aria-label','פתח או סגור את קטגוריות הפרופיל');arrow.setAttribute('aria-expanded','false');arrow.setAttribute('aria-controls','profileCats');
+  row.appendChild(arrow);
+  row.setAttribute('role','button');row.setAttribute('tabindex','0');row.setAttribute('aria-expanded','false');row.setAttribute('aria-controls','profileCats');
+  function toggle(){
+   var open=wrap.hidden;
+   wrap.hidden=!open;
+   identity.classList.toggle('identity-open',open);
+   arrow.setAttribute('aria-expanded',String(open));
+   row.setAttribute('aria-expanded',String(open));
+   if(open&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    wrap.querySelectorAll(':scope > section').forEach(function(el,i){
+     el.getAnimations().forEach(function(a){a.cancel()});
+     el.animate([{opacity:0,transform:'translateY(36px)'},{opacity:1,transform:'none'}],{duration:500,delay:i*80,easing:'ease-out',fill:'backwards'});
+    });
+   }
+  }
+  row.addEventListener('click',toggle);
+  row.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();
+})();
+</script>
+</body>
 </html>
