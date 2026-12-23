@@ -509,6 +509,16 @@ input[type="date"]{-webkit-appearance:none;appearance:none;max-width:100%!import
 </style><style id="auth-center2">
 .auth-card h2{display:block!important;text-align:center!important;justify-content:center!important}
 .auth-card h2::after{content:none!important;display:none!important}
+</style><style id="timer-symbols">
+#studyTimer .timer-controls{display:flex;align-items:center;justify-content:center;gap:22px;padding:6px 0 2px}
+#studyTimer .timer-btn{flex:0 0 auto;width:68px;height:68px;min-height:68px;padding:0;border-radius:50%;border:2px solid var(--brand-tint,#E8EEFB);background:var(--surface,#fff);color:var(--brand);font-size:1.7rem;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(11,27,58,.12);transition:transform .15s ease,box-shadow .15s ease,opacity .15s ease,background .15s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#studyTimer #timerStart.timer-btn-main{grid-column:auto;width:88px;height:88px;min-height:88px;font-size:2.2rem;background:linear-gradient(160deg,var(--brand),var(--brand-2));border-color:var(--gold,#C9A227);color:#fff;box-shadow:0 10px 26px rgba(11,27,58,.28)}
+#studyTimer .timer-btn:active:not(:disabled){transform:scale(.93)}
+#studyTimer .timer-btn:focus-visible{outline:3px solid var(--gold,#C9A227);outline-offset:3px}
+#studyTimer .timer-btn:disabled{opacity:.32;box-shadow:none;cursor:default}
+html.dark #studyTimer .timer-btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+html.dark #studyTimer #timerStart.timer-btn-main{background:linear-gradient(160deg,var(--brand),var(--brand-2));border-color:var(--gold,#C9A227)}
+@media (prefers-reduced-motion:reduce){#studyTimer .timer-btn{transition:none}}
 </style></head>
 <body>
 <div id="authGate" class="auth-wrap">
@@ -702,12 +712,12 @@ input[type="date"]{-webkit-appearance:none;appearance:none;max-width:100%!import
 
     <section id="studyTimer">
       <h2 data-i18n="timer_title">טיימר לימוד</h2>
-      <p class="hint" data-i18n="timer_hint">מתעדכן ישירות תוך כדי הלימוד — לוחצים התחל, ובסיום שומרים לרישום</p>
+      <p class="hint" data-i18n="timer_hint">מתעדכן ישירות תוך כדי הלימוד — לוחצים ▶️, ובסיום שומרים לרישום</p>
       <div class="timer-display" id="timerDisplay">00:00:00</div>
-      <div class="btnrow" style="justify-content:center;">
-        <button id="timerStart" data-i18n="btn_start">התחל</button>
-        <button class="secondary" id="timerPause" data-i18n="btn_pause">עצור זמנית</button>
-        <button class="secondary" id="timerReset" data-i18n="btn_timer_reset">איפוס</button>
+      <div class="timer-controls" dir="ltr">
+        <button type="button" id="timerReset" class="timer-btn" aria-label="עצור ואפס" title="עצור ואפס">⏹️</button>
+        <button type="button" id="timerStart" class="timer-btn timer-btn-main" aria-label="התחל" title="התחל">▶️</button>
+        <button type="button" id="timerPause" class="timer-btn" aria-label="השהה" title="השהה">⏸️</button>
       </div>
       <div class="btnrow" style="justify-content:center; margin-top:10px;">
         <button id="timerSave" data-i18n="btn_timer_save">שמור לרישום (לחודש שנבחר למטה)</button>
@@ -931,7 +941,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let currentUserId = null;
 
-const BUILD_ID = '20261221214600';
+const BUILD_ID = '20261223163700';
 const KEY = 'pledge-data-v7';
 const REG_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר","ניסן","אייר","סיוון","תמוז","אב","אלול"];
 const LEAP_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר א'","אדר ב'","ניסן","אייר","סיוון","תמוז","אב","אלול"];
@@ -960,7 +970,7 @@ const I18N = {
     hello_prefix:"שלום, ", default_name:"הפרופיל שלי",
     regular_year:"שנה רגילה (12 חודשים)", leap_year_text:"שנה מעוברת (13 חודשים)",
     study_goal_summary:"התחייבות לימוד לחודש: ", charity_goal_summary:"התחייבות צדקה לחודש: ",
-    timer_title:"טיימר לימוד", timer_hint:"מתעדכן ישירות תוך כדי הלימוד — לוחצים התחל, ובסיום שומרים לרישום",
+    timer_title:"טיימר לימוד", timer_hint:"מתעדכן ישירות תוך כדי הלימוד — לוחצים ▶️, ובסיום שומרים לרישום",
     btn_start:"התחל", btn_pause:"עצור זמנית", btn_timer_reset:"איפוס", btn_timer_save:"שמור לרישום (לחודש שנבחר למטה)",
     study_entry_title:"עדכון לימוד בפועל", label_month:"חודש עברי", label_hours:"שעות", label_minutes:"דקות",
     btn_add_entry:"הוסף רישום", current_month_title:"החודש הנוכחי", label_study:"לימוד", label_charity:"צדקה",
@@ -1902,8 +1912,16 @@ function fmtTimer(totalSec){
 }
 function updateTimerDisplay(){
   const td = document.getElementById('timerDisplay');
-  td.textContent = fmtTimer(getElapsedSec());
-  td.classList.toggle('running', !!(data.timer && data.timer.running));
+  const elapsed = getElapsedSec();
+  const running = !!(data.timer && data.timer.running);
+  td.textContent = fmtTimer(elapsed);
+  td.classList.toggle('running', running);
+  const bStart = document.getElementById('timerStart');
+  const bPause = document.getElementById('timerPause');
+  const bReset = document.getElementById('timerReset');
+  if(bStart) bStart.disabled = running;
+  if(bPause) bPause.disabled = !running;
+  if(bReset) bReset.disabled = !running && elapsed < 1;
 }
 setInterval(updateTimerDisplay, 1000);
 
