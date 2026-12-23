@@ -909,7 +909,7 @@ html.dark #studyTimer #timerStart.timer-btn-main{background:linear-gradient(160d
     <button type="button" class="secondary" id="delCancel" data-i18n="btn_cancel">ביטול</button>
   </div>
 </div>
-<div class="update-bar" id="updateBar" role="status" hidden><span id="updateBarText" data-i18n="update_bar">יש עדכון חדש, לעדכן?</span><span class="update-actions"><button type="button" id="updateNow" data-i18n="update_now">עדכן עכשיו</button><button type="button" id="updateLater" data-i18n="update_later">אחר כך</button></span></div>
+<div class="update-bar" id="updateBar" role="status" hidden><span id="updateBarText" data-i18n="update_bar">קיים עדכון חדש</span><span class="update-actions"><button type="button" id="updateNow" data-i18n="update_now">עדכון</button><button type="button" id="updateLater" aria-label="סגור" title="סגור">×</button></span></div>
 <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="false"></div>
 <button type="button" class="a11y-fab" id="a11yFab" aria-haspopup="dialog" aria-expanded="false" aria-controls="a11yPanel" data-i18n-aria="a11y_open" aria-label="נגישות">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="7.4" r="1.1" fill="currentColor"/><path d="M7 10.4l5 .9 5-.9M12 11.3V15m0 0l-2.4 3.6M12 15l2.4 3.6"/></svg>
@@ -949,7 +949,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let currentUserId = null;
 
-const BUILD_ID = '20261223203600';
+const BUILD_ID = '20261223203900';
 const KEY = 'pledge-data-v7';
 const REG_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר","ניסן","אייר","סיוון","תמוז","אב","אלול"];
 const LEAP_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר א'","אדר ב'","ניסן","אייר","סיוון","תמוז","אב","אלול"];
@@ -998,7 +998,7 @@ const I18N = {
     year_current:"השנה הנוכחית",
     so_title:"הוראות קבע", so_hint:"תרומה חוזרת שנרשמת אוטומטית באותו יום בכל חודש עברי, למספר החודשים שתבחר.", so_new:"הוראת קבע חדשה", so_first_date:"תאריך ראשון", so_months:"חודשים", so_will_record:"יירשמו", so_save:"שמור הוראת קבע", so_none:"עדיין אין הוראות קבע", so_next:"הבאה", so_cancel_order:"בטל הוראת קבע", so_cancelled:"בוטלה", so_done:"הושלמה", so_confirm_cancel:"לבטל את הוראת הקבע? תרומות שכבר נרשמו יישארו, והבאות לא יירשמו.", so_per_month:"לחודש", so_months_unit:"חודשים", so_badge:"הוראת קבע", so_err:"נא להזין סכום חיובי, תאריך ומספר חודשים בין 1 ל-60", toast_so_created:"הוראת הקבע נשמרה", toast_so_applied:"נרשמו תרומות מהוראת קבע", toast_so_cancelled:"הוראת הקבע בוטלה",
     look_pick:"בחירת צבע",
-    update_bar:"יש עדכון חדש, לעדכן?", update_now:"עדכן עכשיו", update_later:"אחר כך", update_reloading:"גרסה חדשה זמינה, מתעדכן…", heb_date_col:"תאריך עברי", greg_date_col:"תאריך לועזי",
+    update_bar:"קיים עדכון חדש", update_now:"עדכון", update_later:"סגור", update_reloading:"גרסה חדשה זמינה, מתעדכן…", heb_date_col:"תאריך עברי", greg_date_col:"תאריך לועזי",
     btn_delete_account:"מחיקת חשבון", del_title:"מחיקת חשבון לצמיתות", del_text:"הפעולה תמחק לצמיתות את החשבון שלך ואת כל הנתונים השמורים בו: פרופיל, רישומי לימוד ותרומות. אי אפשר לשחזר. גיליון Google Sheets שנוצר בדרייב שלך לא יימחק, ואפשר למחוק אותו ידנית מהדרייב.", del_type_email:"להמשך, הקלד את כתובת המייל שלך", del_confirm:"מחק את החשבון לצמיתות", del_error:"המחיקה נכשלה. נסה שוב בעוד רגע.", del_done:"החשבון נמחק",
     day_total:"סה״כ ליום זה", day_entries:"רישומים", day_donations:"תרומות", day_none_study:"עוד לא נרשם לימוד ביום הזה", day_none_charity:"עוד לא נרשמה צדקה ביום הזה", metrics_today:"היום",
     label_date:"תאריך", date_prev:"יום קודם", date_next:"יום הבא", date_today:"היום", study_list_title:"רשימת לימוד", empty_study:"עדיין אין רישומי לימוד", toast_study_updated:"הלימוד עודכן", toast_study_deleted:"הלימוד נמחק", confirm_delete_study:"למחוק את רישום הלימוד הזה?",
