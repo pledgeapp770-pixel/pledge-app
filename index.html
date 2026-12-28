@@ -549,6 +549,7 @@ html.ios-date input[type="date"]{color:transparent!important;-webkit-text-fill-c
     <span class="logo" role="img" aria-label="Pledge"></span>
     <h2 data-i18n="auth_title">ברוך הבא ל-Pledge</h2>
     <p class="hint" data-i18n="auth_hint">התחבר כדי לשמור את הנתונים שלך בבטחה</p>
+    <div class="lang-row" id="authLangRow" style="justify-content:center;margin-top:14px;" role="group" aria-label="Language"><button type="button" class="lang-btn auth-lang-btn" data-lang="he">עברית</button><button type="button" class="lang-btn auth-lang-btn" data-lang="en">English</button><button type="button" class="lang-btn auth-lang-btn" data-lang="es">Español</button></div>
     <button type="button" id="authGoogle" class="auth-google" style="margin-top:16px;"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span data-i18n="auth_google">המשך עם Google</span></button>
     <div class="auth-or"><span data-i18n="auth_or">או עם אימייל</span></div>
     <div class="auth-tabs" style="margin-top:0;">
@@ -857,11 +858,11 @@ html.ios-date input[type="date"]{color:transparent!important;-webkit-text-fill-c
   <div class="page" id="page-about">
     <section>
       <h2 data-i18n="about_title">מה זה פלעדזש?</h2>
-      <p>כבר בשנת תשי״ד עורר הרבי עסקני ציבור על כוחה של התחייבות לצדקה: כשיהודי מתחייב, הקב״ה נותן לו את הכוח לעמוד בה.</p>
-      <p>בשבת מברכים חודש תשרי תשמ״ג הסביר הרבי שזו שבת מיוחדת, שבה הקב״ה עצמו מברך את החודש, ובכוחו מתברכת השנה כולה. מכאן למד הוראה למעשה: יהודי יקבל על עצמו, בהתחייבות מוחלטת ובכתב דווקא, לתת לצדקה סכום מסוים על חשבון מה שירוויח בשנה הבאה. הכתב הופך את ההחלטה ממחשבה ודיבור למעשה בפועל.</p>
-      <p>עוד הוסיף הרבי שגם אם הסכום גדול מכפי היכולת הנראית כעת, ההתחייבות פותחת צינורות חדשים בפרנסה. בלשונו: כשיהודי מקבל החלטה טובה לתת צדקה בסכום גדול, גם אם אינו רואה כיצד יקיים אותה, למעלה נפסקת עבורו מיד פרנסה בהרחבה, כך שיוכל למלא את החלטתו בפועל ממש.</p>
-      <p>הוראה זו שייכת לכל אחד ואחת מישראל, אנשים, נשים ואף ילדים קטנים. בערב ראש השנה הוסיף הרבי שההתחייבות תהיה בלי נדר: הן כדי שיוכל להוסיף מעבר לה, והן אם חלילה לא יצליח לקיימה.</p>
-      <p>הזמן המיוחד לכך הוא שבת מברכים חודש תשרי, כהכנה לכל השנה, וראוי לכתוב זאת במוצאי שבת או ביום ראשון בבוקר, לפני ראש השנה. אפליקציית פלעדזש עוזרת לעקוב אחרי ההתחייבות לאורך השנה, בלימוד ובצדקה.</p>
+      <p data-i18n="about_body1">כבר בשנת תשי״ד עורר הרבי עסקני ציבור על כוחה של התחייבות לצדקה: כשיהודי מתחייב, הקב״ה נותן לו את הכוח לעמוד בה.</p>
+      <p data-i18n="about_body2">בשבת מברכים חודש תשרי תשמ״ג הסביר הרבי שזו שבת מיוחדת, שבה הקב״ה עצמו מברך את החודש, ובכוחו מתברכת השנה כולה. מכאן למד הוראה למעשה: יהודי יקבל על עצמו, בהתחייבות מוחלטת ובכתב דווקא, לתת לצדקה סכום מסוים על חשבון מה שירוויח בשנה הבאה. הכתב הופך את ההחלטה ממחשבה ודיבור למעשה בפועל.</p>
+      <p data-i18n="about_body3">עוד הוסיף הרבי שגם אם הסכום גדול מכפי היכולת הנראית כעת, ההתחייבות פותחת צינורות חדשים בפרנסה. בלשונו: כשיהודי מקבל החלטה טובה לתת צדקה בסכום גדול, גם אם אינו רואה כיצד יקיים אותה, למעלה נפסקת עבורו מיד פרנסה בהרחבה, כך שיוכל למלא את החלטתו בפועל ממש.</p>
+      <p data-i18n="about_body4">הוראה זו שייכת לכל אחד ואחת מישראל, אנשים, נשים ואף ילדים קטנים. בערב ראש השנה הוסיף הרבי שההתחייבות תהיה בלי נדר: הן כדי שיוכל להוסיף מעבר לה, והן אם חלילה לא יצליח לקיימה.</p>
+      <p data-i18n="about_body5">הזמן המיוחד לכך הוא שבת מברכים חודש תשרי, כהכנה לכל השנה, וראוי לכתוב זאת במוצאי שבת או ביום ראשון בבוקר, לפני ראש השנה. אפליקציית פלעדזש עוזרת לעקוב אחרי ההתחייבות לאורך השנה, בלימוד ובצדקה.</p>
     </section>
   </div>
 
@@ -874,14 +875,14 @@ html.ios-date input[type="date"]{color:transparent!important;-webkit-text-fill-c
     </section>
     <section class="faq">
       <h2 data-i18n="faq_title">שאלות נפוצות</h2>
-      <details><summary>איך מתחילים?</summary><p>בפרופיל קובעים שנה עברית, שעות לימוד חודשיות וסכום צדקה חודשי. משם הכול מתעדכן אוטומטית.</p></details>
-      <details><summary>איך רושמים לימוד?</summary><p>בעמוד לימוד מפעילים את השעון, או מוסיפים ידנית תאריך, שעות ודקות.</p></details>
-      <details><summary>איך רושמים צדקה?</summary><p>בעמוד צדקה מזינים תאריך, סכום, מטבע ולמי ניתן, ולוחצים שמור.</p></details>
-      <details><summary>מהי הוראת קבע?</summary><p>תרומה חוזרת שנרשמת אוטומטית באותו יום בכל חודש עברי, למספר החודשים שבחרת. אפשר לבטל בכל רגע; תרומות שכבר נרשמו נשארות.</p></details>
-      <details><summary>הנתונים שלי פרטיים?</summary><p>כן. הנתונים נשמרים בחשבון האישי שלך, ורק אתה רואה אותם. אפשר גם לסנכרן לגיליון Google Sheets בדרייב שלך.</p></details>
-      <details><summary>איך מסנכרנים ל־Google Sheets?</summary><p>בפרופיל פותחים סנכרון ל־Google Sheets, מתחברים לגוגל ומאשרים. הגיליון יתעדכן אוטומטית אחרי כל שינוי.</p></details>
-      <details><summary>מה קורה בשנה מעוברת?</summary><p>מסמנים שנה מעוברת בפרופיל, והאפליקציה מוסיפה אדר א׳ ואדר ב׳.</p></details>
-      <details><summary>איך משנים ערכת נושא או שפה?</summary><p>בפרופיל, במדור מראה, בוחרים ערכת נושא ומצב בהיר או כהה. הבחירה נשמרת בחשבון ועוברת בין מכשירים. שפה משנים בפרופיל.</p></details>
+      <details><summary data-i18n="faq2_q1">איך מתחילים?</summary><p data-i18n="faq2_a1">בפרופיל קובעים שנה עברית, שעות לימוד חודשיות וסכום צדקה חודשי. משם הכול מתעדכן אוטומטית.</p></details>
+      <details><summary data-i18n="faq2_q2">איך רושמים לימוד?</summary><p data-i18n="faq2_a2">בעמוד לימוד מפעילים את השעון, או מוסיפים ידנית תאריך, שעות ודקות.</p></details>
+      <details><summary data-i18n="faq2_q3">איך רושמים צדקה?</summary><p data-i18n="faq2_a3">בעמוד צדקה מזינים תאריך, סכום, מטבע ולמי ניתן, ולוחצים שמור.</p></details>
+      <details><summary data-i18n="faq2_q4">מהי הוראת קבע?</summary><p data-i18n="faq2_a4">תרומה חוזרת שנרשמת אוטומטית באותו יום בכל חודש עברי, למספר החודשים שבחרת. אפשר לבטל בכל רגע; תרומות שכבר נרשמו נשארות.</p></details>
+      <details><summary data-i18n="faq2_q5">הנתונים שלי פרטיים?</summary><p data-i18n="faq2_a5">כן. הנתונים נשמרים בחשבון האישי שלך, ורק אתה רואה אותם. אפשר גם לסנכרן לגיליון Google Sheets בדרייב שלך.</p></details>
+      <details><summary data-i18n="faq2_q6">איך מסנכרנים ל־Google Sheets?</summary><p data-i18n="faq2_a6">בפרופיל פותחים סנכרון ל־Google Sheets, מתחברים לגוגל ומאשרים. הגיליון יתעדכן אוטומטית אחרי כל שינוי.</p></details>
+      <details><summary data-i18n="faq2_q7">מה קורה בשנה מעוברת?</summary><p data-i18n="faq2_a7">מסמנים שנה מעוברת בפרופיל, והאפליקציה מוסיפה אדר א׳ ואדר ב׳.</p></details>
+      <details><summary data-i18n="faq2_q8">איך משנים ערכת נושא או שפה?</summary><p data-i18n="faq2_a8">בפרופיל, במדור מראה, בוחרים ערכת נושא ומצב בהיר או כהה. הבחירה נשמרת בחשבון ועוברת בין מכשירים. שפה משנים בפרופיל.</p></details>
     </section>
   </div>
 </div>
@@ -964,7 +965,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let currentUserId = null;
 
-const BUILD_ID = '20261228121500';
+const BUILD_ID = '20261228142900';
 const KEY = 'pledge-data-v7';
 const REG_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר","ניסן","אייר","סיוון","תמוז","אב","אלול"];
 const LEAP_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר א'","אדר ב'","ניסן","אייר","סיוון","תמוז","אב","אלול"];
@@ -1041,7 +1042,8 @@ const I18N = {
     faq_title:"שאלות נפוצות",
     faq_q1:"האם הנתונים שלי נשמרים באינטרנט?", faq_a1:"לא. כל הנתונים נשמרים רק בדפדפן, במכשיר שלך בלבד.",
     faq_q2:"מה קורה בשנה מעוברת?", faq_a2:"מסמנים זאת בעמוד הפרופיל, והאפליקציה מוסיפה אוטומטית אדר א' ואדר ב'.",
-    faq_q3:"איך משנים שפה?", faq_a3:"בעמוד הפרופיל, למעלה, אפשר לבחור עברית, אנגלית או ספרדית בכל רגע."
+    faq_q3:"איך משנים שפה?", faq_a3:"בעמוד הפרופיל, למעלה, אפשר לבחור עברית, אנגלית או ספרדית בכל רגע.",
+    greet_morning:"בוקר טוב", greet_afternoon:"צהריים טובים", greet_evening:"ערב טוב", greet_sub:"ההתחייבות שלך ללימוד ולצדקה, במקום אחד", quick_study:"התחל לימוד", quick_charity:"רשום צדקה", theme_picker_title:"ערכת נושא", theme_picker_hint:"הבחירה נשמרת בחשבון שלך ועוברת איתך בין מכשירים.", theme_navy_gold:"כחול לילה וזהב", theme_navy_gold_sub:"יוקרתי קלאסי", theme_cream:"שמנת וזהב", theme_cream_sub:"חם ורגוע", theme_premium_dark:"כהה פרימיום", theme_premium_dark_sub:"שחור וזהב", theme_emerald_deep:"ירוק עמוק", theme_emerald_deep_sub:"מכובד", theme_bordeaux:"בורדו וזהב", theme_bordeaux_sub:"עשיר וחגיגי", collapse_aria:"פתח או סגור", identity_aria:"פתח או סגור את הפרופיל וההתחייבות שלי", about_body1:"כבר בשנת תשי״ד עורר הרבי עסקני ציבור על כוחה של התחייבות לצדקה: כשיהודי מתחייב, הקב״ה נותן לו את הכוח לעמוד בה.", about_body2:"בשבת מברכים חודש תשרי תשמ״ג הסביר הרבי שזו שבת מיוחדת, שבה הקב״ה עצמו מברך את החודש, ובכוחו מתברכת השנה כולה. מכאן למד הוראה למעשה: יהודי יקבל על עצמו, בהתחייבות מוחלטת ובכתב דווקא, לתת לצדקה סכום מסוים על חשבון מה שירוויח בשנה הבאה. הכתב הופך את ההחלטה ממחשבה ודיבור למעשה בפועל.", about_body3:"עוד הוסיף הרבי שגם אם הסכום גדול מכפי היכולת הנראית כעת, ההתחייבות פותחת צינורות חדשים בפרנסה. בלשונו: כשיהודי מקבל החלטה טובה לתת צדקה בסכום גדול, גם אם אינו רואה כיצד יקיים אותה, למעלה נפסקת עבורו מיד פרנסה בהרחבה, כך שיוכל למלא את החלטתו בפועל ממש.", about_body4:"הוראה זו שייכת לכל אחד ואחת מישראל, אנשים, נשים ואף ילדים קטנים. בערב ראש השנה הוסיף הרבי שההתחייבות תהיה בלי נדר: הן כדי שיוכל להוסיף מעבר לה, והן אם חלילה לא יצליח לקיימה.", about_body5:"הזמן המיוחד לכך הוא שבת מברכים חודש תשרי, כהכנה לכל השנה, וראוי לכתוב זאת במוצאי שבת או ביום ראשון בבוקר, לפני ראש השנה. אפליקציית פלעדזש עוזרת לעקוב אחרי ההתחייבות לאורך השנה, בלימוד ובצדקה.", faq2_q1:"איך מתחילים?", faq2_a1:"בפרופיל קובעים שנה עברית, שעות לימוד חודשיות וסכום צדקה חודשי. משם הכול מתעדכן אוטומטית.", faq2_q2:"איך רושמים לימוד?", faq2_a2:"בעמוד לימוד מפעילים את השעון, או מוסיפים ידנית תאריך, שעות ודקות.", faq2_q3:"איך רושמים צדקה?", faq2_a3:"בעמוד צדקה מזינים תאריך, סכום, מטבע ולמי ניתן, ולוחצים שמור.", faq2_q4:"מהי הוראת קבע?", faq2_a4:"תרומה חוזרת שנרשמת אוטומטית באותו יום בכל חודש עברי, למספר החודשים שבחרת. אפשר לבטל בכל רגע; תרומות שכבר נרשמו נשארות.", faq2_q5:"הנתונים שלי פרטיים?", faq2_a5:"כן. הנתונים נשמרים בחשבון האישי שלך, ורק אתה רואה אותם. אפשר גם לסנכרן לגיליון Google Sheets בדרייב שלך.", faq2_q6:"איך מסנכרנים ל־Google Sheets?", faq2_a6:"בפרופיל פותחים סנכרון ל־Google Sheets, מתחברים לגוגל ומאשרים. הגיליון יתעדכן אוטומטית אחרי כל שינוי.", faq2_q7:"מה קורה בשנה מעוברת?", faq2_a7:"מסמנים שנה מעוברת בפרופיל, והאפליקציה מוסיפה אדר א׳ ואדר ב׳.", faq2_q8:"איך משנים ערכת נושא או שפה?", faq2_a8:"בפרופיל, במדור מראה, בוחרים ערכת נושא ומצב בהיר או כהה. הבחירה נשמרת בחשבון ועוברת בין מכשירים. שפה משנים בפרופיל."
   },
   en:{
     profile_title:"My profile & commitment", profile_hint:"Set once in advance; the same commitment repeats every month",
@@ -1103,7 +1105,8 @@ const I18N = {
     faq_title:"Frequently asked questions",
     faq_q1:"Is my data stored online?", faq_a1:"No. All data is stored only in your browser, on your device.",
     faq_q2:"What happens in a leap year?", faq_a2:"Mark it on the profile page, and the app automatically adds Adar I and Adar II.",
-    faq_q3:"How do I change the language?", faq_a3:"On the profile page, at the top, you can pick Hebrew, English, or Spanish at any time."
+    faq_q3:"How do I change the language?", faq_a3:"On the profile page, at the top, you can pick Hebrew, English, or Spanish at any time.",
+    greet_morning:"Good morning", greet_afternoon:"Good afternoon", greet_evening:"Good evening", greet_sub:"Your commitment to study and charity, in one place", quick_study:"Start studying", quick_charity:"Log charity", theme_picker_title:"Theme", theme_picker_hint:"Your choice is saved to your account and carries across devices.", theme_navy_gold:"Midnight blue & gold", theme_navy_gold_sub:"Classic luxury", theme_cream:"Cream & gold", theme_cream_sub:"Warm and calm", theme_premium_dark:"Premium dark", theme_premium_dark_sub:"Black & gold", theme_emerald_deep:"Deep green", theme_emerald_deep_sub:"Distinguished", theme_bordeaux:"Bordeaux & gold", theme_bordeaux_sub:"Rich and festive", collapse_aria:"Open or close", identity_aria:"Open or close my profile and commitment", about_body1:"As early as 5714 (1953–54), the Rebbe urged communal activists about the power of a commitment to tzedakah: when a Jew makes a commitment, Hashem gives him the strength to keep it.", about_body2:"On Shabbos Mevarchim Tishrei 5743 (1982), the Rebbe explained that this is a special Shabbos, on which Hashem Himself blesses the month, and through its power the entire year is blessed. From this he derived a practical instruction: a Jew should take upon himself, as an absolute commitment and specifically in writing, to give a certain sum to tzedakah on account of what he will earn in the coming year. Writing turns the decision from thought and speech into actual deed.", about_body3:"The Rebbe added that even if the sum is larger than one's presently visible ability, the commitment opens new channels of livelihood. In his words: when a Jew makes a good resolution to give a large sum to tzedakah, even if he does not see how he will fulfill it, ample livelihood is immediately decreed for him Above, so that he can carry out his resolution in actual practice.", about_body4:"This instruction applies to every Jew — men, women, and even small children. On Erev Rosh Hashanah, the Rebbe added that the commitment should be bli neder (without a vow): both so that one may add beyond it, and in case, Heaven forbid, one does not succeed in fulfilling it.", about_body5:"The special time for this is Shabbos Mevarchim Tishrei, as a preparation for the whole year, and it is fitting to write it on Motzaei Shabbos or on Sunday morning, before Rosh Hashanah. The Pledge app helps you follow your commitment throughout the year, in study and in tzedakah.", faq2_q1:"How do I get started?", faq2_a1:"In your profile, set the Hebrew year, monthly study hours, and monthly charity amount. From there, everything updates automatically.", faq2_q2:"How do I log study?", faq2_a2:"On the Study page, run the timer, or add a date, hours, and minutes manually.", faq2_q3:"How do I log charity?", faq2_a3:"On the Charity page, enter the date, amount, currency, and who it was given to, then press Save.", faq2_q4:"What is a standing order?", faq2_a4:"A recurring donation recorded automatically on the same day of each Hebrew month, for the number of months you chose. You can cancel at any time; donations already recorded remain.", faq2_q5:"Is my data private?", faq2_a5:"Yes. Your data is stored in your personal account, and only you can see it. You can also sync it to a Google Sheets spreadsheet in your Drive.", faq2_q6:"How do I sync to Google Sheets?", faq2_a6:"In your profile, open Google Sheets sync, connect to Google, and approve. The spreadsheet will update automatically after every change.", faq2_q7:"What happens in a leap year?", faq2_a7:"Mark the leap year in your profile, and the app adds Adar I and Adar II.", faq2_q8:"How do I change the theme or language?", faq2_a8:"In your profile, in the Appearance section, choose a theme and light or dark mode. The choice is saved to your account and carries across devices. Language is changed in your profile."
   },
   es:{
     profile_title:"Mi perfil y compromiso", profile_hint:"Se define una vez, por adelantado; el mismo compromiso se repite cada mes",
@@ -1165,7 +1168,8 @@ const I18N = {
     faq_title:"Preguntas frecuentes",
     faq_q1:"¿Se guardan mis datos en línea?", faq_a1:"No. Todos los datos se guardan solo en tu navegador, en tu dispositivo.",
     faq_q2:"¿Qué pasa en un año bisiesto?", faq_a2:"Márcalo en la página de perfil, y la app añade automáticamente Adar I y Adar II.",
-    faq_q3:"¿Cómo cambio el idioma?", faq_a3:"En la página de perfil, arriba, puedes elegir hebreo, inglés o español en cualquier momento."
+    faq_q3:"¿Cómo cambio el idioma?", faq_a3:"En la página de perfil, arriba, puedes elegir hebreo, inglés o español en cualquier momento.",
+    greet_morning:"Buenos días", greet_afternoon:"Buenas tardes", greet_evening:"Buenas noches", greet_sub:"Tu compromiso de estudio y caridad, en un solo lugar", quick_study:"Empezar a estudiar", quick_charity:"Registrar caridad", theme_picker_title:"Tema", theme_picker_hint:"Tu elección se guarda en tu cuenta y pasa entre dispositivos.", theme_navy_gold:"Azul noche y oro", theme_navy_gold_sub:"Lujo clásico", theme_cream:"Crema y oro", theme_cream_sub:"Cálido y tranquilo", theme_premium_dark:"Oscuro premium", theme_premium_dark_sub:"Negro y oro", theme_emerald_deep:"Verde profundo", theme_emerald_deep_sub:"Distinguido", theme_bordeaux:"Burdeos y oro", theme_bordeaux_sub:"Rico y festivo", collapse_aria:"Abrir o cerrar", identity_aria:"Abrir o cerrar mi perfil y compromiso", about_body1:"Ya en el año 5714 (1953–54), el Rebe exhortó a los activistas comunitarios sobre el poder de un compromiso de tzedaká: cuando un judío se compromete, Hashem le da la fuerza para cumplirlo.", about_body2:"En Shabat Mevarjim Tishrei 5743 (1982), el Rebe explicó que es un Shabat especial, en el que Hashem mismo bendice el mes, y por su fuerza se bendice todo el año. De allí derivó una instrucción práctica: un judío debe asumir, como compromiso absoluto y precisamente por escrito, dar una suma determinada a tzedaká a cuenta de lo que ganará el año siguiente. Lo escrito convierte la decisión de pensamiento y palabra en acción real.", about_body3:"El Rebe añadió que, aunque la suma supere la capacidad visible en ese momento, el compromiso abre nuevos canales de sustento. En sus palabras: cuando un judío toma una buena resolución de dar una suma grande a tzedaká, aunque no vea cómo la cumplirá, arriba se decreta de inmediato para él un sustento amplio, para que pueda llevar su resolución a la práctica.", about_body4:"Esta instrucción se aplica a cada judío: hombres, mujeres e incluso niños pequeños. En Erev Rosh Hashaná, el Rebe añadió que el compromiso sea bli néder (sin voto): tanto para poder añadir más allá de él, como por si, Dios no lo quiera, no se logra cumplirlo.", about_body5:"El momento especial para esto es Shabat Mevarjim Tishrei, como preparación para todo el año, y conviene escribirlo en Motzaei Shabat o el domingo por la mañana, antes de Rosh Hashaná. La app Pledge te ayuda a seguir tu compromiso durante todo el año, en estudio y en tzedaká.", faq2_q1:"¿Cómo empiezo?", faq2_a1:"En tu perfil, define el año hebreo, las horas mensuales de estudio y el monto mensual de caridad. Desde ahí, todo se actualiza automáticamente.", faq2_q2:"¿Cómo registro el estudio?", faq2_a2:"En la página de Estudio, usa el temporizador o añade manualmente la fecha, las horas y los minutos.", faq2_q3:"¿Cómo registro la caridad?", faq2_a3:"En la página de Caridad, ingresa la fecha, el monto, la moneda y a quién se entregó, y pulsa Guardar.", faq2_q4:"¿Qué es una orden permanente?", faq2_a4:"Una donación recurrente que se registra automáticamente el mismo día de cada mes hebreo, durante los meses que elegiste. Puedes cancelarla en cualquier momento; las donaciones ya registradas se quedan.", faq2_q5:"¿Mis datos son privados?", faq2_a5:"Sí. Tus datos se guardan en tu cuenta personal y solo tú los ves. También puedes sincronizarlos con una hoja de Google Sheets en tu Drive.", faq2_q6:"¿Cómo sincronizo con Google Sheets?", faq2_a6:"En tu perfil, abre la sincronización con Google Sheets, conéctate a Google y aprueba. La hoja se actualizará automáticamente tras cada cambio.", faq2_q7:"¿Qué pasa en un año bisiesto?", faq2_a7:"Marca el año bisiesto en tu perfil y la app añade Adar I y Adar II.", faq2_q8:"¿Cómo cambio el tema o el idioma?", faq2_a8:"En tu perfil, en la sección Apariencia, elige un tema y el modo claro u oscuro. La elección se guarda en tu cuenta y pasa entre dispositivos. El idioma se cambia en tu perfil."
   }
 };
 let currentUserEmail = '', googleAvatarUrl = '';
@@ -1207,6 +1211,8 @@ function applyStaticI18n(){
   document.querySelectorAll('[data-i18n-ph]').forEach(el=>{ el.placeholder = t(el.dataset.i18nPh); });
   document.querySelectorAll('[data-i18n-aria]').forEach(el=>{ const label=t(el.dataset.i18nAria); el.setAttribute('aria-label', label); if(el.hasAttribute('title')) el.title=label; });
   syncDateInputs();
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active', b.dataset.lang===data.lang));
+  if(window.__pledgeLangHook) window.__pledgeLangHook();
 }
 
 function getHebrewYearNumber(){ return hebFromGreg(new Date()).y; }
@@ -1245,6 +1251,7 @@ async function loadUserData(){
       return Object.assign(defaultData(), row.data);
     }
     const fresh = cached ? Object.assign(defaultData(), cached) : defaultData();
+    try{ const L = localStorage.getItem('pledge-lang'); if(L && I18N[L] && !cached) fresh.lang = L; }catch(_){}
     await supabaseClient.from('pledge_data').insert({user_id: currentUserId, data: fresh, updated_at: new Date().toISOString()});
     return fresh;
   }catch(e){
@@ -1661,6 +1668,7 @@ function applyLanguage(){
   renderHebDate();
   render();
   if(data.driveSync) setDriveStatus(data.sheetId ? t('drive_synced') : '');
+  if(window.__pledgeLangHook) window.__pledgeLangHook();
 }
 
 function render(){
@@ -1733,11 +1741,20 @@ function render(){
   renderAvatar();
 }
 
-document.querySelectorAll('.lang-btn').forEach(btn=>{
+document.querySelectorAll('.lang-btn:not(.auth-lang-btn)').forEach(btn=>{
   btn.addEventListener('click', ()=>{
     data.lang = btn.dataset.lang;
     save();
     applyLanguage();
+  });
+});
+document.querySelectorAll('.auth-lang-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    data.lang = btn.dataset.lang;
+    try{ localStorage.setItem('pledge-lang', data.lang); }catch(_){}
+    applyStaticI18n();
+    document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active', b.dataset.lang===data.lang));
+    if(window.__pledgeLangHook) window.__pledgeLangHook();
   });
 });
 
@@ -2827,8 +2844,8 @@ applyA11y();
   var profile=document.getElementById('page-profile');
   if(!profile||document.querySelector('.quick-actions'))return;
   var bar=document.createElement('div');bar.className='quick-actions';
-  bar.innerHTML='<button type="button" data-go="study"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.6-4.8-2-8-1.4v13.2c3.2-.6 6-.2 8 1.4 2-1.6 4.8-2 8-1.4V4.6c-3.2-.6-6-.2-8 1.4z" fill="currentColor" fill-opacity=".18"/><path d="M12 6v13.2"/></svg><span>התחל לימוד</span></button><button type="button" data-go="charity"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.6" r="2.6" fill="currentColor" fill-opacity=".3"/><path d="M8.2 8.2h7.6"/><rect x="4.5" y="9.5" width="15" height="11" rx="1.8" fill="currentColor" fill-opacity=".18"/><path d="M9.5 13.2h5"/><path d="M12 15.8v1.8"/></svg><span>רשום צדקה</span></button>';
-  profile.insertBefore(bar,profile.firstChild);
+  bar.innerHTML='<button type="button" data-go="study"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.6-4.8-2-8-1.4v13.2c3.2-.6 6-.2 8 1.4 2-1.6 4.8-2 8-1.4V4.6c-3.2-.6-6-.2-8 1.4z" fill="currentColor" fill-opacity=".18"/><path d="M12 6v13.2"/></svg><span data-i18n="quick_study">התחל לימוד</span></button><button type="button" data-go="charity"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.6" r="2.6" fill="currentColor" fill-opacity=".3"/><path d="M8.2 8.2h7.6"/><rect x="4.5" y="9.5" width="15" height="11" rx="1.8" fill="currentColor" fill-opacity=".18"/><path d="M9.5 13.2h5"/><path d="M12 15.8v1.8"/></svg><span data-i18n="quick_charity">רשום צדקה</span></button>';
+  profile.insertBefore(bar,profile.firstChild);try{if(typeof t==='function'){bar.querySelector('[data-i18n="quick_study"]').textContent=t('quick_study');bar.querySelector('[data-i18n="quick_charity"]').textContent=t('quick_charity');}}catch(e){}
   bar.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(!b)return;var nav=document.querySelector('.navbtn[data-page="'+b.dataset.go+'"]');if(nav)nav.click();});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addQuick);else addQuick();
@@ -2838,21 +2855,21 @@ applyA11y();
 <script>
 (function(){
  var themes=[
-  {id:'navy-gold',name:'כחול לילה וזהב',sub:'יוקרתי קלאסי',color:'#123C8C',mode:'light',bg:'linear-gradient(135deg,#0B2A66,#123C8C)'},
-  {id:'cream',name:'שמנת וזהב',sub:'חם ורגוע',color:'#8A6414',mode:'light',bg:'linear-gradient(135deg,#C9A24B,#E8D5A8)'},
-  {id:'premium-dark',name:'כהה פרימיום',sub:'שחור וזהב',color:'#123C8C',mode:'dark',bg:'linear-gradient(135deg,#05070D,#1B2440)'},
-  {id:'emerald',name:'ירוק עמוק',sub:'מכובד',color:'#0B5C46',mode:'light',bg:'linear-gradient(135deg,#063B2E,#0B5C46)'},
-  {id:'bordeaux',name:'בורדו וזהב',sub:'עשיר וחגיגי',color:'#7A1E33',mode:'light',bg:'linear-gradient(135deg,#4A0E1C,#7A1E33)'}
+  {id:'navy-gold',key:'theme_navy_gold',name:'כחול לילה וזהב',sub:'יוקרתי קלאסי',color:'#123C8C',mode:'light',bg:'linear-gradient(135deg,#0B2A66,#123C8C)'},
+  {id:'cream',key:'theme_cream',name:'שמנת וזהב',sub:'חם ורגוע',color:'#8A6414',mode:'light',bg:'linear-gradient(135deg,#C9A24B,#E8D5A8)'},
+  {id:'premium-dark',key:'theme_premium_dark',name:'כהה פרימיום',sub:'שחור וזהב',color:'#123C8C',mode:'dark',bg:'linear-gradient(135deg,#05070D,#1B2440)'},
+  {id:'emerald',key:'theme_emerald_deep',name:'ירוק עמוק',sub:'מכובד',color:'#0B5C46',mode:'light',bg:'linear-gradient(135deg,#063B2E,#0B5C46)'},
+  {id:'bordeaux',key:'theme_bordeaux',name:'בורדו וזהב',sub:'עשיר וחגיגי',color:'#7A1E33',mode:'light',bg:'linear-gradient(135deg,#4A0E1C,#7A1E33)'}
  ];
  function applyPreset(id){document.documentElement.dataset.preset=id||'navy-gold';
   document.querySelectorAll('.theme-card').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.theme===id?'true':'false')});}
  function build(){
   var sec=document.getElementById('lookSection'); if(!sec||document.querySelector('.theme-picker'))return;
-  var title=document.createElement('h3');title.textContent='ערכת נושא';title.style.margin='18px 0 4px';
-  var hint=document.createElement('p');hint.className='hint';hint.textContent='הבחירה נשמרת בחשבון שלך ועוברת איתך בין מכשירים.';
+  var title=document.createElement('h3');title.setAttribute('data-i18n','theme_picker_title');title.textContent=(typeof t==='function'?t('theme_picker_title'):'ערכת נושא');title.style.margin='18px 0 4px';
+  var hint=document.createElement('p');hint.className='hint';hint.setAttribute('data-i18n','theme_picker_hint');hint.textContent=(typeof t==='function'?t('theme_picker_hint'):'הבחירה נשמרת בחשבון שלך ועוברת איתך בין מכשירים.');
   var picker=document.createElement('div');picker.className='theme-picker';
   themes.forEach(function(th){var b=document.createElement('button');b.type='button';b.className='theme-card';b.dataset.theme=th.id;b.style.background=th.bg;
-   b.innerHTML='<span>'+th.name+'</span><small>'+th.sub+'</small>';
+   b.innerHTML='<span data-i18n="'+th.key+'">'+(typeof t==='function'?t(th.key):th.name)+'</span><small data-i18n="'+th.key+'_sub">'+(typeof t==='function'?t(th.key+'_sub'):th.sub)+'</small>';
    b.addEventListener('click',function(){try{look.theme=th.id;look.color=th.color;look.mode=th.mode;lookHSV=null;lookChanged(true);}catch(e){}applyPreset(th.id);});
    picker.appendChild(b);});
   sec.appendChild(title);sec.appendChild(hint);sec.appendChild(picker);
@@ -2871,12 +2888,18 @@ applyA11y();
  function greet(){
   var profile=document.getElementById('page-profile');
   if(!profile||document.querySelector('.hero-greeting'))return;
-  var h=new Date().getHours();
-  var hello=h<12?'בוקר טוב':(h<18?'צהריים טובים':'ערב טוב');
-  var name='';try{name=(data&&data.name)||'';}catch(e){}
   var el=document.createElement('div');el.className='hero-greeting';
-  el.innerHTML='<div class="hello">'+hello+(name?', '+name:'')+'</div><div class="sub">ההתחייבות שלך ללימוד ולצדקה, במקום אחד</div>';
+  el.innerHTML='<div class="hello"></div><div class="sub"></div>';
   profile.insertBefore(el,profile.firstChild);
+  window.__pledgeLangHook=function(){
+    var h=new Date().getHours();
+    var key=h<12?'greet_morning':(h<18?'greet_afternoon':'greet_evening');
+    var hello=(typeof t==='function'?t(key):'');
+    var name='';try{name=(data&&data.name)||'';}catch(e){}
+    var helloEl=el.querySelector('.hello'); if(helloEl)helloEl.textContent=hello+(name?', '+name:'');
+    var subEl=el.querySelector('.sub'); if(subEl)subEl.textContent=(typeof t==='function'?t('greet_sub'):'');
+  };
+  window.__pledgeLangHook();
  }
  var iv=setInterval(function(){greet();if(document.querySelector('.hero-greeting'))clearInterval(iv);},600);
  setTimeout(function(){clearInterval(iv);greet();},15000);
@@ -2890,7 +2913,7 @@ applyA11y();
    if(sec.dataset.collapsible)return;
    var h=sec.querySelector(':scope > h2'); if(!h)return;
    sec.dataset.collapsible='1'; sec.classList.add('collapsed');
-   var b=document.createElement('button');b.type='button';b.className='collapse-btn';b.textContent='▾';b.setAttribute('aria-label','פתח או סגור');b.setAttribute('aria-expanded','false');
+   var b=document.createElement('button');b.type='button';b.className='collapse-btn';b.textContent='▾';b.setAttribute('data-i18n-aria','collapse_aria');b.setAttribute('aria-label',(typeof t==='function'?t('collapse_aria'):'פתח או סגור'));b.setAttribute('aria-expanded','false');
    h.appendChild(b);
    h.addEventListener('click',function(){var c=sec.classList.toggle('collapsed');b.textContent=c?'▾':'▴';b.setAttribute('aria-expanded',String(!c));});
   });
@@ -2947,7 +2970,7 @@ html.a11y-contrast #profileCats>section{border:none!important;box-shadow:none!im
   identity.appendChild(wrap);
   var row=identity.querySelector('.id-row');if(!row)return;
   var arrow=document.createElement('button');arrow.type='button';arrow.className='identity-arrow';arrow.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>';
-  arrow.setAttribute('aria-label','פתח או סגור את הפרופיל וההתחייבות שלי');arrow.setAttribute('aria-expanded','false');arrow.setAttribute('aria-controls','profileCats');
+  arrow.setAttribute('data-i18n-aria','identity_aria');arrow.setAttribute('aria-label',(typeof t==='function'?t('identity_aria'):'פתח או סגור את הפרופיל וההתחייבות שלי'));arrow.setAttribute('aria-expanded','false');arrow.setAttribute('aria-controls','profileCats');
   row.appendChild(arrow);
   row.setAttribute('role','button');row.setAttribute('tabindex','0');row.setAttribute('aria-expanded','false');row.setAttribute('aria-controls','profileCats');
   function toggle(){
