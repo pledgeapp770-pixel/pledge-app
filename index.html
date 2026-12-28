@@ -730,9 +730,9 @@ html.dark #studyTimer #timerStart.timer-btn-main{background:linear-gradient(160d
       <p class="hint" data-i18n="timer_hint">מתעדכן ישירות תוך כדי הלימוד — לוחצים על כפתור ההפעלה, ובסיום שומרים לרישום</p>
       <div class="timer-display" id="timerDisplay">00:00:00</div>
       <div class="timer-controls" dir="ltr">
-        <button type="button" id="timerReset" class="timer-btn" aria-label="עצור ואפס" title="עצור ואפס"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor"/></svg></button>
-        <button type="button" id="timerStart" class="timer-btn timer-btn-main" aria-label="התחל" title="התחל"><svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path d="M8 5.5v13c0 .8.9 1.3 1.6.9l10-6.5c.6-.4.6-1.4 0-1.8l-10-6.5C8.9 4.2 8 4.7 8 5.5z" fill="currentColor"/></svg></button>
-        <button type="button" id="timerPause" class="timer-btn" aria-label="השהה" title="השהה"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.6" fill="currentColor"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.6" fill="currentColor"/></svg></button>
+        <button type="button" id="timerReset" class="timer-btn" data-i18n-aria="btn_timer_reset" aria-label="עצור ואפס" title="עצור ואפס"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor"/></svg></button>
+        <button type="button" id="timerStart" class="timer-btn timer-btn-main" data-i18n-aria="btn_start" aria-label="התחל" title="התחל"><svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path d="M8 5.5v13c0 .8.9 1.3 1.6.9l10-6.5c.6-.4.6-1.4 0-1.8l-10-6.5C8.9 4.2 8 4.7 8 5.5z" fill="currentColor"/></svg></button>
+        <button type="button" id="timerPause" class="timer-btn" data-i18n-aria="btn_pause" aria-label="השהה" title="השהה"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.6" fill="currentColor"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.6" fill="currentColor"/></svg></button>
       </div>
       <div class="btnrow" style="justify-content:center; margin-top:10px;">
         <button id="timerSave" data-i18n="btn_timer_save">שמור לרישום (לחודש שנבחר למטה)</button>
@@ -916,7 +916,7 @@ html.dark #studyTimer #timerStart.timer-btn-main{background:linear-gradient(160d
     <button type="button" class="secondary" id="delCancel" data-i18n="btn_cancel">ביטול</button>
   </div>
 </div>
-<div class="update-bar" id="updateBar" role="status" hidden><span id="updateBarText" data-i18n="update_bar">קיים עדכון חדש</span><span class="update-actions"><button type="button" id="updateNow" data-i18n="update_now">עדכון</button><button type="button" id="updateLater" aria-label="סגור" title="סגור">×</button></span></div>
+<div class="update-bar" id="updateBar" role="status" hidden><span id="updateBarText" data-i18n="update_bar">קיים עדכון חדש</span><span class="update-actions"><button type="button" id="updateNow" data-i18n="update_now">עדכון</button><button type="button" id="updateLater" data-i18n-aria="update_later" aria-label="סגור" title="סגור">×</button></span></div>
 <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="false"></div>
 <button type="button" class="a11y-fab" id="a11yFab" aria-haspopup="dialog" aria-expanded="false" aria-controls="a11yPanel" data-i18n-aria="a11y_open" aria-label="נגישות">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="7.4" r="1.1" fill="currentColor"/><path d="M7 10.4l5 .9 5-.9M12 11.3V15m0 0l-2.4 3.6M12 15l2.4 3.6"/></svg>
@@ -956,7 +956,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let currentUserId = null;
 
-const BUILD_ID = '20261227165700';
+const BUILD_ID = '20261228110600';
 const KEY = 'pledge-data-v7';
 const REG_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר","ניסן","אייר","סיוון","תמוז","אב","אלול"];
 const LEAP_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר א'","אדר ב'","ניסן","אייר","סיוון","תמוז","אב","אלול"];
@@ -1168,7 +1168,7 @@ function applyStaticI18n(){
   document.documentElement.dir = data.lang==='he' ? 'rtl' : 'ltr';
   document.querySelectorAll('[data-i18n]').forEach(el=>{ el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-ph]').forEach(el=>{ el.placeholder = t(el.dataset.i18nPh); });
-  document.querySelectorAll('[data-i18n-aria]').forEach(el=>{ el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el=>{ const label=t(el.dataset.i18nAria); el.setAttribute('aria-label', label); if(el.hasAttribute('title')) el.title=label; });
 }
 
 function getHebrewYearNumber(){ return hebFromGreg(new Date()).y; }
@@ -1612,7 +1612,7 @@ function applyLanguage(){
   document.documentElement.dir = data.lang==='he' ? 'rtl' : 'ltr';
   document.querySelectorAll('[data-i18n]').forEach(el=>{ el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-ph]').forEach(el=>{ el.placeholder = t(el.dataset.i18nPh); });
-  document.querySelectorAll('[data-i18n-aria]').forEach(el=>{ el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el=>{ const label=t(el.dataset.i18nAria); el.setAttribute('aria-label', label); if(el.hasAttribute('title')) el.title=label; });
   try{ localStorage.setItem('pledge-lang', data.lang); }catch(_){}
   document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active', b.dataset.lang===data.lang));
   buildMonthSelects();
