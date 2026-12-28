@@ -534,7 +534,15 @@ html.dark #studyTimer #timerStart.timer-btn-main{background:linear-gradient(160d
 .quick-actions button{display:flex;align-items:center;justify-content:center;gap:10px}
 .quick-actions button svg{flex:0 0 auto;display:block}
 .quick-actions button span{line-height:1.15}
-</style></head>
+</style><style id="date-lang">
+.date-wrap{position:relative;display:block;width:100%;min-width:0}
+.date-nav .date-wrap{flex:1;min-width:0}
+.date-display{display:none}
+html.ios-date .date-display{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;color:var(--ink);font-size:1rem;font-weight:500;text-align:center;padding:0 8px;white-space:nowrap;overflow:hidden}
+html.ios-date .date-wrap:has(#soDate) .date-display{font-size:.9rem}
+html.ios-date input[type="date"]{color:transparent!important;-webkit-text-fill-color:transparent!important;caret-color:transparent}
+</style>
+</head>
 <body>
 <div id="authGate" class="auth-wrap">
   <div class="auth-card">
@@ -745,7 +753,7 @@ html.dark #studyTimer #timerStart.timer-btn-main{background:linear-gradient(160d
         <label for="studyEntryDate" data-i18n="label_date">תאריך</label>
         <div class="date-nav">
           <button type="button" class="secondary dnav" data-kind="study" data-step="-1" data-i18n-aria="date_prev" aria-label="יום קודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <input type="date" id="studyEntryDate">
+          <input type="date" id="studyEntryDate" lang="he-IL" dir="rtl">
           <button type="button" class="secondary dnav" data-kind="study" data-step="1" data-i18n-aria="date_next" aria-label="יום הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
         <div class="date-sub"><span class="hebline" id="studyEntryHeb"></span><button type="button" class="secondary dtoday" data-kind="study" data-i18n="date_today">היום</button></div>
@@ -795,7 +803,7 @@ html.dark #studyTimer #timerStart.timer-btn-main{background:linear-gradient(160d
         <label for="charityEntryDate" data-i18n="label_date">תאריך</label>
         <div class="date-nav">
           <button type="button" class="secondary dnav" data-kind="charity" data-step="-1" data-i18n-aria="date_prev" aria-label="יום קודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <input type="date" id="charityEntryDate">
+          <input type="date" id="charityEntryDate" lang="he-IL" dir="rtl">
           <button type="button" class="secondary dnav" data-kind="charity" data-step="1" data-i18n-aria="date_next" aria-label="יום הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
         <div class="date-sub"><span class="hebline" id="charityEntryHeb"></span><button type="button" class="secondary dtoday" data-kind="charity" data-i18n="date_today">היום</button></div>
@@ -821,7 +829,7 @@ html.dark #studyTimer #timerStart.timer-btn-main{background:linear-gradient(160d
 <div class="field"><label for="soCurrency" data-i18n="label_currency">מטבע</label><select id="soCurrency"></select></div>
 <div class="field so-full"><label for="soRecipient" data-i18n="label_recipient">למי ניתן</label><input type="text" id="soRecipient" data-i18n-ph="ph_recipient" placeholder="לדוגמה: קופת עניי העיר"></div>
 <div class="field so-months"><label for="soMonths" data-i18n="so_months">חודשים</label><input type="number" id="soMonths" min="1" max="60" value="12" inputmode="numeric"></div>
-<div class="field so-full"><label for="soDate" data-i18n="so_first_date">תאריך ראשון</label><input type="date" id="soDate"><span class="hebline" id="soHeb"></span></div>
+<div class="field so-full"><label for="soDate" data-i18n="so_first_date">תאריך ראשון</label><input type="date" id="soDate" lang="he-IL" dir="rtl"><span class="hebline" id="soHeb"></span></div>
 </div>
 <p class="dayline" id="soPreview"></p>
 <p class="auth-error" id="soError" role="alert"></p>
@@ -956,7 +964,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let currentUserId = null;
 
-const BUILD_ID = '20261228110600';
+const BUILD_ID = '20261228121500';
 const KEY = 'pledge-data-v7';
 const REG_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר","ניסן","אייר","סיוון","תמוז","אב","אלול"];
 const LEAP_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר א'","אדר ב'","ניסן","אייר","סיוון","תמוז","אב","אלול"];
@@ -1163,12 +1171,42 @@ const I18N = {
 let currentUserEmail = '', googleAvatarUrl = '';
 function setUserInfo(u){ currentUserEmail = (u && u.email) || ''; const m = (u && u.user_metadata) || {}; googleAvatarUrl = m.avatar_url || m.picture || ''; }
 function t(key){ return (I18N[data.lang] && I18N[data.lang][key]) || I18N.he[key] || key; }
+function syncDateInputs(){
+  const locale = data.lang==='he' ? 'he-IL' : (data.lang==='es' ? 'es-ES' : 'en-US');
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+  document.documentElement.classList.toggle('ios-date', isIOS);
+  document.querySelectorAll('input[type="date"]').forEach(inp=>{
+    inp.lang = locale;
+    inp.dir = data.lang==='he' ? 'rtl' : 'ltr';
+    let wrap = inp.parentElement;
+    if(!wrap || !wrap.classList.contains('date-wrap')){
+      wrap = document.createElement('span'); wrap.className = 'date-wrap';
+      inp.parentNode.insertBefore(wrap, inp); wrap.appendChild(inp);
+      const disp = document.createElement('span'); disp.className = 'date-display'; disp.setAttribute('aria-hidden','true');
+      wrap.appendChild(disp);
+    }
+    const disp = wrap.querySelector('.date-display');
+    if(disp){
+      let txt = '';
+      if(inp.value){
+        const parts = inp.value.split('-').map(Number);
+        if(parts[0] && parts[1] && parts[2]){
+          try{ txt = new Intl.DateTimeFormat(locale, {day:'numeric', month:'short', year:'numeric'}).format(new Date(parts[0], parts[1]-1, parts[2], 12)); }
+          catch(_){ txt = inp.value; }
+        }
+      }
+      disp.textContent = txt;
+      disp.dir = inp.dir;
+    }
+  });
+}
 function applyStaticI18n(){
   document.documentElement.lang = data.lang;
   document.documentElement.dir = data.lang==='he' ? 'rtl' : 'ltr';
   document.querySelectorAll('[data-i18n]').forEach(el=>{ el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-ph]').forEach(el=>{ el.placeholder = t(el.dataset.i18nPh); });
   document.querySelectorAll('[data-i18n-aria]').forEach(el=>{ const label=t(el.dataset.i18nAria); el.setAttribute('aria-label', label); if(el.hasAttribute('title')) el.title=label; });
+  syncDateInputs();
 }
 
 function getHebrewYearNumber(){ return hebFromGreg(new Date()).y; }
@@ -1613,6 +1651,7 @@ function applyLanguage(){
   document.querySelectorAll('[data-i18n]').forEach(el=>{ el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-ph]').forEach(el=>{ el.placeholder = t(el.dataset.i18nPh); });
   document.querySelectorAll('[data-i18n-aria]').forEach(el=>{ const label=t(el.dataset.i18nAria); el.setAttribute('aria-label', label); if(el.hasAttribute('title')) el.title=label; });
+  syncDateInputs();
   try{ localStorage.setItem('pledge-lang', data.lang); }catch(_){}
   document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active', b.dataset.lang===data.lang));
   buildMonthSelects();
@@ -2156,6 +2195,7 @@ function initAppUI(){
   applyLook();
   render();
   renderAvatar();
+  syncDateInputs();
   processStanding(false);
 }
 
@@ -2231,6 +2271,7 @@ function setEntryDate(kind, dateStr, noRender){
   const today = todayStr();
   if(!dateStr || dateStr > today) dateStr = today;
   inp.max = today; inp.value = dateStr;
+  syncDateInputs();
   const dt = parseDateStr(dateStr);
   document.getElementById(kind+'EntryHeb').textContent = hebDateText(dt);
   const mSel = document.getElementById(kind+'EntryMonth'), mo = hebMonthOfDate(dt);
@@ -2471,6 +2512,7 @@ function soValues(){
   return {amount, n, date, currency:document.getElementById('soCurrency').value || goalCur(), recipient:document.getElementById('soRecipient').value.trim()};
 }
 function updateSoPreview(){
+  syncDateInputs();
   const heb = document.getElementById('soHeb'), prev = document.getElementById('soPreview');
   if(!heb || !prev) return;
   const v = soValues();
