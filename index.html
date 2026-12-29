@@ -86,6 +86,8 @@
   .empty{color:var(--ink-dim); font-size:.9375rem; text-align:center; padding:16px 0; font-weight:500;}
   .timer-display{font-size:3rem; font-weight:700; text-align:center; letter-spacing:.04em; margin:6px 0 18px; direction:ltr; border-radius:var(--radius); padding:22px 0; background:var(--timer-bg); color:var(--timer-fg);}
   .dlist{list-style:none; margin:0; padding:0;}
+  .list-toggle{width:100%; margin-top:12px;}
+  .list-toggle[hidden]{display:none!important;}
   .ditem{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 0; border-bottom:1px solid var(--line);}
   .ditem:last-child{border-bottom:none;}
   .damt{font-size:1.15rem; font-weight:700; color:var(--ink);}
@@ -782,6 +784,7 @@ html.ios-date input[type="date"]{color:transparent!important;-webkit-text-fill-c
       <div class="row"><div class="field"><label for="studyFilter" data-i18n="filter_label">סינון לפי חודש</label><select id="studyFilter"></select></div></div>
       <p class="dtotal" id="studyTotal"></p>
       <div id="studyListWrap"></div>
+      <button type="button" class="secondary list-toggle" id="studyListToggle" aria-expanded="false" hidden>הצג הכול</button>
     </section>
   </div>
 
@@ -851,6 +854,7 @@ html.ios-date input[type="date"]{color:transparent!important;-webkit-text-fill-c
       <div class="row"><div class="field"><label for="donationFilter" data-i18n="filter_label">סינון לפי חודש</label><select id="donationFilter"></select></div></div>
       <p class="dtotal" id="donationTotal"></p>
       <div id="donationListWrap"></div>
+      <button type="button" class="secondary list-toggle" id="donationListToggle" aria-expanded="false" hidden>הצג הכול</button>
     </section>
   </div>
 
@@ -965,13 +969,21 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let currentUserId = null;
 
-const BUILD_ID = '20261228142900';
+const BUILD_ID = '20261229224300';
 const KEY = 'pledge-data-v7';
 const REG_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר","ניסן","אייר","סיוון","תמוז","אב","אלול"];
 const LEAP_MONTHS = ["תשרי","חשוון","כסלו","טבת","שבט","אדר א'","אדר ב'","ניסן","אייר","סיוון","תמוז","אב","אלול"];
 let GOLD = '#123C8C', TEAL = '#C98A14';
 const WELL = '#E6ECF7';
 let flashTs = null, animateAll = false, flashStudyTs = null, animateAllStudy = false, editingStudyIdx = null;
+let showAllStudy = false, showAllDonations = false;
+const LIST_LIMIT = 7;
+function updateListToggle(id, total, showAll){
+  const btn = document.getElementById(id); if(!btn) return;
+  btn.hidden = total <= LIST_LIMIT;
+  btn.textContent = t(showAll ? 'show_latest_7' : 'show_all_records');
+  btn.setAttribute('aria-expanded', showAll ? 'true' : 'false');
+}
 
 const MONTH_EN = {"תשרי":"Tishrei","חשוון":"Cheshvan","כסלו":"Kislev","טבת":"Tevet","שבט":"Shevat","אדר":"Adar","אדר א'":"Adar I","אדר ב'":"Adar II","ניסן":"Nisan","אייר":"Iyar","סיוון":"Sivan","תמוז":"Tammuz","אב":"Av","אלול":"Elul"};
 const MONTH_ES = {"תשרי":"Tishrei","חשוון":"Jesván","כסלו":"Kislev","טבת":"Tevet","שבט":"Shevat","אדר":"Adar","אדר א'":"Adar I","אדר ב'":"Adar II","ניסן":"Nisán","אייר":"Iyar","סיוון":"Siván","תמוז":"Tamuz","אב":"Av","אלול":"Elul"};
@@ -1021,7 +1033,7 @@ const I18N = {
     look_title:"מראה האפליקציה", look_hint:"הצבע משפיע על כל האפליקציה כולל הלוגו. הבחירה נשמרת בחשבון שלך.", look_mode:"מצב תצוגה", look_light:"בהיר", look_dark:"כהה", look_auto:"לפי המכשיר", look_hue:"גוון", look_sat:"עוצמת צבע", look_brightness:"בהירות", look_hex:"קוד צבע", look_reset:"איפוס צבע", avatar_edit:"שינוי תמונה או אייקון", avatar_hint:"בחר אייקון או העלה תמונה", avatar_upload:"העלה תמונה", avatar_remove:"הסר תמונה", avatar_icon:"אייקון", id_signed_as:"מחובר כ", id_guest:"משתמש", metrics_title:"המדדים שלי", metrics_month:"החודש", metrics_year:"השנה", metrics_of_goal:"מהיעד", metrics_no_goal:"לא הוגדר יעד", metrics_donations:"תרומות", metrics_sessions:"רישומי לימוד", metrics_study:"לימוד", metrics_charity:"צדקה", toast_study_added:"נוסף לימוד", toast_donation_added:"נוספה תרומה", toast_donation_updated:"התרומה עודכנה", toast_donation_deleted:"התרומה נמחקה",
     a11y_open:"פתח הגדרות נגישות", a11y_title:"נגישות", a11y_hint:"ההגדרות נשמרות במכשיר הזה ופועלות גם לפני כניסה לחשבון.", a11y_close:"סגירה", a11y_size:"גודל טקסט", a11y_smaller:"הקטן טקסט", a11y_larger:"הגדל טקסט", a11y_contrast:"ניגודיות גבוהה", a11y_cb:"מצב עיוורון צבעים (כחול וכתום)", a11y_motion:"הפחתת תנועה ואנימציות", a11y_bold:"טקסט מודגש", a11y_spacing:"מרווחי טקסט נוחים לקריאה", a11y_targets:"כפתורים ושדות גדולים", a11y_reset:"איפוס הגדרות נגישות",
     label_goal_currency:"מטבע ההתחייבות", label_currencies:"מטבעות לשימוש באתר", currencies_label:"מטבעות", rates_title:"שערי חליפין (שקלים לכל יחידה)", btn_fetch_rates:"עדכן שערים אוטומטית", rates_updated_at:"שערים עודכנו", rates_default_note:"שערי ברירת מחדל משוערים. מומלץ לעדכן או להזין ידנית.",
-    filter_label:"סינון לפי חודש", filter_all:"כל התרומות", study_filter_all:"כל הרשומות", filter_total:"סה״כ", theme_title:"צבעי האפליקציה", theme_hint:"בחר צבע מרכזי. הבחירה נשמרת בחשבון שלך.", theme_navy:"כחול כהה", theme_emerald:"ירוק", theme_purple:"סגול", theme_rose:"בורדו", theme_teal:"טורקיז", theme_charcoal:"אפור כהה", confirm_delete:"למחוק את התרומה הזו?",
+    filter_label:"סינון לפי חודש", filter_all:"כל התרומות", study_filter_all:"כל הרשומות", filter_total:"סה״כ", show_all_records:"הצג הכול", show_latest_7:"הצג 7 אחרונים", theme_title:"צבעי האפליקציה", theme_hint:"בחר צבע מרכזי. הבחירה נשמרת בחשבון שלך.", theme_navy:"כחול כהה", theme_emerald:"ירוק", theme_purple:"סגול", theme_rose:"בורדו", theme_teal:"טורקיז", theme_charcoal:"אפור כהה", confirm_delete:"למחוק את התרומה הזו?",
     today_prefix:"היום: ",
     nav_profile:"פרופיל", nav_study:"לימוד", nav_charity:"צדקה", nav_about:"מהו פלעדזש", nav_support:"תמיכה",
     btn_sign_out:"התנתקות",
@@ -1084,7 +1096,7 @@ const I18N = {
     look_title:"App appearance", look_hint:"The color applies to the whole app, including the logo. Saved to your account.", look_mode:"Display mode", look_light:"Light", look_dark:"Dark", look_auto:"Device default", look_hue:"Hue", look_sat:"Color intensity", look_brightness:"Brightness", look_hex:"Color code", look_reset:"Reset color", avatar_edit:"Change photo or icon", avatar_hint:"Pick an icon or upload a photo", avatar_upload:"Upload photo", avatar_remove:"Remove photo", avatar_icon:"Icon", id_signed_as:"Signed in as", id_guest:"User", metrics_title:"My metrics", metrics_month:"This month", metrics_year:"This year", metrics_of_goal:"of goal", metrics_no_goal:"No goal set", metrics_donations:"Donations", metrics_sessions:"Study entries", metrics_study:"Study", metrics_charity:"Charity", toast_study_added:"Study added", toast_donation_added:"Donation added", toast_donation_updated:"Donation updated", toast_donation_deleted:"Donation deleted",
     a11y_open:"Open accessibility settings", a11y_title:"Accessibility", a11y_hint:"Settings are saved on this device and also work before signing in.", a11y_close:"Close", a11y_size:"Text size", a11y_smaller:"Smaller text", a11y_larger:"Larger text", a11y_contrast:"High contrast", a11y_cb:"Color-blind mode (blue & orange)", a11y_motion:"Reduce motion and animations", a11y_bold:"Bold text", a11y_spacing:"Comfortable text spacing", a11y_targets:"Larger buttons and fields", a11y_reset:"Reset accessibility settings",
     label_goal_currency:"Commitment currency", label_currencies:"Currencies to use on the site", currencies_label:"Currencies", rates_title:"Exchange rates (shekels per unit)", btn_fetch_rates:"Update rates automatically", rates_updated_at:"Rates updated", rates_default_note:"Approximate default rates. Please update or enter them manually.",
-    filter_label:"Filter by month", filter_all:"All donations", study_filter_all:"All records", filter_total:"Total", theme_title:"App colors", theme_hint:"Pick a main color. It's saved to your account.", theme_navy:"Navy", theme_emerald:"Emerald", theme_purple:"Purple", theme_rose:"Burgundy", theme_teal:"Teal", theme_charcoal:"Charcoal", confirm_delete:"Delete this donation?",
+    filter_label:"Filter by month", filter_all:"All donations", study_filter_all:"All records", filter_total:"Total", show_all_records:"Show all", show_latest_7:"Show latest 7", theme_title:"App colors", theme_hint:"Pick a main color. It's saved to your account.", theme_navy:"Navy", theme_emerald:"Emerald", theme_purple:"Purple", theme_rose:"Burgundy", theme_teal:"Teal", theme_charcoal:"Charcoal", confirm_delete:"Delete this donation?",
     today_prefix:"Today: ",
     nav_profile:"Profile", nav_study:"Study", nav_charity:"Charity", nav_about:"About Pledge", nav_support:"Support",
     btn_sign_out:"Sign out",
@@ -1147,7 +1159,7 @@ const I18N = {
     look_title:"Apariencia de la app", look_hint:"El color se aplica a toda la app, incluido el logo. Se guarda en tu cuenta.", look_mode:"Modo de pantalla", look_light:"Claro", look_dark:"Oscuro", look_auto:"Según el dispositivo", look_hue:"Tono", look_sat:"Intensidad del color", look_brightness:"Brillo", look_hex:"Código de color", look_reset:"Restablecer color", avatar_edit:"Cambiar foto o icono", avatar_hint:"Elige un icono o sube una foto", avatar_upload:"Subir foto", avatar_remove:"Quitar foto", avatar_icon:"Icono", id_signed_as:"Sesión iniciada como", id_guest:"Usuario", metrics_title:"Mis métricas", metrics_month:"Este mes", metrics_year:"Este año", metrics_of_goal:"de la meta", metrics_no_goal:"Sin meta definida", metrics_donations:"Donaciones", metrics_sessions:"Registros de estudio", metrics_study:"Estudio", metrics_charity:"Caridad", toast_study_added:"Estudio añadido", toast_donation_added:"Donación añadida", toast_donation_updated:"Donación actualizada", toast_donation_deleted:"Donación eliminada",
     a11y_open:"Abrir ajustes de accesibilidad", a11y_title:"Accesibilidad", a11y_hint:"Los ajustes se guardan en este dispositivo y funcionan también antes de iniciar sesión.", a11y_close:"Cerrar", a11y_size:"Tamaño del texto", a11y_smaller:"Texto más pequeño", a11y_larger:"Texto más grande", a11y_contrast:"Alto contraste", a11y_cb:"Modo daltonismo (azul y naranja)", a11y_motion:"Reducir movimiento y animaciones", a11y_bold:"Texto en negrita", a11y_spacing:"Espaciado de texto cómodo", a11y_targets:"Botones y campos más grandes", a11y_reset:"Restablecer accesibilidad",
     label_goal_currency:"Moneda del compromiso", label_currencies:"Monedas para usar en el sitio", currencies_label:"Monedas", rates_title:"Tipos de cambio (séqueles por unidad)", btn_fetch_rates:"Actualizar tipos automáticamente", rates_updated_at:"Tipos actualizados", rates_default_note:"Tipos aproximados por defecto. Actualízalos o ingrésalos a mano.",
-    filter_label:"Filtrar por mes", filter_all:"Todas las donaciones", study_filter_all:"Todos los registros", filter_total:"Total", theme_title:"Colores de la app", theme_hint:"Elige un color principal. Se guarda en tu cuenta.", theme_navy:"Azul marino", theme_emerald:"Esmeralda", theme_purple:"Púrpura", theme_rose:"Burdeos", theme_teal:"Turquesa", theme_charcoal:"Grafito", confirm_delete:"¿Eliminar esta donación?",
+    filter_label:"Filtrar por mes", filter_all:"Todas las donaciones", study_filter_all:"Todos los registros", filter_total:"Total", show_all_records:"Mostrar todo", show_latest_7:"Mostrar últimos 7", theme_title:"Colores de la app", theme_hint:"Elige un color principal. Se guarda en tu cuenta.", theme_navy:"Azul marino", theme_emerald:"Esmeralda", theme_purple:"Púrpura", theme_rose:"Burdeos", theme_teal:"Turquesa", theme_charcoal:"Grafito", confirm_delete:"¿Eliminar esta donación?",
     today_prefix:"Hoy: ",
     nav_profile:"Perfil", nav_study:"Estudio", nav_charity:"Caridad", nav_about:"Qué es Pledge", nav_support:"Soporte",
     btn_sign_out:"Cerrar sesión",
@@ -1717,8 +1729,10 @@ function render(){
   const donations = data.charityEntries.map((d,i)=>({d,i})).filter(x=>flt==='all' || x.d.month===flt).reverse();
   const totalEl = document.getElementById('donationTotal');
   if(totalEl) totalEl.textContent = donations.length ? `${t('filter_total')}: ${fmtMoney(donations.reduce((a,x)=>a+entryInGoal(x.d),0))}${goalCur()}` : '';
+  updateListToggle('donationListToggle', donations.length, showAllDonations);
+  const shownDonations = showAllDonations ? donations : donations.slice(0, LIST_LIMIT);
   document.getElementById('donationListWrap').innerHTML = donations.length
-    ? `<ul class="dlist">${donations.map(({d,i})=>{
+    ? `<ul class="dlist">${shownDonations.map(({d,i})=>{
         const cur = d.currency||goalCur();
         const conv = cur!==goalCur() ? `<small>≈ ${fmtMoney(entryInGoal(d))}${goalCur()}</small>` : '';
         return `<li class="ditem${(animateAll || d.ts===flashTs) ? ' new' : ''}"><div class="dmain"><div class="damt">${fmtMoney(d.amount)}${cur}${conv}</div><div class="dwho">${escHtml(d.recipient)||'—'}${d.standingId ? `<span class="chip">${t('so_badge')}</span>` : ''}</div><div class="dmeta">${monthLabel(d.month)} · ${whenText(d)}</div></div><div class="dact"><button type="button" class="icon-btn" data-edit="${i}" aria-label="${t('btn_edit')}" title="${t('btn_edit')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M14.5 7.5l3 3"/></svg></button><button type="button" class="icon-btn danger" data-del="${i}" aria-label="${t('btn_delete')}" title="${t('btn_delete')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10 11v5M14 11v5"/></svg></button></div></li>`;
@@ -1728,9 +1742,11 @@ function render(){
   const sitems = data.studyEntries.map((e,i)=>({e,i})).filter(x=>sflt==='all' || x.e.month===sflt).reverse();
   const sTotalEl = document.getElementById('studyTotal');
   if(sTotalEl) sTotalEl.textContent = sitems.length ? `${t('filter_total')}: ${fmtHM(sitems.reduce((a,x)=>a+(+x.e.studyMin||0),0))}` : '';
+  updateListToggle('studyListToggle', sitems.length, showAllStudy);
+  const shownStudy = showAllStudy ? sitems : sitems.slice(0, LIST_LIMIT);
   const sw = document.getElementById('studyListWrap');
   if(sw) sw.innerHTML = sitems.length
-    ? `<ul class="dlist">${sitems.map(({e,i})=>`<li class="ditem${(animateAllStudy || e.ts===flashStudyTs) ? ' new' : ''}"><div class="dmain"><div class="damt">${fmtHM(e.studyMin)}</div><div class="dmeta">${monthLabel(e.month)} · ${whenText(e)}</div></div><div class="dact"><button type="button" class="icon-btn" data-sedit="${i}" aria-label="${t('btn_edit')}" title="${t('btn_edit')}">${ICON_E}</button><button type="button" class="icon-btn danger" data-sdel="${i}" aria-label="${t('btn_delete')}" title="${t('btn_delete')}">${ICON_D}</button></div></li>`).join('')}</ul>`
+    ? `<ul class="dlist">${shownStudy.map(({e,i})=>`<li class="ditem${(animateAllStudy || e.ts===flashStudyTs) ? ' new' : ''}"><div class="dmain"><div class="damt">${fmtHM(e.studyMin)}</div><div class="dmeta">${monthLabel(e.month)} · ${whenText(e)}</div></div><div class="dact"><button type="button" class="icon-btn" data-sedit="${i}" aria-label="${t('btn_edit')}" title="${t('btn_edit')}">${ICON_E}</button><button type="button" class="icon-btn danger" data-sdel="${i}" aria-label="${t('btn_delete')}" title="${t('btn_delete')}">${ICON_D}</button></div></li>`).join('')}</ul>`
     : `<p class="empty">${t('empty_study')}</p>`;
   flashStudyTs = null; animateAllStudy = false;
   flashTs = null; animateAll = false;
@@ -2068,7 +2084,8 @@ document.getElementById('addStudyEntry').addEventListener('click', ()=>{
   syncToDrive();
 });
 document.getElementById('cancelStudyEdit').addEventListener('click', ()=>{ setStudyEditMode(false); clearStudyForm(); });
-document.getElementById('studyFilter').addEventListener('change', ()=>{ animateAllStudy = true; render(); });
+document.getElementById('studyFilter').addEventListener('change', ()=>{ showAllStudy = false; animateAllStudy = true; render(); });
+document.getElementById('studyListToggle').addEventListener('click', ()=>{ showAllStudy = !showAllStudy; render(); });
 document.getElementById('studyListWrap').addEventListener('click', (ev)=>{
   const eb = ev.target.closest('[data-sedit]'), db = ev.target.closest('[data-sdel]');
   if(eb){
@@ -2127,7 +2144,8 @@ document.getElementById('addCharityEntry').addEventListener('click', ()=>{
   toast(`${t(toastKey)}: ${fmtMoney(amount)}${currency}${recipient ? ' · '+recipient : ''}`);
   syncToDrive();
 });
-document.getElementById('donationFilter').addEventListener('change', ()=>{ animateAll = true; render(); });
+document.getElementById('donationFilter').addEventListener('change', ()=>{ showAllDonations = false; animateAll = true; render(); });
+document.getElementById('donationListToggle').addEventListener('click', ()=>{ showAllDonations = !showAllDonations; render(); });
 document.getElementById('cancelCharityEdit').addEventListener('click', ()=>{ setCharityEditMode(false); clearCharityForm(); });
 document.getElementById('donationListWrap').addEventListener('click', (ev)=>{
   const eb = ev.target.closest('[data-edit]'), db = ev.target.closest('[data-del]');
